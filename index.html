@@ -2,12 +2,26 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://api.flickr.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.staticflickr.com https://i.ytimg.com; frame-src https://www.youtube-nocookie.com https://drive.google.com; connect-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}img{max-width:100%}</style>
+<style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}img{max-width:100%}
+/* light-look fixes (18/12/2026): faint white lines become soft dark lines */
+html[data-look="light"] .dbt .ax,html[data-look="light"] .dbt .tk{background:rgba(60,28,20,.14)}
+html[data-look="light"] .dbt .lab.first,html[data-look="light"] .dbt .lab.mid{color:#3d52a0}
+html[data-look="light"] .abar{background:rgba(60,28,20,.08)}
+html[data-look="light"] .cst-card{border-color:rgba(60,28,20,.16)}
+html[data-look="light"] .rdx{border-color:rgba(42,18,20,.25);background:rgba(42,18,20,.06);color:#2a1214}
+html[data-look="light"] .rdx:hover{background:rgba(42,18,20,.12)}
+html[data-look="light"] #attr .rg{stroke:rgba(60,28,20,.14)}
+html[data-look="light"] #attr .rg.out{stroke:rgba(60,28,20,.26);fill:rgba(60,28,20,.03)}
+/* labels of two close values sit either side of the dots */
+.dbt .lab.sl{transform:translateX(calc(-100% + 3px))}
+.dbt .lab.sr{transform:translateX(-3px)}
+</style>
 </head>
 <body>
 <title>Nguyễn Đình Bắc Player Card</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <script>
 /* =====================================================================
    DANH SÁCH ẢNH & VIDEO — sửa tại đây bằng Notepad
@@ -1184,9 +1198,9 @@ html:root[data-look="light"] .bdwm{opacity:.16}
 <section data-page="overview">
   <div class="sec">
     <div class="kpis">
-      <div class="kpi"><div class="eyebrow"><span class="v">Sự nghiệp CLB</span><span class="e">Club career</span></div><div class="val num">105<small class="v">trận</small><small class="e">apps</small></div><div class="s"><span class="v">35 bàn · đến 13/12/2026</span><span class="e">35 goals · to 13 Dec 2026</span></div></div>
+      <div class="kpi"><div class="eyebrow"><span class="v">Sự nghiệp CLB</span><span class="e">Club career</span></div><div class="val num">106<small class="v">trận</small><small class="e">apps</small></div><div class="s"><span class="v">36 bàn · đến 17/12/2026</span><span class="e">36 goals · to 17 Dec 2026</span></div></div>
       <div class="kpi"><div class="eyebrow"><span class="v">Đội tuyển Việt Nam</span><span class="e">Vietnam senior</span></div><div class="val num">27<small class="v">trận</small><small class="e">caps</small></div><div class="s"><span class="v">12 bàn · ra mắt 10/10/2023</span><span class="e">12 goals · debut 10 Oct 2023</span></div></div>
-      <div class="kpi"><div class="eyebrow">V.League 1 · 26/27</div><div class="val num">6.46<small class="v">điểm TB</small><small class="e">avg</small></div><div class="s"><span class="v">8 trận · 1 bàn · 1 kiến tạo · CAHN hạng 2</span><span class="e">8 apps · 1 goal · 1 assist · CAHN 2nd</span></div></div>
+      <div class="kpi"><div class="eyebrow">V.League 1 · 26/27</div><div class="val num">6.46<small class="v">điểm TB</small><small class="e">avg</small></div><div class="s"><span class="v">9 trận · 2 bàn · 1 kiến tạo · CAHN hạng 2</span><span class="e">9 apps · 2 goals · 1 assist · CAHN 2nd</span></div></div>
       <div class="kpi"><div class="eyebrow"><span class="v">Danh hiệu</span><span class="e">Trophies</span></div><div class="val num">10</div><div class="s"><span class="v">+ 7 giải thưởng cá nhân</span><span class="e">+ 7 individual awards</span></div></div>
     </div>
   </div>
@@ -1212,9 +1226,9 @@ html:root[data-look="light"] .bdwm{opacity:.16}
   <div class="grid2" style="margin-top:26px">
     <div class="panel">
       <div class="eyebrow"><span class="v">Trận gần nhất của CAHN · V.League 1</span><span class="e">CAHN's latest match · V.League 1</span></div>
-      <div class="mh"><div class="t">Công An Hà Nội</div><div class="sc num">3–1</div><div class="t">Hoàng Anh Gia Lai</div>
-        <div class="meta"><span class="v">13/12/2026 · SVĐ Hàng Đẫy · vòng 11 · Perea 29', Artur 57', Thành Long 90+3'</span><span class="e">13 Dec 2026 · Hàng Đẫy Stadium · round 11 · Perea 29', Artur 57', Thành Long 90+3'</span></div></div>
-      <div class="callout"><b>✚</b><span><span class="v">Đình Bắc trở lại thi đấu: vào sân phút 76 thay Léo Artur, điểm 6.5, 19 phút. Trước đó anh vắng sáu trận của CAHN vì chấn thương gối phải (từ 19/11 đến 10/12).</span><span class="e">Đình Bắc returned: on in the 76th minute for Léo Artur, rated 6.5 in 19 minutes. He had missed six CAHN games with a right-knee injury (19 Nov to 10 Dec).</span></span></div>
+      <div class="mh"><div class="t">Công An Hà Nội</div><div class="sc num">3–1</div><div class="t">Hải Phòng</div>
+        <div class="meta"><span class="v">17/12/2026 · SVĐ Hàng Đẫy · vòng 12 · Artur 40', Mauk 66', Đình Bắc 85'</span><span class="e">17 Dec 2026 · Hàng Đẫy Stadium · round 12 · Artur 40', Mauk 66', Đình Bắc 85'</span></div></div>
+      <div class="callout"><b>⚽</b><span><span class="v">Đình Bắc vào sân đầu hiệp hai (phút 46) thay Bùi Hoàng Việt Anh và ghi bàn phút 85, ấn định 3–1. Người hâm mộ chọn anh là cầu thủ hay nhất trận (45%). Đây là trận thứ hai của anh sau khi trở lại ngày 13/12.</span><span class="e">Đình Bắc came on at half-time (46') for Bùi Hoàng Việt Anh and scored in the 85th minute to make it 3–1. Fans voted him player of the match (45%). It was his second game since returning on 13 Dec.</span></span></div>
       <p style="margin:10px 0 14px"><a href="#matches" class="det" id="lmdet"><span class="v">Xem chi tiết trận →</span><span class="e">Match details →</span></a></p>
       <div class="nextm" id="nextm"></div>
       
@@ -1292,7 +1306,7 @@ html:root[data-look="light"] .bdwm{opacity:.16}
       <div class="tbl"><table><thead>
         <tr class="grp"><th></th><th></th><th colspan="2"><span class="v">VĐQG</span><span class="e">League</span></th><th colspan="2"><span class="v">Cúp QG</span><span class="e">Cup</span></th><th colspan="2"><span class="v">Châu lục</span><span class="e">Continental</span></th><th colspan="2"><span class="v">Khác</span><span class="e">Other</span></th><th colspan="2"><span class="v">Tổng</span><span class="e">Total</span></th></tr>
         <tr id="club-head"></tr></thead><tbody id="club-body"></tbody></table></div>
-      <div class="note" style="margin-top:8px"><span class="v">Đến 13/12/2026. Khác = Siêu cúp Quốc gia và ASEAN Club Championship.</span><span class="e">To 13 Dec 2026. Other = Vietnamese Super Cup and ASEAN Club Championship.</span></div>
+      <div class="note" style="margin-top:8px"><span class="v">Đến 17/12/2026. Khác = Siêu cúp Quốc gia và ASEAN Club Championship.</span><span class="e">To 17 Dec 2026. Other = Vietnamese Super Cup and ASEAN Club Championship.</span></div>
     </div>
     <div class="grid2">
       <div class="panel">
@@ -1303,7 +1317,7 @@ html:root[data-look="light"] .bdwm{opacity:.16}
       <div class="panel">
         <h3 style="margin-bottom:4px"><span class="v">BXH V.League 1 2026/27</span><span class="e">V.League 1 2026/27 table</span></h3>
         <div class="tbl"><table><thead><tr id="lt-head"></tr></thead><tbody id="lt-body"></tbody></table></div>
-        <div class="note" style="margin-top:8px"><span class="v">Sau vòng 11 · CAHN và Bắc Ninh đá ít hơn một trận</span><span class="e">After round 11 · CAHN and Bắc Ninh have a game in hand</span></div>
+        <div class="note" style="margin-top:8px"><span class="v">Cập nhật 17/12 · vòng 12 chưa đá xong (CAHN đã đá 11 trận)</span><span class="e">As of 17 Dec · round 12 not yet complete (CAHN have played 11)</span></div>
       </div>
     </div>
   </div>
@@ -1343,7 +1357,7 @@ html:root[data-look="light"] .bdwm{opacity:.16}
 <footer class="gut" id="srcfoot"><div class="in" style="display:grid;gap:4px">
   <span class="v">Nguồn: bảng dữ liệu cầu thủ · <a href="https://en.wikipedia.org/wiki/Nguy%E1%BB%85n_%C4%90%C3%ACnh_B%E1%BA%AFc" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.sofascore.com/football/player/nguyen-dinh-bac/1390130" target="_blank" rel="noopener">Sofascore</a> · <a href="https://vpf.vn/season/v-league-2027/" target="_blank" rel="noopener">VPF.vn</a> · <a href="https://www.the-afc.com/" target="_blank" rel="noopener">the-afc.com</a> · <a href="https://aseanutdfc.com/asean-club-championship" target="_blank" rel="noopener">aseanutdfc.com</a>. Tỉ giá (Trading Economics, 11–12/11/2026): 1 EUR = 1,1132 USD · 1 GBP = 1,3269 USD · 1 USD = 25.654,5 VND. Giá trị gốc tính bằng EUR. Trang này không chứa nội dung cá cược.</span>
   <span class="e">Sources: player data workbook · <a href="https://en.wikipedia.org/wiki/Nguy%E1%BB%85n_%C4%90%C3%ACnh_B%E1%BA%AFc" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.sofascore.com/football/player/nguyen-dinh-bac/1390130" target="_blank" rel="noopener">Sofascore</a> · <a href="https://vpf.vn/season/v-league-2027/" target="_blank" rel="noopener">VPF.vn</a> · <a href="https://www.the-afc.com/" target="_blank" rel="noopener">the-afc.com</a> · <a href="https://aseanutdfc.com/asean-club-championship" target="_blank" rel="noopener">aseanutdfc.com</a>. Exchange rates (Trading Economics, 11–12 Nov 2026): 1 EUR = 1.1132 USD · 1 GBP = 1.3269 USD · 1 USD = 25,654.5 VND. Values are originally in EUR. This page carries no betting content.</span>
-  <span><span class="v">Cập nhật lần cuối: 15/12/2026.</span><span class="e">Last updated 15 Dec 2026.</span> <button class="crbtn" id="crbtn" aria-label="Ghi công / Credits" title="Ghi công / Credits">ⓘ</button></span>
+  <span><span class="v">Cập nhật lần cuối: 18/12/2026.</span><span class="e">Last updated 18 Dec 2026.</span> <button class="crbtn" id="crbtn" aria-label="Ghi công / Credits" title="Ghi công / Credits">ⓘ</button></span>
 </div></footer>
 <div class="rdlg crdlg" id="crdlg" hidden role="dialog" aria-modal="true"><div class="crb"></div></div>
 
@@ -1611,7 +1625,8 @@ html:root[data-look="light"] .bdwm{opacity:.16}
   // ---------- matches ----------
   var C={SC:L("Siêu cúp Quốc gia – Thaco","Super Cup – Thaco"),VL1:"V.League 1",ACLE:"AFC Champions League Elite",ACC:L("Shopee Cup (ASEAN Club Championship)","Shopee Cup (ASEAN Club Championship)"),FAC:L("FIFA ASEAN Cup 2026","2026 FIFA ASEAN Cup"),FR:L("Giao hữu quốc tế","International friendly"),CC:"Casper Cup 2026",ACL2:"AFC Champions League Two",AC:L("Giải vô địch Đông Nam Á 2026","2026 ASEAN Championship"),U23:L("VCK U23 châu Á 2026","2026 AFC U-23 Asian Cup")};
   var VN=L("Việt Nam","Vietnam"),CA="Công An Hà Nội";
-  var MT=[["13/12/26","VL1",CA,"Hoàng Anh Gia Lai",3,1,"W",6.5,19,0,0,1,"hagl",0,L("Vào sân phút 76","On 76'")],
+  var MT=[["17/12/26","VL1",CA,"Hải Phòng",3,1,"W",null,45,1,0,1,"hp",0,L("Vào sân phút 46","On 46'")],
+    ["13/12/26","VL1",CA,"Hoàng Anh Gia Lai",3,1,"W",6.5,19,0,0,1,"hagl",0,L("Vào sân phút 76","On 76'")],
     ["10/12/26","ACC",CA,"PKR Svay Rieng",1,1,"D",null,null,0,0,1,"pkr",0,L("Chấn thương đầu gối · không có tên","Knee injury · not in squad"),1],
     ["06/12/26","VL1","Ninh Bình",CA,0,1,"W",null,null,0,0,0,"nb",0,L("Chấn thương đầu gối · không có tên","Knee injury · not in squad"),1],
     ["01/12/26","ACLE","Kashiwa Reysol",CA,5,0,"L",null,null,0,0,0,"kwr",0,L("Chấn thương đầu gối · không có tên","Knee injury · not in squad"),1],
@@ -1684,6 +1699,82 @@ html:root[data-look="light"] .bdwm{opacity:.16}
     return '<div class="row"><span>'+r[1]+(r[3]||'')+'</span><span class="lab">'+r[0]+'</span><span>'+r[2]+(r[3]||'')+'</span><div class="bar"><i style="width:'+(r[1]/t*100)+'%"></i><i style="width:'+(r[2]/t*100)+'%"></i></div></div>'}).join('')+'</div>'}
   var SHOT=L("Cú sút","Shots"),BLK=L("Bị chặn","Blocked"),RF=L("Chân phải","Right foot");
   var REP={
+    hp:function(){
+      function H4(t){return '<h4 class="rh">'+t+'</h4>'}
+      var HP="Hải Phòng";
+      // [num, name, eur, off, extra]; CAHN (red) attacking right, top = their left
+      var CAL_=[[[30,"Y Eli Niê",71000]],[[5,"Đ. V. Hậu",185000],[68,"B. H. V. Anh",305000,"46"],[38,"L. Adou",220000]],
+        [[7,"Q. V. Pendant",485000],[6,"S. Mauk",630000,"76","⚽"],[14,"D. Sabater",260000],[88,"L. V. Đô",235000,"76"]],
+        [[19,"Q. Hải (C)",435000]],[[10,"Léo Artur",420000,"89","⚽"],[90,"B. Perea",320000,"71"]]];
+      var HPL=[[[30,"N. V. Toản",54000]],[[15,"N. N. Tú",48000],[97,"E. Orozco",185000],[5,"T. P. Dang",53000],[39,"V. T. Nguyen",81000]],
+        [[77,"H. S. Nguyen (C)",155000,"56"],[19,"M. D. Le",71000,"56"],[99,"J. M. Mpande",205000,null,"🟨"],[10,"C. Vasconcelos",53000,"76"]],
+        [[7,"H. T. D. Khang",null,"76"],[9,"M. Makarić",310000,"90"]]];
+      function pitch(){var w=800,h=400,p='<rect x="0" y="0" width="'+w+'" height="'+h+'" rx="6" fill="var(--pitch)"/>';
+        p+='<g fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"><rect x="8" y="8" width="'+(w-16)+'" height="'+(h-16)+'"/><line x1="'+w/2+'" y1="8" x2="'+w/2+'" y2="'+(h-8)+'"/><circle cx="'+w/2+'" cy="'+h/2+'" r="44"/><rect x="8" y="'+(h/2-80)+'" width="70" height="160"/><rect x="'+(w-78)+'" y="'+(h/2-80)+'" width="70" height="160"/></g>';
+        function side(cols,xs,team){cols.forEach(function(col,ci){col.forEach(function(pl,ri){var x=xs[ci],yy=h/(col.length+1)*(ri+1);
+          p+='<g class="pl"><circle cx="'+x+'" cy="'+(yy-8)+'" r="15" fill="'+(team?'#ffffff':'var(--red)')+'" stroke="'+(team?'#9aa':'#fff')+'" stroke-width="1.5"/>'+
+            '<text x="'+x+'" y="'+(yy-3.5)+'" font-size="12" font-weight="800" text-anchor="middle" fill="'+(team?'#1f1414':'#fff')+'">'+pl[0]+'</text>'+
+            '<text class="kq q0" x="'+x+'" y="'+(yy+22)+'" font-size="11" font-weight="600" text-anchor="middle" fill="#fff">'+pl[1]+'</text>'+
+            '<text class="kq q1" x="'+x+'" y="'+(yy+22)+'" font-size="11" font-weight="700" text-anchor="middle" fill="var(--gold)"'+(pl[2]?' data-eur="'+pl[2]+'"':'')+'>'+(pl[2]?'':'–')+'</text>'+
+            (pl[3]?'<text x="'+(x+15)+'" y="'+(yy-20)+'" font-size="10" font-weight="700" fill="#ffd27a">↓'+pl[3]+"'</text>":'')+
+            (pl[4]?'<text x="'+(x-17)+'" y="'+(yy-20)+'" font-size="10" text-anchor="end" fill="#ffd27a">'+pl[4]+'</text>':'')+'</g>'})})}
+        side(CAL_,[50,140,232,312,385],0);side(HPL,[750,668,580,440],1);
+        return '<div class="pitchwrap kgv" data-v="0"><svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Line-ups 3-4-1-2 v 4-4-2">'+p+'</svg></div>'}
+      function eur(v){return v?'<span data-eur="'+v+'"></span>':'<span class="muted">–</span>'}
+      // [minute, num, name, off, eur, extra, me]
+      var SC=[["46'",9,"Nguyễn Đình Bắc","B. H. V. Anh",370000,"⚽ 85'",1],["71'",12,"Hoàng Văn Toản","B. Perea",130000],["76'",4,"Phan Ngọc Tín","S. Mauk",110000],
+        ["76'",11,"Lê Phạm Thành Long","L. V. Đô",260000],["89'",18,"Đinh Thanh Bình","L. Artur",93000]];
+      var SH=[["56'",95,"Joel Tagueu","M. D. Le",265000],["56'",6,"Nguyễn Công Phượng","H. S. Nguyen",81000,"⚽ 60'"],["76'",31,"Nguyễn Hữu Thái Bảo","H. T. D. Khang",77000],
+        ["76'",11,"Minh Di Ho","C. Vasconcelos",105000],["90'",27,"Hoàng Văn Tuyển","M. Makarić",null]];
+      var BC=[[23,"Thanh Vinh Vu",27000],[26,"Hà Văn Phương",53000],[21,"Trần Đình Trọng",240000],[15,"Bùi Xuân Thịnh",49000]];
+      var BH=[[25,"Trần Đình Minh Hoàng",23000],[35,"Quoc Anh Vu",null],[13,"Anh Tuan Nguyen",27000],[18,"Vũ Hoàng Thảo",null]];
+      function subs(arr){return arr.map(function(s){return '<div class="kv"><span><b class="num" style="color:var(--green)">'+s[0]+'</b> <b class="num">'+s[1]+'</b> '+(s[6]?'<b>'+s[2]+'</b>':s[2])+' <span class="note">↔ '+s[3]+(s[5]?' · '+s[5]:'')+'</span></span><b class="num">'+eur(s[4])+'</b></div>'}).join('')}
+      function bench(arr){return arr.map(function(s){return '<div class="kv"><span><b class="num">'+s[0]+'</b> '+s[1]+'</span><b class="num">'+eur(s[2])+'</b></div>'}).join('')}
+      // [team, P, W, D, L, GF, GA]
+      var VT=[["Thép Xanh Nam Định",12,8,3,1,22,8],[CA,11,7,3,1,18,7],["Hà Nội",12,8,0,4,22,16],["Ninh Bình",12,7,1,4,19,14],["Sông Lam Nghệ An",12,5,6,1,17,10],[HP,12,5,1,6,22,22],["Thanh Hoá",12,4,4,4,14,19],
+        ["Hồng Lĩnh Hà Tĩnh",12,4,3,5,15,17],["Công An TP.HCM",11,4,2,5,15,13],["Bắc Ninh",11,3,3,5,9,11],["SHB Đà Nẵng",12,3,3,6,11,18],["Hoàng Anh Gia Lai",11,3,0,8,15,24],["Thể Công – Viettel",11,1,4,6,10,18],["Thành Phố Đồng Nai",11,2,1,8,6,18]];
+      var vt='<div class="tbl"><table><thead><tr><th class="l">#</th><th class="l">'+L('Đội','Team')+'</th><th>'+L('Tr','P')+'</th><th>'+L('T','W')+'</th><th>'+L('H','D')+'</th><th>'+L('B','L')+'</th><th>'+L('BT','Goals')+'</th><th>'+L('Đ','Pts')+'</th></tr></thead><tbody>'+
+        VT.map(function(r,i){return '<tr'+(r[0]===CA?' class="me"':'')+'><td class="l num">'+(i+1)+'</td><td class="l">'+r[0]+'</td><td class="num">'+r[1]+'</td><td class="num">'+r[2]+'</td><td class="num">'+r[3]+'</td><td class="num">'+r[4]+'</td><td class="num">'+r[5]+':'+r[6]+'</td><td class="num"><b>'+(r[2]*3+r[3])+'</b></td></tr>'}).join('')+'</tbody></table></div>';
+      return '<div class="eyebrow">'+L("V.League 1 · vòng 12 · 17/12/2026 · 19:15","V.League 1 · round 12 · 17 Dec 2026 · 19:15")+'</div>'+
+      '<div class="mh"><div class="t">'+CA+'</div><div class="sc num">3–1</div><div class="t">'+HP+'</div><div class="meta">'+L("SVĐ Hàng Đẫy, Hà Nội · HLV Mano Pölking – Đặng Văn Thành · 3-4-1-2 v 4-4-2 · Đình Bắc vào sân phút 46 thay Bùi Hoàng Việt Anh","Hàng Đẫy Stadium, Hanoi · coaches Mano Pölking – Đặng Văn Thành · 3-4-1-2 v 4-4-2 · Đình Bắc came on in the 46th minute for Bùi Hoàng Việt Anh")+'</div></div>'+
+      tiles([[L("Số áo","Shirt"),"9"],[L("Vào sân","On"),"46'"],[L("Phút","Minutes"),"45'"],[L("Bàn thắng","Goal"),"85'"],[L("Bình chọn","Fan vote"),"45%"],[L("Giá trị","Value"),'<span data-eur="370000"></span>'],[L("Điểm","Rating"),"–"]])+
+      '<div class="note" style="margin:4px 0 12px">'+L("Đình Bắc vào sân đầu hiệp hai và ghi bàn ấn định 3–1 phút 85. Sofascore không có điểm và thống kê cá nhân cho trận này, nên trận chỉ được tính vào số trận, số phút và bàn thắng, không tính vào điểm trung bình hay phong độ.","Đình Bắc came on at the start of the second half and scored the 85th-minute goal for 3–1. Sofascore has no rating or player stats for this game, so it counts towards his appearances, minutes and goals, not his average rating or form.")+'</div>'+
+      '<div class="grid2"><div>'+H4(L("Diễn biến","Match events"))+kv([
+        ["40'",L("⚽ 1–0 Léo Artur","⚽ 1–0 Léo Artur")],
+        ["45'",L("Hết hiệp một 1–0","Half-time 1–0")],
+        ["46'",L("🔁 <b>Nguyễn Đình Bắc</b> thay Bùi Hoàng Việt Anh","🔁 <b>Nguyễn Đình Bắc</b> on for Bùi Hoàng Việt Anh")],
+        ["56'",L("🔁 Hải Phòng: Joel Tagueu thay M. D. Le, Nguyễn Công Phượng thay H. S. Nguyen","🔁 Hải Phòng: Joel Tagueu on for M. D. Le, Nguyễn Công Phượng on for H. S. Nguyen")],
+        ["60'",L("⚽ 1–1 Nguyễn Công Phượng","⚽ 1–1 Nguyễn Công Phượng")],
+        ["66'",L("⚽ 2–1 Stefan Mauk","⚽ 2–1 Stefan Mauk")],
+        ["71'",L("🔁 Hoàng Văn Toản thay Perea","🔁 Hoàng Văn Toản on for Perea")],
+        ["76'",L("🔁 Ngọc Tín thay Mauk, Thành Long thay Văn Đô","🔁 Ngọc Tín on for Mauk, Thành Long on for Văn Đô")],
+        ["76'",L("🔁 Hải Phòng: Nguyễn Hữu Thái Bảo thay H. T. D. Khang, Minh Di Ho thay C. Vasconcelos","🔁 Hải Phòng: Nguyễn Hữu Thái Bảo on for H. T. D. Khang, Minh Di Ho on for C. Vasconcelos")],
+        ["83'",L("🟨 J. M. Mpande · Hải Phòng","🟨 J. M. Mpande · Hải Phòng")],
+        ["85'",L("⚽ 3–1 <b>Nguyễn Đình Bắc</b>","⚽ 3–1 <b>Nguyễn Đình Bắc</b>")],
+        ["89'",L("🔁 Đinh Thanh Bình thay Léo Artur","🔁 Đinh Thanh Bình on for Léo Artur")],
+        ["90'",L("🔁 Hải Phòng: Hoàng Văn Tuyển thay M. Makarić","🔁 Hải Phòng: Hoàng Văn Tuyển on for M. Makarić")],
+        ["FT",L("Hết trận 3–1","Full time 3–1")]])+'</div>'+
+      '<div>'+H4(L("Bình chọn cầu thủ hay nhất trận","Fans' player of the match"))+
+        [["N. Đ. Bắc",45],["L. Artur",33],["N. Q. Hải",10],["S. Mauk",10]].map(function(v,i){return '<div class="vote'+(i?'':' top')+'"><span>'+v[0]+'</span><div class="vt"><i style="width:'+v[1]+'%"></i></div><b class="num">'+v[1]+'%</b></div>'}).join('')+
+        '<div class="note" style="margin:6px 0 12px">'+L("Người hâm mộ chọn Đình Bắc là cầu thủ hay nhất trận với 45% (19 phiếu), hơn Léo Artur (33%) 12 điểm phần trăm; Quang Hải và Mauk cùng 10%.","Fans voted Đình Bắc player of the match with 45% (19 votes), 12 points ahead of Léo Artur (33%); Quang Hải and Mauk 10% each.")+'</div>'+
+        H4(L("Thẻ phạt · CAHN – Hải Phòng","Cards · CAHN – Hải Phòng"))+cmp([[L("Thẻ vàng","Yellow cards"),0,1],[L("Thẻ đỏ","Red cards"),0,0]])+
+        '<div class="note" style="margin-top:6px">'+L("Sofascore chưa có thống kê đội cho trận này.","Sofascore has no team stats for this game yet.")+'</div></div></div>'+
+      H4(L("Đội hình ra sân · 3-4-1-2 v 4-4-2","Line-ups · 3-4-1-2 v 4-4-2"))+
+        '<div class="pick kgvp" style="margin-bottom:8px">'+[L("Tên cầu thủ","Names"),L("Giá trị chuyển nhượng","Market value")].map(function(t,i){return '<button class="chip" data-kgv="'+i+'" aria-pressed="'+(i===0)+'">'+t+'</button>'}).join('')+'</div>'+pitch()+
+        '<div class="note" style="margin-top:6px">'+L("CAHN (đỏ) tấn công sang phải. ↓ = phút rời sân. Đình Bắc vào sân từ ghế dự bị (xem bên dưới).","CAHN (red) attack to the right. ↓ = minute subbed off. Đình Bắc came off the bench (see below).")+'</div>'+
+        kv([[L("Giá trị đội hình xuất phát","Starting XI value")+' <span class="note">(CAHN – Hải Phòng)</span>','<span data-eur="3600000"></span> – <span data-eur="1200000"></span>']])+
+      '<div class="grid2"><div>'+H4(L("Thay người · CAHN","Substitutes · CAHN"))+subs(SC)+'<div class="note" style="margin:8px 0 2px">'+L("Dự bị không vào sân","Unused")+'</div>'+bench(BC)+'</div>'+
+        '<div>'+H4(L("Thay người · Hải Phòng","Substitutes · Hải Phòng"))+subs(SH)+'<div class="note" style="margin:8px 0 2px">'+L("Dự bị không vào sân","Unused")+'</div>'+bench(BH)+'</div></div>'+
+      '<div class="grid2"><div>'+H4(L("BXH V.League 1 · cập nhật 17/12","V.League 1 table · as of 17 Dec"))+vt+'<p class="note">'+L("Vòng 12 chưa đá xong. Trước trận: CAHN hạng 2 (21 điểm), Hải Phòng hạng 6 (16 điểm).","Round 12 not yet complete. Before the game: CAHN 2nd (21 pts), Hải Phòng 6th (16 pts).")+'</p></div>'+
+        '<div>'+H4(L("Đối đầu gần đây","Recent head-to-head"))+kv([
+          [L("17/12/2026 · V.League 1","17 Dec 2026 · V.League 1"),"CAHN 3–1 Hải Phòng"],
+          [L("02/05/2026 · V.League 1","2 May 2026 · V.League 1"),"Hải Phòng 0–2 CAHN"],
+          [L("13/09/2025 · V.League 1","13 Sep 2025 · V.League 1"),"CAHN 2–1 Hải Phòng"],
+          [L("22/06/2025 · V.League 1","22 Jun 2025 · V.League 1"),"CAHN 2–0 Hải Phòng"]])+
+        H4(L("Lịch tiếp theo của CAHN","CAHN's next fixtures"))+kv([
+          [L("21/12/2026 · 18:00 · V.League 1","21 Dec 2026 · 18:00 · V.League 1"),"SHB Đà Nẵng – CAHN"],
+          [L("25/12/2026 · 19:15 · V.League 1","25 Dec 2026 · 19:15 · V.League 1"),"CAHN – Bắc Ninh"]])+'</div></div>'+
+      '<div class="note">'+L("Nguồn: Sofascore.","Source: Sofascore.")+'</div>'},
     hagl:function(){
       function H4(t){return '<h4 class="rh">'+t+'</h4>'}
       function rcl(v){return v>=8?'#f0b545':v>=7?'#2f4a8a':v>=6.5?'#efe3c8':v>=6?'#f3e27a':'#7a1f2b'}
@@ -2302,8 +2393,7 @@ html:root[data-look="light"] .bdwm{opacity:.16}
   // ---------- fixtures ----------
   var HD=L("SVĐ Hàng Đẫy, Hà Nội","Hàng Đẫy Stadium, Hanoi");
   // [ISO date or month "YYYY-MM", time, comp, home, away, venue, note]
-  var FIX=[["2026-12-17","19:15","VL1",CA,"Hải Phòng",HD,L("Vòng 12","Round 12")],
-    ["2026-12-21","18:00","VL1","SHB Đà Nẵng",CA,L("SVĐ Chi Lăng, Đà Nẵng","Chi Lăng Stadium, Đà Nẵng"),L("Vòng 13","Round 13")],
+  var FIX=[["2026-12-21","18:00","VL1","SHB Đà Nẵng",CA,L("SVĐ Chi Lăng, Đà Nẵng","Chi Lăng Stadium, Đà Nẵng"),L("Vòng 13","Round 13")],
     ["2026-12-25","19:15","VL1",CA,"Bắc Ninh",HD,L("Đá bù vòng 8","Rearranged round 8")],
     ["2027-01-10","","NT","UAE",VN,"",L("Asian Cup 2027 · đã hoãn","2027 Asian Cup · postponed")],
     ["2027-02-09","19:15","ACLE",CA,"Beijing FC",HD,""],
@@ -2497,7 +2587,6 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
   var _rc=renderCal;renderCal=function(){_rc();bdayAdd();var nd=new Date(),b=$('calnow');if(b&&nd.getMonth()===BD.m&&nd.getDate()===BD.d)b.innerHTML='🎂 '+L('Hôm nay','Today')};
   window.addEventListener('hashchange',function(){var nd=new Date();if(location.hash==='#matches'&&nd.getMonth()===BD.m&&nd.getDate()===BD.d)confetti()});
   (function(){var nd=new Date();if(location.hash==='#matches'&&nd.getMonth()===BD.m&&nd.getDate()===BD.d)setTimeout(confetti,600)})();
-  window.__bdTest=confetti;
   // ---- calendar popup: one fixed height, centred content, multi-event toggle ----
   var _sp=showPop,popBase=0,popW=0;
   function popBaseH(){var p=$('fxcal-pop');if(!p)return 0;var w=p.parentNode.clientWidth;if(popBase&&popW===w)return popBase;
@@ -2543,9 +2632,9 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
   // ---------- season ----------
   var A=function(vi,en){return L(vi,en)};
   var SEAS=[
-    {k:"vl2627",lab:"V.League 1 · 26/27",club:CA,t:[[A("Trận","Apps"),8],[A("Đá chính","Started"),6],[A("Phút/trận","Min/game"),79],[A("Tổng phút","Minutes"),628],[A("Bàn","Goals"),1],[A("Kiến tạo","Assists"),1],[A("Điểm TB","Avg rating"),badge(6.46)]],
-      strip:[["05/09","5 Sep","HLHT 2–0",6.4],["10/09","10 Sep","Viettel 1–0",6.2],["20/09","20 Sep","Đồng Nai 3–0",6.6],["18/10","18 Oct","Hà Nội 1–2",6.6],["22/10","22 Oct","Thanh Hoá 1–1",6.8],["31/10","31 Oct","SLNA 1–1",6.0],["07/11","7 Nov","CA TP.HCM 2–1",6.6],["13/12","13 Dec","HAGL 3–1",6.5]],
-      g:[[A("Tấn công","Attacking"),[[A("Tần suất ghi bàn","Scoring frequency"),A("628 phút","628 min")],[A("Cú sút/trận","Shots per game"),"2.4"],[A("Trúng đích/trận","On target per game"),"0.6"],[A("Hiệu suất","Conversion"),"5%"],[A("Phạt đền","Penalties"),"0/0"]]],
+    {k:"vl2627",lab:"V.League 1 · 26/27",club:CA,note:A("Chỉ số mỗi trận và điểm trung bình tính trên 8 trận có dữ liệu chi tiết; trận gặp Hải Phòng (17/12) chưa có điểm và thống kê cá nhân.","Per-game stats and the average rating cover the 8 games with full data; the Hải Phòng game (17 Dec) has no rating or player stats."),t:[[A("Trận","Apps"),9],[A("Đá chính","Started"),6],[A("Phút/trận","Min/game"),75],[A("Tổng phút","Minutes"),673],[A("Bàn","Goals"),2],[A("Kiến tạo","Assists"),1],[A("Điểm TB","Avg rating"),badge(6.46)]],
+      strip:[["05/09","5 Sep","HLHT 2–0",6.4],["10/09","10 Sep","Viettel 1–0",6.2],["20/09","20 Sep","Đồng Nai 3–0",6.6],["18/10","18 Oct","Hà Nội 1–2",6.6],["22/10","22 Oct","Thanh Hoá 1–1",6.8],["31/10","31 Oct","SLNA 1–1",6.0],["07/11","7 Nov","CA TP.HCM 2–1",6.6],["13/12","13 Dec","HAGL 3–1",6.5],["17/12","17 Dec","Hải Phòng 3–1",null]],
+      g:[[A("Tấn công","Attacking"),[[A("Tần suất ghi bàn","Scoring frequency"),A("337 phút","337 min")],[A("Cú sút/trận","Shots per game"),"2.4"],[A("Trúng đích/trận","On target per game"),"0.6"],[A("Hiệu suất","Conversion"),"5%"],[A("Phạt đền","Penalties"),"0/0"]]],
         [A("Chuyền bóng","Passing"),[[A("Chuyền quyết định","Key passes"),"1.4"],[A("Chuyền chính xác","Accurate passes"),"18.4 (84%)"],[A("Chuyền dài","Long balls"),"1.0 (73%)"],[A("Tạt bóng","Crosses"),"0.3 (29%)"]]],
         [A("Phòng ngự","Defending"),[[A("Thu hồi/trận","Recoveries per game"),"2.1"],[A("Bị qua người/trận","Dribbled past"),"0.5"],[A("Phá bóng/trận","Clearances"),"0.0"],[A("Lỗi dẫn đến cú sút","Errors to shot"),0]]],
         [A("Khác (mỗi trận)","Other (per game)"),[[A("Rê bóng thành công","Successful dribbles"),"1.0 (36%)"],[A("Tranh chấp thắng","Duels won"),"4.3 (30%)"],[A("Không chiến thắng","Aerials won"),"0.4 (38%)"],[A("Phạm lỗi / bị phạm lỗi","Fouls / fouled"),"0.8 / 1.0"],[A("Việt vị","Offsides"),"0.3"]]],
@@ -2664,8 +2753,8 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
   function pt(i,v){var a=-Math.PI/2+i*2*Math.PI/5,r=R*v/100;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]}
   function poly(o){return AX.map(function(x,i){return pt(i,o[x[0]]).map(function(n){return n.toFixed(1)}).join(',')}).join(' ')}
   function svg(){var back=YRS.filter(function(y){return y!==front}),g='';
-    [20,40,60,80,100].forEach(function(v){g+='<polygon points="'+AX.map(function(x,i){return pt(i,v).join(',')}).join(' ')+'" fill="'+(v===100?'rgba(255,255,255,.035)':'none')+'" stroke="rgba(255,255,255,'+(v===100?.22:.09)+')" stroke-width="1"/>'});
-    AX.forEach(function(x,i){var p=pt(i,100);g+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="rgba(255,255,255,.09)"/>'});
+    [20,40,60,80,100].forEach(function(v){g+='<polygon class="rg'+(v===100?' out':'')+'" points="'+AX.map(function(x,i){return pt(i,v).join(',')}).join(' ')+'" fill="'+(v===100?'rgba(255,255,255,.035)':'none')+'" stroke="rgba(255,255,255,'+(v===100?.22:.09)+')" stroke-width="1"/>'});
+    AX.forEach(function(x,i){var p=pt(i,100);g+='<line class="rg" x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="rgba(255,255,255,.09)"/>'});
     back.forEach(function(y){g+='<polygon class="ab" points="'+poly(ATTR[y])+'" fill="rgba(74,95,168,.12)" stroke="#7F93D8" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>'});
     g+='<polygon class="af" points="'+poly(ATTR[front])+'" fill="rgba(233,175,78,.30)" stroke="#E9AF4E" stroke-width="2.5" stroke-linejoin="round" filter="url(#aglow)"/>';
     AX.forEach(function(x,i){var p=pt(i,ATTR[front][x[0]]);g+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.6" fill="#E9AF4E" stroke="#2a1214" stroke-width="1.5"/>'});
@@ -2699,7 +2788,7 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
       '<div class="crg"><h4>'+L('Hỗ trợ','Helpers')+'</h4>'+P('k','K','Kat',L('Nhập số liệu','Data entry'))+P('f','♥',L('Các fan xinh đẹp khác','All the other lovely fans'),L('Cổ vũ và góp ý','Cheering and feedback'))+'</div>'+
       '<div class="crg"><h4>'+L('Nguồn dữ liệu','Data sources')+'</h4>'+chips(['Sofascore','the-afc.com','aseanutdfc.com','VPF','VFF','VnExpress','Tuổi Trẻ','Thanh Niên','Lao Động','VietnamPlus','Tiền Phong','QĐND','VOV','VietNamNet','Wikipedia',L('và các báo khác','and other papers')])+'</div>'+
       '<div class="crg"><h4>'+L('Ảnh','Photos')+'</h4>'+chips(['Thang Nguyen','Tiền Phong','VTVcab / Cúp Chiến Thắng','ANTA Việt Nam','VnExpress','Công An Hà Nội'])+'</div>'+
-      '<div class="note crf">'+L('Cập nhật lần cuối: 15/12/2026 · Không có nội dung cá cược.','Last updated 15 Dec 2026 · No betting content.')+'</div>';
+      '<div class="note crf">'+L('Cập nhật lần cuối: 18/12/2026 · Không có nội dung cá cược.','Last updated 18 Dec 2026 · No betting content.')+'</div>';
       d.querySelector('.crx').addEventListener('click',close)}
     function open(){render();d.hidden=false;document.body.style.overflow='hidden';try{d.querySelector('.crx').focus({preventScroll:true})}catch(e){}}
     function close(){d.hidden=true;document.body.style.overflow='';try{btn.focus({preventScroll:true})}catch(e){}}
@@ -2718,7 +2807,7 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
       '<div class="dbw">'+rows.map(function(r){var lo=Math.min.apply(null,r.v),hi=Math.max.apply(null,r.v),same=lo===hi;
         return '<div class="dbr"><div class="dbn">'+AXN[r.k]+'<small>'+r.k.toUpperCase()+'</small></div><div class="dbt"><div class="ax"></div>'+[0,25,50,75,100].map(function(t){return '<i class="tk" style="left:'+t+'%"></i>'}).join('')+
           (same?'':'<div class="seg" style="left:'+lo+'%;width:'+(hi-lo)+'%"></div>')+
-          r.v.map(function(v,i){return (same&&i<r.v.length-1)?'':'<span class="dot '+col(i)+'" style="left:'+v+'%" title="'+YR[i]+': '+v+'"></span><span class="lab '+col(i)+'" style="left:'+v+'%">'+v+'</span>'}).join('')+
+          r.v.map(function(v,i){var near=!same&&hi-lo<5,sd=near?(v===lo?' sl':' sr'):'';return (same&&i<r.v.length-1)?'':'<span class="dot '+col(i)+'" style="left:'+v+'%" title="'+YR[i]+': '+v+'"></span><span class="lab '+col(i)+sd+'" style="left:'+v+'%">'+v+'</span>'}).join('')+
           '</div><div class="dbd'+(r.d>0?' up':r.d<0?' dn':' eq')+'">'+(r.d>0?'+'+r.d:r.d<0?r.d:'=')+'</div></div>'}).join('')+'</div>'+
       '<div class="legend dbkey">'+YR.map(function(y,i){return '<span><i class="'+col(i)+'"></i>'+y+'</span>'}).join('')+'</div>'+
       '<div class="note">'+A("Nguồn: Sofascore, thang 0–100, ảnh chụp tháng 12 mỗi năm. Xếp theo mức tăng.","Source: Sofascore, 0–100 scale, a snapshot each December. Sorted by gain.")+'</div>'})();
@@ -2736,7 +2825,7 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
                          ["AFC Champions League Two",R([6,328,1,0,6.67, 17,5,3, 10,3,5, 118,81.4,1,25.0,1,11.1, 1,0,1,2,0,0,0, _,_])],
                          ["Shopee Cup",R([2,135,0,0,_, _,_,_, _,_,_, _,_,_,_,_,_, _,_,_,_,_,_,_, _,_])],
                          [SCN,R([1,28,1,0,7.70, 2,2,1, 0,_,1, 4,66.7,1,50.0,0,_, 0,0,0,0,_,0,0, 0.91,0.00])]]},
-   {s:"26/27",club:CA,c:[["V.League 1",R([8,585,1,1,6.46, 19,5,1, 11,_,8, 147,84.5,8,72.7,2,28.6, 2,0,1,0,4,1,3, 2.56,0.67])],
+   {s:"26/27",club:CA,c:[["V.League 1",(function(o){o.rmp=8;return o})(R([9,630,2,1,6.46, 19,5,1, 11,_,8, 147,84.5,8,72.7,2,28.6, 2,0,1,0,4,1,3, 2.56,0.67]))],
                          ["AFC Champions League Elite",R([3,145,0,0,6.80, 4,2,0, 2,0,3, 52,85.2,0,_,0,_, 0,0,1,1,0,0,2, 0.42,0.15])],
                          ["ASEAN Club Championship",R([1,40,0,0,6.70, 2,0,_, 2,_,1, 12,85.7,0,_,0,_, 0,0,0,0,_,0,1, 0.08,0.15])]]}];
   // attempts behind each percentage, so totals are recalculated, not averaged
@@ -2744,7 +2833,7 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
   SEAS.forEach(function(S){S.c.forEach(function(c){var o=c[1];o.pa=att(o.aps,o.app);o.la=att(o.alb,o.lbp);o.ca=att(o.acr,o.cap)})});
   function sum(rows,k){var t=null;rows.forEach(function(o){if(o[k]!=null)t=(t||0)+o[k]});return t}
   function agg(rows){var o={};['mp','mi','g','a','sh','sot','bcm','kp','bcc','dr','aps','alb','acr','yc','rc','drp','tk','it','bls','adw','xg','xa','pa','la','ca'].forEach(function(k){o[k]=sum(rows,k)});
-    var rn=0,rd=0;rows.forEach(function(x){if(x.r!=null){rn+=x.r*x.mp;rd+=x.mp}});o.r=rd?rn/rd:null;
+    var rn=0,rd=0;rows.forEach(function(x){if(x.r!=null){var w=x.rmp||x.mp;rn+=x.r*w;rd+=w}});o.r=rd?rn/rd:null;
     o.app=o.pa?o.aps/o.pa*100:null;o.lbp=o.la?o.alb/o.la*100:null;o.cap=o.ca?o.acr/o.ca*100:null;
     o.mk={};['g','a','sh','sot','bcm','kp','bcc','dr','aps','alb','acr','yc','rc','drp','tk','it','bls','adw','xg','xa'].forEach(function(k){var m=null;rows.forEach(function(x){if(x[k]!=null&&x.mi!=null)m=(m||0)+x.mi});o.mk[k]=m});
     o.mk.gi=o.mk.g;o.mk.xgi=o.mk.xg;return o}
@@ -2774,7 +2863,7 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
       return '<button class="cst-card" data-cs="'+i+'" aria-pressed="false"><span class="cy">'+S.s+'</span><span class="cc">'+nm(S.club)+'</span>'+
         '<span class="cl"><span>'+t.mp+' '+A("trận","apps")+' · '+(t.g||0)+' '+A("bàn","gls")+'</span>'+(t.r!=null?badge(t.r):'')+'</span></button>'}).join('')+'</div></div>'+
     '<div class="tbl cst-tbl"><table><thead><tr></tr></thead><tbody></tbody><tfoot></tfoot></table></div><div class="cst-leg"></div>'+
-    '<div class="note">'+A("Nguồn: Sofascore, đến 13/12/2026. Bấm một mùa để làm nổi bật, bấm lần nữa để xem toàn bộ. Siêu cúp được tính vào mùa giải mà trận đấu khép lại; Shopee Cup bổ sung ngoài Sofascore. “–” là không có dữ liệu; tổng chỉ cộng phần có dữ liệu.","Source: Sofascore, to 13 Dec 2026. Tap a season to highlight it, tap again for the whole career. Super Cup counted in the season it closes; Shopee Cup added from outside Sofascore. “–” means no data; totals add only what is known.")+'</div>';
+    '<div class="note">'+A("Nguồn: Sofascore, đến 17/12/2026. Bấm một mùa để làm nổi bật, bấm lần nữa để xem toàn bộ. Siêu cúp được tính vào mùa giải mà trận đấu khép lại; Shopee Cup bổ sung ngoài Sofascore. “–” là không có dữ liệu; tổng chỉ cộng phần có dữ liệu.","Source: Sofascore, to 17 Dec 2026. Tap a season to highlight it, tap again for the whole career. Super Cup counted in the season it closes; Shopee Cup added from outside Sofascore. “–” means no data; totals add only what is known.")+'</div>';
   var tw=box.querySelector('.cst-tbl');
   function draw(){var cols=TABS[tab][1],top=sel<0?SEAS.length-1:sel;
     [].forEach.call(box.querySelectorAll('.cst-tabs button'),function(b,i){b.setAttribute('aria-selected',i===tab);b.classList.toggle('on',i===tab)});
@@ -2802,13 +2891,13 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
   })();
 
   $('club-head').innerHTML=heads([["Mùa giải","Season",1],["Câu lạc bộ","Club",1],MP,GL,MP,GL,MP,GL,MP,GL,MP,GL]);
-  var CW=[["2026–27",CA,8,1,0,0,3,0,1,0,12,1],["2025–26",CA,23,10,1,0,7,2,3,1,34,13],["2024–25",CA,15,1,2,0,null,null,5,3,22,4],["2023–24","Quảng Nam",11,2,1,1,null,null,null,null,12,3],["2023","Quảng Nam",14,8,2,0,null,null,null,null,16,8],["2022","Quảng Nam B",9,6,null,null,null,null,null,null,9,6]];
+  var CW=[["2026–27",CA,9,2,0,0,3,0,1,0,13,2],["2025–26",CA,23,10,1,0,7,2,3,1,34,13],["2024–25",CA,15,1,2,0,null,null,5,3,22,4],["2023–24","Quảng Nam",11,2,1,1,null,null,null,null,12,3],["2023","Quảng Nam",14,8,2,0,null,null,null,null,16,8],["2022","Quảng Nam B",9,6,null,null,null,null,null,null,9,6]];
   $('club-body').innerHTML=CW.map(function(r){return '<tr><td class="l">'+r[0]+'</td><td class="l">'+r[1]+'</td>'+r.slice(2).map(cell).join('')+'</tr>'}).join('')+
     '<tr class="tot"><td class="l">'+A("Tổng","Total")+'</td><td class="l">'+A("Sự nghiệp","Career")+'</td>'+[2,3,4,5,6,7,8,9,10,11].map(function(c){var t=0;CW.forEach(function(r){t+=r[c]||0});return t}).map(cell).join('')+'</tr>';
   var TR=[["15/08/2024","15 Aug 2024",CA,'<span class="fee" data-eur="130000"></span>',A("Chuyển nhượng","Transfer")],["13/03/2024","13 Mar 2024","Quảng Nam","",A("Hết hạn mượn","End of loan")],["09/03/2024","9 Mar 2024","Hà Nội","",A("Cho mượn","Loan")],["01/07/2022","1 Jul 2022","Quảng Nam","",A("Lên đội một","Promoted")],["01/01/2018","1 Jan 2018",A("Tạm nghỉ","Career break"),"",A("Rời học viện SLNA","Left SLNA academy")]];
   $('transfers').innerHTML=TR.map(function(t){return '<div class="trn"><span class="d num">'+A(t[0].slice(3),t[1].replace(/^\d+ /,''))+'</span><span><b>'+t[2]+'</b><br><span class="note">'+A(t[0],t[1])+' · '+t[4]+'</span></span>'+(t[3]||'<span></span>')+'</div>'}).join('');
   $('lt-head').innerHTML=heads([["#","#"],["CLB","Club",1],["Tr","P"],["T","W"],["H","D"],["B","L"],["BT","GF"],["BB","GA"],["HS","GD"],["Điểm","Pts"]]);
-  var LT=[["Thép Xanh Nam Định",7,3,1,21,8],[CA,6,3,1,15,6],["Hà Nội",7,0,4,18,14],["Ninh Bình",6,1,4,18,14],["Sông Lam Nghệ An",4,6,1,14,9],["Hải Phòng",5,1,5,21,19],["Thanh Hoá",4,4,3,12,15],["Hồng Lĩnh Hà Tĩnh",4,3,4,15,16],["Công An TP.HCM",4,2,5,15,13],["Bắc Ninh",3,3,4,9,10],["SHB Đà Nẵng",3,3,5,10,15],["Hoàng Anh Gia Lai",3,0,8,15,24],["Thể Công – Viettel",1,4,6,10,18],["Thành Phố Đồng Nai",2,1,8,6,18]];
+  var LT=[["Thép Xanh Nam Định",8,3,1,22,8],[CA,7,3,1,18,7],["Hà Nội",8,0,4,22,16],["Ninh Bình",7,1,4,19,14],["Sông Lam Nghệ An",5,6,1,17,10],["Hải Phòng",5,1,6,22,22],["Thanh Hoá",4,4,4,14,19],["Hồng Lĩnh Hà Tĩnh",4,3,5,15,17],["Công An TP.HCM",4,2,5,15,13],["Bắc Ninh",3,3,5,9,11],["SHB Đà Nẵng",3,3,6,11,18],["Hoàng Anh Gia Lai",3,0,8,15,24],["Thể Công – Viettel",1,4,6,10,18],["Thành Phố Đồng Nai",2,1,8,6,18]];
   $('lt-body').innerHTML=LT.map(function(r,i){var gd=r[4]-r[5];return '<tr'+(r[0]===CA?' class="me"':'')+'><td>'+(i+1)+'</td><td class="l">'+r[0]+'</td><td>'+(r[1]+r[2]+r[3])+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td><td>'+(gd>0?'+':'')+gd+'</td><td><b>'+(r[1]*3+r[2])+'</b></td></tr>'}).join('');
 
   // ---------- honours ----------
@@ -3031,7 +3120,8 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     if(!FL.uid){jsonp('method=flickr.urls.lookupUser&url='+encodeURIComponent('https://www.flickr.com/photos/'+FCFG.user+'/'),function(d){FL.uid=d.user.id;FL.busy=false;loadFlickr()});return}
     jsonp('method=flickr.photosets.getPhotos&photoset_id='+FCFG.album+'&user_id='+encodeURIComponent(FL.uid)+'&extras=url_c,url_l,url_h,date_taken&media=photos&privacy_filter=1&per_page=30&page='+(FL.page+1),function(d){
       var ps=d.photoset;FL.page=+ps.page;FL.pages=+ps.pages;FL.total=+ps.total;
-      (ps.photo||[]).forEach(function(p){var u=p.url_c||p.url_l||p.url_h;if(!u)return;var t=(p.title||'').trim();if(/^(_?DSC|IMG|P\d|DJI)/i.test(t))t='';t=esc(t);
+      var FOK=/^https:\/\/([a-z0-9-]+\.)*staticflickr\.com\/[\w\/.-]+$/;
+      (ps.photo||[]).forEach(function(p){var u=p.url_c||p.url_l||p.url_h;if(!u||!FOK.test(u))return;if(p.url_l&&!FOK.test(p.url_l))p.url_l=null;var t=(p.title||'').trim();if(/^(_?DSC|IMG|P\d|DJI)/i.test(t))t='';t=esc(t);
         MED.push({type:'photo',fl:1,pid:p.id,i:MED.length,url:u,big:p.url_l||u,w:+(p.width_c||p.width_l||0)||undefined,h:+(p.height_c||p.height_l||0)||undefined,vi:t,en:t,tag:'',date:(p.datetaken||'').slice(0,10)})});
       FL.busy=false;renderMedia()})}
   function plabel(m){if(TAGS[m.tag])return TAGS[m.tag];if(m.fl&&m.date){var d=m.date.split('-').reverse().join('/');return A('Chụp ngày '+d,'Taken '+d)}return ''}
