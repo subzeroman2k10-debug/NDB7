@@ -18,6 +18,64 @@ html[data-look="light"] #attr .rg.out{stroke:rgba(60,28,20,.26);fill:rgba(60,28,
 /* labels of two close values sit either side of the dots */
 .dbt .lab.sl{transform:translateX(calc(-100% + 3px))}
 .dbt .lab.sr{transform:translateX(-3px)}
+/* Đà Nẵng report: tunnel video + Facebook post (22/12/2026) */
+.bro{margin:22px 0}
+.brog{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.brov,.brof{display:block;border-radius:8px;overflow:hidden;margin:6px 0 8px}
+.brof img{display:block;width:100%;height:auto}
+.brot{margin:0 0 8px;font-size:15px;font-weight:700;line-height:1.35}
+.broq{display:grid;gap:2px;margin:0 0 6px;padding:8px 12px;border-radius:4px 12px 12px 12px;background:var(--sunk);font-size:13.5px}
+.broq.r{margin-left:22px;background:var(--gold-soft)}
+.broq b{font-size:12px;color:var(--muted)}
+.broe{margin:16px 0 0;text-align:center;font-family:var(--display);font-size:22px;font-weight:700;line-height:1.2}
+@media (max-width:640px){.brog{grid-template-columns:minmax(0,1fr)}.broe{font-size:19px}}
+/* ===== living 3D card (22/12/2026) ===== */
+.c3{position:relative;overflow:hidden;margin-bottom:26px;border-radius:4px;color:#fff;background:radial-gradient(60% 70% at 30% 42%,#5a1015 0%,#2a0a0c 48%,#120607 100%);border-top:3px solid var(--gold);display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);isolation:isolate}
+.c3::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(34% 58% at 27% 45%,var(--c3g,rgba(255,196,80,.3)),transparent 70%);transition:background .6s}
+#c3{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 54px)}
+.c3s{position:relative;height:600px;min-width:0}
+.c3c{position:absolute;inset:0;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;outline:0}
+.c3c.drag{cursor:grabbing}
+.c3c canvas{display:block;width:100%;height:100%}
+.c3c:focus-visible{outline:2px solid var(--gold);outline-offset:-6px;border-radius:10px}
+.c3sh{position:absolute;left:50%;bottom:44px;width:250px;height:26px;margin-left:-125px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.62),transparent);z-index:-1}
+.c3b{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px;pointer-events:none}
+.c3b button,.c3i .c3go{pointer-events:auto;appearance:none;border:1px solid rgba(255,255,255,.28);background:rgba(20,8,8,.6);color:#fff;border-radius:999px;padding:8px 16px;font:700 13px var(--body);cursor:pointer;text-decoration:none}
+.c3b button:hover,.c3i .c3go:hover{border-color:#f4c443;color:#f4c443}
+.c3i{padding:30px 28px 24px 8px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.c3h{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font:600 12px var(--body);color:rgba(255,255,255,.72)}
+.c3h b{font:700 20px var(--display);color:#f4c443;letter-spacing:.01em}
+.c3t{display:grid;flex:1}
+.c3p{grid-area:1/1;visibility:hidden;opacity:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
+.c3p.on{visibility:visible;opacity:1;transition:opacity .35s .1s}
+.c3p h2{font-size:clamp(30px,3.7vw,46px);line-height:1.02;color:#fff;text-shadow:none!important;text-wrap:balance}
+.c3p .w{font-size:13px;font-weight:600;color:#f4c443}
+.c3p p{margin:0;font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.86);max-width:52ch}
+.c3p .cr{font-size:12px;color:rgba(255,255,255,.6)}
+.c3n{display:flex;flex-wrap:wrap;gap:6px 26px}
+.c3n span{font-size:12.5px;color:rgba(255,255,255,.72)}
+.c3n b{display:block;font:800 34px/1 var(--display);color:#fff;font-variant-numeric:tabular-nums}
+.c3l{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.c3l button{appearance:none;border:0;padding:0;background:none;color:rgba(255,255,255,.72);font:600 11px/1.25 var(--body);cursor:pointer;display:grid;gap:6px;align-content:start;justify-items:center;min-width:0}
+.c3l canvas{width:100%;aspect-ratio:5/7;border-radius:7%/5%;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 6px 14px rgba(0,0,0,.4);transition:transform .25s,box-shadow .25s}
+.c3l button:hover canvas{transform:translateY(-4px)}
+.c3l button[aria-pressed="true"]{color:#fff}
+.c3l button[aria-pressed="true"] canvas{box-shadow:0 0 0 2px #f4c443,0 8px 20px rgba(244,196,67,.3)}
+.c3l button:focus-visible{outline:0}.c3l button:focus-visible canvas{box-shadow:0 0 0 3px #fff}
+/* simple version when WebGL is not available */
+.c3f{position:absolute;left:50%;top:50%;width:300px;height:420px;margin:-222px 0 0 -150px;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.c3f canvas{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.c3f canvas+canvas{transform:rotateY(180deg)}
+@media (max-width:900px){
+  .c3{grid-template-columns:minmax(0,1fr);background:radial-gradient(90% 44% at 50% 26%,#5a1015 0%,#2a0a0c 55%,#120607 100%)}
+  .c3::before{background:radial-gradient(70% 32% at 50% 26%,var(--c3g,rgba(255,196,80,.3)),transparent 70%)}
+  .c3s{height:510px}
+  .c3h{order:-2}.c3l{order:-1}
+  .c3i{padding:4px 16px 20px;gap:16px}
+  .c3l{display:flex;overflow-x:auto;margin:0 -16px;padding:6px 16px 8px;scrollbar-width:none;scroll-snap-type:x proximity}
+  .c3l button{flex:0 0 74px;scroll-snap-align:center}
+}
+@media (prefers-reduced-motion:reduce){.c3 *{transition:none!important}}
 </style>
 </head>
 <body>
@@ -1196,11 +1254,24 @@ html:root[data-look="light"] .bdwm{opacity:.16}
 
 <!-- ============ OVERVIEW ============ -->
 <section data-page="overview">
+  <!-- living 3D card: editions are listed in the script, search "3D CARD EDITIONS" -->
+  <div class="c3" id="c3">
+    <div class="c3s">
+      <div class="c3sh" aria-hidden="true"></div>
+      <div class="c3c" id="c3c" role="button" tabindex="0"></div>
+      <div class="c3b"><button id="c3flip"><span class="v">Lật thẻ</span><span class="e">Flip card</span></button><button id="c3tilt" hidden><span class="v">Nghiêng theo điện thoại</span><span class="e">Tilt with phone</span></button></div>
+    </div>
+    <div class="c3i">
+      <div class="c3h"><b><span class="v">Thẻ sưu tập ĐB9</span><span class="e">ĐB9 collectible card</span></b><span id="c3cnt" aria-live="polite"></span></div>
+      <div class="c3t" id="c3t"></div>
+      <div class="c3l" id="c3l" role="group" aria-label="Phiên bản / Editions"></div>
+    </div>
+  </div>
   <div class="sec">
     <div class="kpis">
-      <div class="kpi"><div class="eyebrow"><span class="v">Sự nghiệp CLB</span><span class="e">Club career</span></div><div class="val num">106<small class="v">trận</small><small class="e">apps</small></div><div class="s"><span class="v">36 bàn · đến 17/12/2026</span><span class="e">36 goals · to 17 Dec 2026</span></div></div>
+      <div class="kpi"><div class="eyebrow"><span class="v">Sự nghiệp CLB</span><span class="e">Club career</span></div><div class="val num">107<small class="v">trận</small><small class="e">apps</small></div><div class="s"><span class="v">36 bàn · đến 21/12/2026</span><span class="e">36 goals · to 21 Dec 2026</span></div></div>
       <div class="kpi"><div class="eyebrow"><span class="v">Đội tuyển Việt Nam</span><span class="e">Vietnam senior</span></div><div class="val num">27<small class="v">trận</small><small class="e">caps</small></div><div class="s"><span class="v">12 bàn · ra mắt 10/10/2023</span><span class="e">12 goals · debut 10 Oct 2023</span></div></div>
-      <div class="kpi"><div class="eyebrow">V.League 1 · 26/27</div><div class="val num">6.46<small class="v">điểm TB</small><small class="e">avg</small></div><div class="s"><span class="v">9 trận · 2 bàn · 1 kiến tạo · CAHN hạng 2</span><span class="e">9 apps · 2 goals · 1 assist · CAHN 2nd</span></div></div>
+      <div class="kpi"><div class="eyebrow">V.League 1 · 26/27</div><div class="val num">6.46<small class="v">điểm TB</small><small class="e">avg</small></div><div class="s"><span class="v">10 trận · 2 bàn · 2 kiến tạo · CAHN hạng 2</span><span class="e">10 apps · 2 goals · 2 assists · CAHN 2nd</span></div></div>
       <div class="kpi"><div class="eyebrow"><span class="v">Danh hiệu</span><span class="e">Trophies</span></div><div class="val num">10</div><div class="s"><span class="v">+ 7 giải thưởng cá nhân</span><span class="e">+ 7 individual awards</span></div></div>
     </div>
   </div>
@@ -1226,9 +1297,9 @@ html:root[data-look="light"] .bdwm{opacity:.16}
   <div class="grid2" style="margin-top:26px">
     <div class="panel">
       <div class="eyebrow"><span class="v">Trận gần nhất của CAHN · V.League 1</span><span class="e">CAHN's latest match · V.League 1</span></div>
-      <div class="mh"><div class="t">Công An Hà Nội</div><div class="sc num">3–1</div><div class="t">Hải Phòng</div>
-        <div class="meta"><span class="v">17/12/2026 · SVĐ Hàng Đẫy · vòng 12 · Artur 40', Mauk 66', Đình Bắc 85'</span><span class="e">17 Dec 2026 · Hàng Đẫy Stadium · round 12 · Artur 40', Mauk 66', Đình Bắc 85'</span></div></div>
-      <div class="callout"><b>⚽</b><span><span class="v">Đình Bắc vào sân đầu hiệp hai (phút 46) thay Bùi Hoàng Việt Anh và ghi bàn phút 85, ấn định 3–1. Người hâm mộ chọn anh là cầu thủ hay nhất trận (45%). Đây là trận thứ hai của anh sau khi trở lại ngày 13/12.</span><span class="e">Đình Bắc came on at half-time (46') for Bùi Hoàng Việt Anh and scored in the 85th minute to make it 3–1. Fans voted him player of the match (45%). It was his second game since returning on 13 Dec.</span></span></div>
+      <div class="mh"><div class="t">SHB Đà Nẵng</div><div class="sc num">2–3</div><div class="t">Công An Hà Nội</div>
+        <div class="meta"><span class="v">21/12/2026 · SVĐ Chi Lăng · vòng 13 · Sabater 10', Šaponjić 35', Quang Hải 44', Trung Nguyên 64', Artur 90+6'</span><span class="e">21 Dec 2026 · Chi Lăng Stadium · round 13 · Sabater 10', Šaponjić 35', Quang Hải 44', Trung Nguyên 64', Artur 90+6'</span></div></div>
+      <div class="callout"><b>🅰</b><span><span class="v">Đình Bắc đá chính và kiến tạo cho Léo Artur ghi bàn ấn định 3–2 ở phút 90+6. Đây là trận đá chính đầu tiên của anh sau khi trở lại ngày 13/12. Người hâm mộ chọn Quang Hải là cầu thủ hay nhất trận (52%), Đình Bắc đứng thứ ba (12%).</span><span class="e">Đình Bắc started and set up Léo Artur's 90+6' winner for 3–2. It was his first start since returning on 13 Dec. Fans voted Quang Hải player of the match (52%), with Đình Bắc third (12%).</span></span></div>
       <p style="margin:10px 0 14px"><a href="#matches" class="det" id="lmdet"><span class="v">Xem chi tiết trận →</span><span class="e">Match details →</span></a></p>
       <div class="nextm" id="nextm"></div>
       
@@ -1306,7 +1377,7 @@ html:root[data-look="light"] .bdwm{opacity:.16}
       <div class="tbl"><table><thead>
         <tr class="grp"><th></th><th></th><th colspan="2"><span class="v">VĐQG</span><span class="e">League</span></th><th colspan="2"><span class="v">Cúp QG</span><span class="e">Cup</span></th><th colspan="2"><span class="v">Châu lục</span><span class="e">Continental</span></th><th colspan="2"><span class="v">Khác</span><span class="e">Other</span></th><th colspan="2"><span class="v">Tổng</span><span class="e">Total</span></th></tr>
         <tr id="club-head"></tr></thead><tbody id="club-body"></tbody></table></div>
-      <div class="note" style="margin-top:8px"><span class="v">Đến 17/12/2026. Khác = Siêu cúp Quốc gia và ASEAN Club Championship.</span><span class="e">To 17 Dec 2026. Other = Vietnamese Super Cup and ASEAN Club Championship.</span></div>
+      <div class="note" style="margin-top:8px"><span class="v">Đến 21/12/2026. Khác = Siêu cúp Quốc gia và ASEAN Club Championship.</span><span class="e">To 21 Dec 2026. Other = Vietnamese Super Cup and ASEAN Club Championship.</span></div>
     </div>
     <div class="grid2">
       <div class="panel">
@@ -1317,7 +1388,7 @@ html:root[data-look="light"] .bdwm{opacity:.16}
       <div class="panel">
         <h3 style="margin-bottom:4px"><span class="v">BXH V.League 1 2026/27</span><span class="e">V.League 1 2026/27 table</span></h3>
         <div class="tbl"><table><thead><tr id="lt-head"></tr></thead><tbody id="lt-body"></tbody></table></div>
-        <div class="note" style="margin-top:8px"><span class="v">Cập nhật 17/12 · vòng 12 chưa đá xong (CAHN đã đá 11 trận)</span><span class="e">As of 17 Dec · round 12 not yet complete (CAHN have played 11)</span></div>
+        <div class="note" style="margin-top:8px"><span class="v">Cập nhật 21/12 · vòng 13 chưa đá xong (CAHN đã đá 12 trận)</span><span class="e">As of 21 Dec · round 13 not yet complete (CAHN have played 12)</span></div>
       </div>
     </div>
   </div>
@@ -1357,7 +1428,7 @@ html:root[data-look="light"] .bdwm{opacity:.16}
 <footer class="gut" id="srcfoot"><div class="in" style="display:grid;gap:4px">
   <span class="v">Nguồn: bảng dữ liệu cầu thủ · <a href="https://en.wikipedia.org/wiki/Nguy%E1%BB%85n_%C4%90%C3%ACnh_B%E1%BA%AFc" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.sofascore.com/football/player/nguyen-dinh-bac/1390130" target="_blank" rel="noopener">Sofascore</a> · <a href="https://vpf.vn/season/v-league-2027/" target="_blank" rel="noopener">VPF.vn</a> · <a href="https://www.the-afc.com/" target="_blank" rel="noopener">the-afc.com</a> · <a href="https://aseanutdfc.com/asean-club-championship" target="_blank" rel="noopener">aseanutdfc.com</a>. Tỉ giá (Trading Economics, 11–12/11/2026): 1 EUR = 1,1132 USD · 1 GBP = 1,3269 USD · 1 USD = 25.654,5 VND. Giá trị gốc tính bằng EUR. Trang này không chứa nội dung cá cược.</span>
   <span class="e">Sources: player data workbook · <a href="https://en.wikipedia.org/wiki/Nguy%E1%BB%85n_%C4%90%C3%ACnh_B%E1%BA%AFc" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.sofascore.com/football/player/nguyen-dinh-bac/1390130" target="_blank" rel="noopener">Sofascore</a> · <a href="https://vpf.vn/season/v-league-2027/" target="_blank" rel="noopener">VPF.vn</a> · <a href="https://www.the-afc.com/" target="_blank" rel="noopener">the-afc.com</a> · <a href="https://aseanutdfc.com/asean-club-championship" target="_blank" rel="noopener">aseanutdfc.com</a>. Exchange rates (Trading Economics, 11–12 Nov 2026): 1 EUR = 1.1132 USD · 1 GBP = 1.3269 USD · 1 USD = 25,654.5 VND. Values are originally in EUR. This page carries no betting content.</span>
-  <span><span class="v">Cập nhật lần cuối: 18/12/2026.</span><span class="e">Last updated 18 Dec 2026.</span> <button class="crbtn" id="crbtn" aria-label="Ghi công / Credits" title="Ghi công / Credits">ⓘ</button></span>
+  <span><span class="v">Cập nhật lần cuối: 22/12/2026.</span><span class="e">Last updated 22 Dec 2026.</span> <button class="crbtn" id="crbtn" aria-label="Ghi công / Credits" title="Ghi công / Credits">ⓘ</button></span>
 </div></footer>
 <div class="rdlg crdlg" id="crdlg" hidden role="dialog" aria-modal="true"><div class="crb"></div></div>
 
@@ -1625,7 +1696,8 @@ html:root[data-look="light"] .bdwm{opacity:.16}
   // ---------- matches ----------
   var C={SC:L("Siêu cúp Quốc gia – Thaco","Super Cup – Thaco"),VL1:"V.League 1",ACLE:"AFC Champions League Elite",ACC:L("Shopee Cup (ASEAN Club Championship)","Shopee Cup (ASEAN Club Championship)"),FAC:L("FIFA ASEAN Cup 2026","2026 FIFA ASEAN Cup"),FR:L("Giao hữu quốc tế","International friendly"),CC:"Casper Cup 2026",ACL2:"AFC Champions League Two",AC:L("Giải vô địch Đông Nam Á 2026","2026 ASEAN Championship"),U23:L("VCK U23 châu Á 2026","2026 AFC U-23 Asian Cup")};
   var VN=L("Việt Nam","Vietnam"),CA="Công An Hà Nội";
-  var MT=[["17/12/26","VL1",CA,"Hải Phòng",3,1,"W",null,45,1,0,1,"hp",0,L("Vào sân phút 46","On 46'")],
+  var MT=[["21/12/26","VL1","SHB Đà Nẵng",CA,2,3,"W",null,90,0,1,0,"dn",0,L("Đá chính","Started")],
+    ["17/12/26","VL1",CA,"Hải Phòng",3,1,"W",null,45,1,0,1,"hp",0,L("Vào sân phút 46","On 46'")],
     ["13/12/26","VL1",CA,"Hoàng Anh Gia Lai",3,1,"W",6.5,19,0,0,1,"hagl",0,L("Vào sân phút 76","On 76'")],
     ["10/12/26","ACC",CA,"PKR Svay Rieng",1,1,"D",null,null,0,0,1,"pkr",0,L("Chấn thương đầu gối · không có tên","Knee injury · not in squad"),1],
     ["06/12/26","VL1","Ninh Bình",CA,0,1,"W",null,null,0,0,0,"nb",0,L("Chấn thương đầu gối · không có tên","Knee injury · not in squad"),1],
@@ -1699,6 +1771,103 @@ html:root[data-look="light"] .bdwm{opacity:.16}
     return '<div class="row"><span>'+r[1]+(r[3]||'')+'</span><span class="lab">'+r[0]+'</span><span>'+r[2]+(r[3]||'')+'</span><div class="bar"><i style="width:'+(r[1]/t*100)+'%"></i><i style="width:'+(r[2]/t*100)+'%"></i></div></div>'}).join('')+'</div>'}
   var SHOT=L("Cú sút","Shots"),BLK=L("Bị chặn","Blocked"),RF=L("Chân phải","Right foot");
   var REP={
+    dn:function(){
+      function H4(t){return '<h4 class="rh">'+t+'</h4>'}
+      var DN="SHB Đà Nẵng";
+      // [num, name, eur, off, extra]; CAHN (red) attacking right, top = their left
+      var CAL_=[[[30,"Y Eli Niê",71000]],[[7,"Q. V. Pendant",485000],[5,"Đ. V. Hậu",185000],[38,"L. Adou",220000,"84"],[88,"L. V. Đô",235000]],
+        [[11,"L. P. T. Long",260000,"58"],[14,"D. Sabater",260000,"77","⚽"]],[[9,"N. Đ. Bắc",370000,null,"🅰"],[10,"Léo Artur",420000,null,"⚽🟨"],[19,"Q. Hải (C)",435000,null,"⚽"]],[[90,"B. Perea",320000,"58"]]];
+      var DNL=[[[33,"Đ. S. Huy",54000]],[[17,"V. H. V. Huu",120000],[37,"V. S. Vu",47000,"32"],[8,"Q. N. Hải (C)",180000],[72,"T. N. Nguyen",null,"68","⚽🟨"]],
+        [[32,"Q. V. D. Le",null,"81"],[19,"J. López Pissano",465000],[22,"V. Q. N. Le",54000,"81","🟨"]],[[18,"D. D. Pham",155000],[9,"I. Šaponjić",210000,null,"⚽"],[36,"N. M. Quang",105000,"81"]]];
+      function pitch(){var w=800,h=400,p='<rect x="0" y="0" width="'+w+'" height="'+h+'" rx="6" fill="var(--pitch)"/>';
+        p+='<g fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"><rect x="8" y="8" width="'+(w-16)+'" height="'+(h-16)+'"/><line x1="'+w/2+'" y1="8" x2="'+w/2+'" y2="'+(h-8)+'"/><circle cx="'+w/2+'" cy="'+h/2+'" r="44"/><rect x="8" y="'+(h/2-80)+'" width="70" height="160"/><rect x="'+(w-78)+'" y="'+(h/2-80)+'" width="70" height="160"/></g>';
+        function side(cols,xs,team){cols.forEach(function(col,ci){col.forEach(function(pl,ri){var x=xs[ci],yy=h/(col.length+1)*(ri+1);
+          p+='<g class="pl"><circle cx="'+x+'" cy="'+(yy-8)+'" r="15" fill="'+(team?'#ffffff':'var(--red)')+'" stroke="'+(team?'#9aa':'#fff')+'" stroke-width="1.5"/>'+
+            '<text x="'+x+'" y="'+(yy-3.5)+'" font-size="12" font-weight="800" text-anchor="middle" fill="'+(team?'#1f1414':'#fff')+'">'+pl[0]+'</text>'+
+            '<text class="kq q0" x="'+x+'" y="'+(yy+22)+'" font-size="11" font-weight="600" text-anchor="middle" fill="#fff">'+pl[1]+'</text>'+
+            '<text class="kq q1" x="'+x+'" y="'+(yy+22)+'" font-size="11" font-weight="700" text-anchor="middle" fill="var(--gold)"'+(pl[2]?' data-eur="'+pl[2]+'"':'')+'>'+(pl[2]?'':'–')+'</text>'+
+            (pl[3]?'<text x="'+(x+15)+'" y="'+(yy-20)+'" font-size="10" font-weight="700" fill="#ffd27a">↓'+pl[3]+"'</text>":'')+
+            (pl[4]?'<text x="'+(x-17)+'" y="'+(yy-20)+'" font-size="10" text-anchor="end" fill="#ffd27a">'+pl[4]+'</text>':'')+'</g>'})})}
+        side(CAL_,[50,140,232,312,385],0);side(DNL,[750,668,580,455],1);
+        return '<div class="pitchwrap kgv" data-v="0"><svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Line-ups 4-2-3-1 v 4-3-3">'+p+'</svg></div>'}
+      function eur(v){return v?'<span data-eur="'+v+'"></span>':'<span class="muted">–</span>'}
+      // [minute, num, name, off, eur, extra, me]
+      var SC=[["58'",12,"Hoàng Văn Toản","B. Perea",130000],["58'",6,"Stefan Mauk","L. P. T. Long",630000],["77'",93,"Kevin Phạm Ba","D. Sabater",130000],["84'",21,"Trần Đình Trọng","L. Adou",240000]];
+      var SH=[["32'",3,"Matías Fracchia","V. S. Vu",235000],["68'",81,"Duy Thắng Nguyễn","T. N. Nguyen",52000],["81'",11,"Van Long Phan","N. M. Quang",115000],["81'",92,"Van Toan Vo","V. Q. N. Le",24000,"🟨 84'"],["81'",16,"Van Huu Pham","Q. V. D. Le",48000]];
+      var BC=[[23,"Thanh Vinh Vu",27000],[1,"Nguyễn Filip",360000],[4,"Phan Ngọc Tín",110000],[26,"Hà Văn Phương",53000],[15,"Bùi Xuân Thịnh",49000]];
+      var BH=[[34,"Tien Manh Nguyen",null],[2,"Trần Ngọc Hiệp",55000],[14,"Van Hoa Tran",26000],[27,"Bryan Ly",null]];
+      function subs(arr){return arr.map(function(s){return '<div class="kv"><span><b class="num" style="color:var(--green)">'+s[0]+'</b> <b class="num">'+s[1]+'</b> '+(s[6]?'<b>'+s[2]+'</b>':s[2])+' <span class="note">↔ '+s[3]+(s[5]?' · '+s[5]:'')+'</span></span><b class="num">'+eur(s[4])+'</b></div>'}).join('')}
+      function bench(arr){return arr.map(function(s){return '<div class="kv"><span><b class="num">'+s[0]+'</b> '+s[1]+'</span><b class="num">'+eur(s[2])+'</b></div>'}).join('')}
+      // [team, P, W, D, L, GF, GA]
+      var VT=[["Thép Xanh Nam Định",13,9,3,1,25,9],[CA,12,8,3,1,21,9],["Hà Nội",13,8,0,5,23,19],["Sông Lam Nghệ An",13,5,7,1,18,11],["Ninh Bình",12,7,1,4,19,14],["Thanh Hoá",13,5,4,4,15,19],["Công An TP.HCM",12,5,2,5,18,14],["Hải Phòng",13,5,1,7,23,25],["Hồng Lĩnh Hà Tĩnh",12,4,3,5,15,17],["Bắc Ninh",12,3,3,6,9,12],["SHB Đà Nẵng",13,3,3,7,13,21],["Hoàng Anh Gia Lai",12,3,1,8,16,25],["Thể Công – Viettel",12,1,5,6,11,19],["Thành Phố Đồng Nai",12,2,2,8,7,19]];
+      var vt='<div class="tbl"><table><thead><tr><th class="l">#</th><th class="l">'+L('Đội','Team')+'</th><th>'+L('Tr','P')+'</th><th>'+L('T','W')+'</th><th>'+L('H','D')+'</th><th>'+L('B','L')+'</th><th>'+L('BT','Goals')+'</th><th>'+L('Đ','Pts')+'</th></tr></thead><tbody>'+
+        VT.map(function(r,i){return '<tr'+(r[0]===CA?' class="me"':'')+'><td class="l num">'+(i+1)+'</td><td class="l">'+r[0]+'</td><td class="num">'+r[1]+'</td><td class="num">'+r[2]+'</td><td class="num">'+r[3]+'</td><td class="num">'+r[4]+'</td><td class="num">'+r[5]+':'+r[6]+'</td><td class="num"><b>'+(r[2]*3+r[3])+'</b></td></tr>'}).join('')+'</tbody></table></div>';
+      var bro='<div class="hsec bro">'+H4(L("Thầy trò nhà Sư Phụ","Master and student"))+
+        '<div class="brog"><div class="broc"><div class="eyebrow">'+L("Trước trận","Before kick-off")+'</div>'+
+          '<a class="brov vthumb" href="https://www.threads.com/@kat.t04/post/DhNi1c_k7kT" target="_blank" rel="noopener" aria-label="'+(lang==='en'?'Watch the tunnel video on Threads':'Xem video trong đường hầm trên Threads')+'"><img src="img/dn-tunnel.webp" width="960" height="540" alt="Đình Bắc, Quế Ngọc Hải"><span class="play sm"></span></a>'+
+          '<p class="brot">'+L("Lườm nhau một cái, rồi lại cười.","One side-eye, then all smiles.")+'</p>'+
+          '<div class="note">Video: @kat.t04 · <a class="det" href="https://www.threads.com/@kat.t04/post/DhNi1c_k7kT" target="_blank" rel="noopener">'+L("Xem trên Threads ↗","Watch on Threads ↗")+'</a></div>'+
+          '</div><div class="broc"><div class="eyebrow">'+L("Sau trận","After full time")+'</div>'+
+          '<a class="brof" href="https://www.facebook.com/NguyenDinhBac.VietNam" target="_blank" rel="noopener"><img src="img/dn-facebook.webp" width="1030" height="960" alt="'+(lang==='en'?'Đình Bắc’s Facebook post and Quế Ngọc Hải’s reply':'Bài đăng Facebook của Đình Bắc và trả lời của Quế Ngọc Hải')+'" decoding="async"></a>'+
+          '<p class="brot">'+L("Trò kiến tạo, thầy gục ngã, trò lên Facebook “thương lắm”.","The student sets up the winner, the master hits the grass, and the student posts his “sympathy” on Facebook.")+'</p>'+
+          '<div class="broq"><b>Đình Bắc</b><span>'+L("“Nhìn Sư Phụ của em gục ngã...mà em thương lắm!🥹🥹🥹 Yêu Sư Phụ nhiều!🥰”","“Seeing my Master go down... I feel for him so much!🥹🥹🥹 Love you lots, Master!🥰”")+'</span></div>'+
+          '<div class="broq r"><b>Quế Ngọc Hải</b><span>'+L("“Chưa đủ khổ à???🤣🤣🤣”","“Haven’t I suffered enough???🤣🤣🤣”")+'</span></div>'+
+          '<div class="note">'+L("13,8K cảm xúc · 508 bình luận · 52 lượt chia sẻ (22/12)","13.8K reactions · 508 comments · 52 shares (22 Dec)")+' · <a class="det" href="https://www.facebook.com/NguyenDinhBac.VietNam" target="_blank" rel="noopener">'+L("Facebook Đình Bắc ↗","Đình Bắc on Facebook ↗")+'</a></div>'+
+        '</div></div><p class="broe">'+L("Trên sân là đối thủ, ngoài đời như anh em.","Rivals on the pitch, brothers off it.")+'</p></div>';
+      return '<div class="eyebrow">'+L("V.League 1 · vòng 13 · 21/12/2026 · 18:00","V.League 1 · round 13 · 21 Dec 2026 · 18:00")+'</div>'+
+      '<div class="mh"><div class="t">'+DN+'</div><div class="sc num">2–3</div><div class="t">'+CA+'</div><div class="meta">'+L("SVĐ Chi Lăng, Đà Nẵng · HLV Young-Jin Lee – Mano Pölking · 4-3-3 v 4-2-3-1 · Đình Bắc đá chính","Chi Lăng Stadium, Đà Nẵng · coaches Young-Jin Lee – Mano Pölking · 4-3-3 v 4-2-3-1 · Đình Bắc started")+'</div></div>'+
+      tiles([[L("Số áo","Shirt"),"9"],[L("Đá chính","Started"),"✓"],[L("Phút","Minutes"),"90'"],[L("Kiến tạo","Assist"),"90+6'"],[L("Bình chọn","Fan vote"),"12%"],[L("Giá trị","Value"),'<span data-eur="370000"></span>'],[L("Điểm","Rating"),"–"]])+
+      '<div class="note" style="margin:4px 0 12px">'+L("Đình Bắc đá chính và kiến tạo cho Léo Artur ghi bàn ấn định 3–2 phút 90+6. Sofascore không có điểm và thống kê cá nhân cho trận này, nên trận chỉ được tính vào số trận, số phút và kiến tạo, không tính vào điểm trung bình hay phong độ.","Đình Bắc started and set up Léo Artur's 90+6' winner for 3–2. Sofascore has no rating or player stats for this game, so it counts towards his appearances, minutes and assists, not his average rating or form.")+'</div>'+
+      '<div class="grid2"><div>'+H4(L("Diễn biến","Match events"))+kv([
+        ["10'",L("⚽ 0–1 Damià Sabater (Nguyễn Quang Hải kiến tạo)","⚽ 0–1 Damià Sabater (assist Nguyễn Quang Hải)")],
+        ["32'",L("🔁 Đà Nẵng: Matías Fracchia thay V. S. Vu","🔁 Đà Nẵng: Matías Fracchia on for V. S. Vu")],
+        ["35'","⚽ 1–1 Ivan Šaponjić"],
+        ["44'","⚽ 1–2 Nguyễn Quang Hải"],
+        ["45'",L("Hết hiệp một 1–2","Half-time 1–2")],
+        ["49'","🟨 Nguyễn Trung Nguyên · Đà Nẵng"],
+        ["58'",L("🔁 Hoàng Văn Toản thay Perea, Mauk thay Thành Long","🔁 Hoàng Văn Toản on for Perea, Mauk on for Thành Long")],
+        ["64'","⚽ 2–2 Nguyễn Trung Nguyên"],
+        ["68'",L("🔁 Đà Nẵng: Duy Thắng Nguyễn thay Trung Nguyên","🔁 Đà Nẵng: Duy Thắng Nguyễn on for Trung Nguyên")],
+        ["76'","🟨 V. Q. N. Le · Đà Nẵng"],
+        ["77'",L("🔁 Kevin Phạm Ba thay Sabater","🔁 Kevin Phạm Ba on for Sabater")],
+        ["81'",L("🔁 Đà Nẵng: Van Long Phan thay N. M. Quang, Van Toan Vo thay V. Q. N. Le, Van Huu Pham thay Q. V. D. Le","🔁 Đà Nẵng: Van Long Phan on for N. M. Quang, Van Toan Vo on for V. Q. N. Le, Van Huu Pham on for Q. V. D. Le")],
+        ["84'","🟨 Van Toan Vo · Đà Nẵng"],
+        ["84'",L("🔁 Trần Đình Trọng thay Adou","🔁 Trần Đình Trọng on for Adou")],
+        ["90'+6",L("⚽ 2–3 Léo Artur (<b>Nguyễn Đình Bắc</b> kiến tạo)","⚽ 2–3 Léo Artur (assist <b>Nguyễn Đình Bắc</b>)")],
+        ["90'+6","🟨 Léo Artur · CAHN"],
+        ["FT",L("Hết trận 2–3","Full time 2–3")]])+'</div>'+
+      '<div>'+H4(L("Bình chọn cầu thủ hay nhất trận","Fans' player of the match"))+
+        [["N. Q. Hải",52],["L. Artur",13],["N. Đ. Bắc",12],["J. López Pissano",6]].map(function(v,i){return '<div class="vote'+(i?'':' top')+'"><span>'+v[0]+'</span><div class="vt"><i style="width:'+v[1]+'%"></i></div><b class="num">'+v[1]+'%</b></div>'}).join('')+
+        '<div class="note" style="margin:6px 0 12px">'+L("Người hâm mộ chọn Quang Hải là cầu thủ hay nhất trận với 52% (36 phiếu). Đình Bắc đứng thứ ba với 12%.","Fans voted Quang Hải player of the match with 52% (36 votes). Đình Bắc came third with 12%.")+'</div>'+
+        H4(L("Thẻ phạt · Đà Nẵng – CAHN","Cards · Đà Nẵng – CAHN"))+cmp([[L("Thẻ vàng","Yellow cards"),3,1],[L("Thẻ đỏ","Red cards"),0,0]])+
+        '<div class="note" style="margin:6px 0 12px">'+L("Sofascore chưa có thống kê đội khác cho trận này.","Sofascore has no other team stats for this game yet.")+'</div>'+
+        H4(L("Trước trận","Before the game"))+kv([
+          ["CAHN",L("Hạng 2 · 24 điểm · T H T T T","2nd · 24 pts · W D W W W")],
+          [DN,L("Hạng 11 · 12 điểm · B H H H B","11th · 12 pts · L D D D L")]])+'</div></div>'+
+      bro+
+      H4(L("Đội hình ra sân · 4-3-3 v 4-2-3-1","Line-ups · 4-3-3 v 4-2-3-1"))+
+        '<div class="pick kgvp" style="margin-bottom:8px">'+[L("Tên cầu thủ","Names"),L("Giá trị chuyển nhượng","Market value")].map(function(t,i){return '<button class="chip" data-kgv="'+i+'" aria-pressed="'+(i===0)+'">'+t+'</button>'}).join('')+'</div>'+pitch()+
+        '<div class="note" style="margin-top:6px">'+L("CAHN (đỏ, 4-2-3-1) tấn công sang phải. ↓ = phút rời sân.","CAHN (red, 4-2-3-1) attack to the right. ↓ = minute subbed off.")+'</div>'+
+        kv([[L("Giá trị đội hình xuất phát","Starting XI value")+' <span class="note">(Đà Nẵng – CAHN)</span>','<span data-eur="1400000"></span> – <span data-eur="3300000"></span>']])+
+      '<div class="grid2"><div>'+H4(L("Thay người · CAHN","Substitutes · CAHN"))+subs(SC)+'<div class="note" style="margin:8px 0 2px">'+L("Dự bị không vào sân","Unused")+'</div>'+bench(BC)+'</div>'+
+        '<div>'+H4(L("Thay người · Đà Nẵng","Substitutes · Đà Nẵng"))+subs(SH)+'<div class="note" style="margin:8px 0 2px">'+L("Dự bị không vào sân","Unused")+'</div>'+bench(BH)+'</div></div>'+
+      '<div class="grid2"><div>'+H4(L("BXH V.League 1 · cập nhật 21/12","V.League 1 table · as of 21 Dec"))+vt+'<p class="note">'+L("Vòng 13 chưa đá xong.","Round 13 not yet complete.")+'</p></div>'+
+        '<div>'+H4(L("Đối đầu gần đây","Recent head-to-head"))+kv([
+          [L("21/12/2026 · V.League 1","21 Dec 2026 · V.League 1"),"SHB Đà Nẵng 2–3 CAHN"],
+          [L("04/04/2026 · V.League 1","4 Apr 2026 · V.League 1"),"CAHN 5–1 SHB Đà Nẵng"],
+          [L("22/03/2026 · V.League 1","22 Mar 2026 · V.League 1"),"SHB Đà Nẵng 0–1 CAHN"],
+          [L("Thành tích đối đầu","Overall record"),L("Đà Nẵng 1 thắng · 0 hoà · CAHN 5 thắng","Đà Nẵng 1 win · 0 draws · CAHN 5 wins")]])+
+        H4(L("Các trận gần đây của Đà Nẵng","Đà Nẵng's recent games"))+kv([
+          [L("16/12/2026","16 Dec 2026"),"SLNA 3–1 SHB Đà Nẵng"],
+          [L("12/12/2026","12 Dec 2026"),"Hà Tĩnh 1–1 SHB Đà Nẵng 🟥"]])+
+        H4(L("Lịch tiếp theo của CAHN","CAHN's next fixtures"))+kv([
+          [L("25/12/2026 · 19:15 · V.League 1","25 Dec 2026 · 19:15 · V.League 1"),"CAHN – Bắc Ninh"],
+          [L("10/01/2027 · 19:15 · V.League 1","10 Jan 2027 · 19:15 · V.League 1"),"Hà Nội – CAHN"],
+          [L("21/02/2027 · 19:15 · V.League 1","21 Feb 2027 · 19:15 · V.League 1"),"CAHN – SHB Đà Nẵng"]])+
+        H4(L("Lịch tiếp theo của Đà Nẵng","Đà Nẵng's next fixtures"))+kv([
+          [L("10/01/2027 · 18:00 · V.League 1","10 Jan 2027 · 18:00 · V.League 1"),"Hải Phòng – SHB Đà Nẵng"],
+          [L("16/01/2027 · 18:00 · V.League 1","16 Jan 2027 · 18:00 · V.League 1"),"SHB Đà Nẵng – HAGL"]])+'</div></div>'+
+      '<div class="note">'+L("Nguồn: Sofascore. Kiến tạo: Znews, Bongda24h.","Source: Sofascore. Assists: Znews, Bongda24h.")+'</div>'},
     hp:function(){
       function H4(t){return '<h4 class="rh">'+t+'</h4>'}
       var HP="Hải Phòng";
@@ -2393,8 +2562,7 @@ html:root[data-look="light"] .bdwm{opacity:.16}
   // ---------- fixtures ----------
   var HD=L("SVĐ Hàng Đẫy, Hà Nội","Hàng Đẫy Stadium, Hanoi");
   // [ISO date or month "YYYY-MM", time, comp, home, away, venue, note]
-  var FIX=[["2026-12-21","18:00","VL1","SHB Đà Nẵng",CA,L("SVĐ Chi Lăng, Đà Nẵng","Chi Lăng Stadium, Đà Nẵng"),L("Vòng 13","Round 13")],
-    ["2026-12-25","19:15","VL1",CA,"Bắc Ninh",HD,L("Đá bù vòng 8","Rearranged round 8")],
+  var FIX=[["2026-12-25","19:15","VL1",CA,"Bắc Ninh",HD,L("Đá bù vòng 8","Rearranged round 8")],
     ["2027-01-10","","NT","UAE",VN,"",L("Asian Cup 2027 · đã hoãn","2027 Asian Cup · postponed")],
     ["2027-02-09","19:15","ACLE",CA,"Beijing FC",HD,""],
     ["2027-02-16","17:00","ACLE","Johor Darul Ta'zim",CA,"Sultan Ibrahim Stadium, Malaysia",L("Lượt cuối vòng phân hạng","Last league-stage game")],
@@ -2632,9 +2800,9 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
   // ---------- season ----------
   var A=function(vi,en){return L(vi,en)};
   var SEAS=[
-    {k:"vl2627",lab:"V.League 1 · 26/27",club:CA,note:A("Chỉ số mỗi trận và điểm trung bình tính trên 8 trận có dữ liệu chi tiết; trận gặp Hải Phòng (17/12) chưa có điểm và thống kê cá nhân.","Per-game stats and the average rating cover the 8 games with full data; the Hải Phòng game (17 Dec) has no rating or player stats."),t:[[A("Trận","Apps"),9],[A("Đá chính","Started"),6],[A("Phút/trận","Min/game"),75],[A("Tổng phút","Minutes"),673],[A("Bàn","Goals"),2],[A("Kiến tạo","Assists"),1],[A("Điểm TB","Avg rating"),badge(6.46)]],
-      strip:[["05/09","5 Sep","HLHT 2–0",6.4],["10/09","10 Sep","Viettel 1–0",6.2],["20/09","20 Sep","Đồng Nai 3–0",6.6],["18/10","18 Oct","Hà Nội 1–2",6.6],["22/10","22 Oct","Thanh Hoá 1–1",6.8],["31/10","31 Oct","SLNA 1–1",6.0],["07/11","7 Nov","CA TP.HCM 2–1",6.6],["13/12","13 Dec","HAGL 3–1",6.5],["17/12","17 Dec","Hải Phòng 3–1",null]],
-      g:[[A("Tấn công","Attacking"),[[A("Tần suất ghi bàn","Scoring frequency"),A("337 phút","337 min")],[A("Cú sút/trận","Shots per game"),"2.4"],[A("Trúng đích/trận","On target per game"),"0.6"],[A("Hiệu suất","Conversion"),"5%"],[A("Phạt đền","Penalties"),"0/0"]]],
+    {k:"vl2627",lab:"V.League 1 · 26/27",club:CA,note:A("Chỉ số mỗi trận và điểm trung bình tính trên 8 trận có dữ liệu chi tiết; hai trận gặp Hải Phòng (17/12) và SHB Đà Nẵng (21/12) chưa có điểm và thống kê cá nhân.","Per-game stats and the average rating cover the 8 games with full data; the Hải Phòng (17 Dec) and SHB Đà Nẵng (21 Dec) games have no rating or player stats."),t:[[A("Trận","Apps"),10],[A("Đá chính","Started"),7],[A("Phút/trận","Min/game"),76],[A("Tổng phút","Minutes"),763],[A("Bàn","Goals"),2],[A("Kiến tạo","Assists"),2],[A("Điểm TB","Avg rating"),badge(6.46)]],
+      strip:[["05/09","5 Sep","HLHT 2–0",6.4],["10/09","10 Sep","Viettel 1–0",6.2],["20/09","20 Sep","Đồng Nai 3–0",6.6],["18/10","18 Oct","Hà Nội 1–2",6.6],["22/10","22 Oct","Thanh Hoá 1–1",6.8],["31/10","31 Oct","SLNA 1–1",6.0],["07/11","7 Nov","CA TP.HCM 2–1",6.6],["13/12","13 Dec","HAGL 3–1",6.5],["17/12","17 Dec","Hải Phòng 3–1",null],["21/12","21 Dec","Đà Nẵng 3–2",null]],
+      g:[[A("Tấn công","Attacking"),[[A("Tần suất ghi bàn","Scoring frequency"),A("382 phút","382 min")],[A("Cú sút/trận","Shots per game"),"2.4"],[A("Trúng đích/trận","On target per game"),"0.6"],[A("Hiệu suất","Conversion"),"5%"],[A("Phạt đền","Penalties"),"0/0"]]],
         [A("Chuyền bóng","Passing"),[[A("Chuyền quyết định","Key passes"),"1.4"],[A("Chuyền chính xác","Accurate passes"),"18.4 (84%)"],[A("Chuyền dài","Long balls"),"1.0 (73%)"],[A("Tạt bóng","Crosses"),"0.3 (29%)"]]],
         [A("Phòng ngự","Defending"),[[A("Thu hồi/trận","Recoveries per game"),"2.1"],[A("Bị qua người/trận","Dribbled past"),"0.5"],[A("Phá bóng/trận","Clearances"),"0.0"],[A("Lỗi dẫn đến cú sút","Errors to shot"),0]]],
         [A("Khác (mỗi trận)","Other (per game)"),[[A("Rê bóng thành công","Successful dribbles"),"1.0 (36%)"],[A("Tranh chấp thắng","Duels won"),"4.3 (30%)"],[A("Không chiến thắng","Aerials won"),"0.4 (38%)"],[A("Phạm lỗi / bị phạm lỗi","Fouls / fouled"),"0.8 / 1.0"],[A("Việt vị","Offsides"),"0.3"]]],
@@ -2788,7 +2956,7 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
       '<div class="crg"><h4>'+L('Hỗ trợ','Helpers')+'</h4>'+P('k','K','Kat',L('Nhập số liệu','Data entry'))+P('f','♥',L('Các fan xinh đẹp khác','All the other lovely fans'),L('Cổ vũ và góp ý','Cheering and feedback'))+'</div>'+
       '<div class="crg"><h4>'+L('Nguồn dữ liệu','Data sources')+'</h4>'+chips(['Sofascore','the-afc.com','aseanutdfc.com','VPF','VFF','VnExpress','Tuổi Trẻ','Thanh Niên','Lao Động','VietnamPlus','Tiền Phong','QĐND','VOV','VietNamNet','Wikipedia',L('và các báo khác','and other papers')])+'</div>'+
       '<div class="crg"><h4>'+L('Ảnh','Photos')+'</h4>'+chips(['Thang Nguyen','Tiền Phong','VTVcab / Cúp Chiến Thắng','ANTA Việt Nam','VnExpress','Công An Hà Nội'])+'</div>'+
-      '<div class="note crf">'+L('Cập nhật lần cuối: 18/12/2026 · Không có nội dung cá cược.','Last updated 18 Dec 2026 · No betting content.')+'</div>';
+      '<div class="note crf">'+L('Cập nhật lần cuối: 22/12/2026 · Không có nội dung cá cược.','Last updated 22 Dec 2026 · No betting content.')+'</div>';
       d.querySelector('.crx').addEventListener('click',close)}
     function open(){render();d.hidden=false;document.body.style.overflow='hidden';try{d.querySelector('.crx').focus({preventScroll:true})}catch(e){}}
     function close(){d.hidden=true;document.body.style.overflow='';try{btn.focus({preventScroll:true})}catch(e){}}
@@ -2825,7 +2993,7 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
                          ["AFC Champions League Two",R([6,328,1,0,6.67, 17,5,3, 10,3,5, 118,81.4,1,25.0,1,11.1, 1,0,1,2,0,0,0, _,_])],
                          ["Shopee Cup",R([2,135,0,0,_, _,_,_, _,_,_, _,_,_,_,_,_, _,_,_,_,_,_,_, _,_])],
                          [SCN,R([1,28,1,0,7.70, 2,2,1, 0,_,1, 4,66.7,1,50.0,0,_, 0,0,0,0,_,0,0, 0.91,0.00])]]},
-   {s:"26/27",club:CA,c:[["V.League 1",(function(o){o.rmp=8;return o})(R([9,630,2,1,6.46, 19,5,1, 11,_,8, 147,84.5,8,72.7,2,28.6, 2,0,1,0,4,1,3, 2.56,0.67]))],
+   {s:"26/27",club:CA,c:[["V.League 1",(function(o){o.rmp=8;return o})(R([10,720,2,2,6.46, 19,5,1, 11,_,8, 147,84.5,8,72.7,2,28.6, 2,0,1,0,4,1,3, 2.56,0.67]))],
                          ["AFC Champions League Elite",R([3,145,0,0,6.80, 4,2,0, 2,0,3, 52,85.2,0,_,0,_, 0,0,1,1,0,0,2, 0.42,0.15])],
                          ["ASEAN Club Championship",R([1,40,0,0,6.70, 2,0,_, 2,_,1, 12,85.7,0,_,0,_, 0,0,0,0,_,0,1, 0.08,0.15])]]}];
   // attempts behind each percentage, so totals are recalculated, not averaged
@@ -2863,7 +3031,7 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
       return '<button class="cst-card" data-cs="'+i+'" aria-pressed="false"><span class="cy">'+S.s+'</span><span class="cc">'+nm(S.club)+'</span>'+
         '<span class="cl"><span>'+t.mp+' '+A("trận","apps")+' · '+(t.g||0)+' '+A("bàn","gls")+'</span>'+(t.r!=null?badge(t.r):'')+'</span></button>'}).join('')+'</div></div>'+
     '<div class="tbl cst-tbl"><table><thead><tr></tr></thead><tbody></tbody><tfoot></tfoot></table></div><div class="cst-leg"></div>'+
-    '<div class="note">'+A("Nguồn: Sofascore, đến 17/12/2026. Bấm một mùa để làm nổi bật, bấm lần nữa để xem toàn bộ. Siêu cúp được tính vào mùa giải mà trận đấu khép lại; Shopee Cup bổ sung ngoài Sofascore. “–” là không có dữ liệu; tổng chỉ cộng phần có dữ liệu.","Source: Sofascore, to 17 Dec 2026. Tap a season to highlight it, tap again for the whole career. Super Cup counted in the season it closes; Shopee Cup added from outside Sofascore. “–” means no data; totals add only what is known.")+'</div>';
+    '<div class="note">'+A("Nguồn: Sofascore, đến 21/12/2026. Bấm một mùa để làm nổi bật, bấm lần nữa để xem toàn bộ. Siêu cúp được tính vào mùa giải mà trận đấu khép lại; Shopee Cup bổ sung ngoài Sofascore. “–” là không có dữ liệu; tổng chỉ cộng phần có dữ liệu.","Source: Sofascore, to 21 Dec 2026. Tap a season to highlight it, tap again for the whole career. Super Cup counted in the season it closes; Shopee Cup added from outside Sofascore. “–” means no data; totals add only what is known.")+'</div>';
   var tw=box.querySelector('.cst-tbl');
   function draw(){var cols=TABS[tab][1],top=sel<0?SEAS.length-1:sel;
     [].forEach.call(box.querySelectorAll('.cst-tabs button'),function(b,i){b.setAttribute('aria-selected',i===tab);b.classList.toggle('on',i===tab)});
@@ -2891,13 +3059,13 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
   })();
 
   $('club-head').innerHTML=heads([["Mùa giải","Season",1],["Câu lạc bộ","Club",1],MP,GL,MP,GL,MP,GL,MP,GL,MP,GL]);
-  var CW=[["2026–27",CA,9,2,0,0,3,0,1,0,13,2],["2025–26",CA,23,10,1,0,7,2,3,1,34,13],["2024–25",CA,15,1,2,0,null,null,5,3,22,4],["2023–24","Quảng Nam",11,2,1,1,null,null,null,null,12,3],["2023","Quảng Nam",14,8,2,0,null,null,null,null,16,8],["2022","Quảng Nam B",9,6,null,null,null,null,null,null,9,6]];
+  var CW=[["2026–27",CA,10,2,0,0,3,0,1,0,14,2],["2025–26",CA,23,10,1,0,7,2,3,1,34,13],["2024–25",CA,15,1,2,0,null,null,5,3,22,4],["2023–24","Quảng Nam",11,2,1,1,null,null,null,null,12,3],["2023","Quảng Nam",14,8,2,0,null,null,null,null,16,8],["2022","Quảng Nam B",9,6,null,null,null,null,null,null,9,6]];
   $('club-body').innerHTML=CW.map(function(r){return '<tr><td class="l">'+r[0]+'</td><td class="l">'+r[1]+'</td>'+r.slice(2).map(cell).join('')+'</tr>'}).join('')+
     '<tr class="tot"><td class="l">'+A("Tổng","Total")+'</td><td class="l">'+A("Sự nghiệp","Career")+'</td>'+[2,3,4,5,6,7,8,9,10,11].map(function(c){var t=0;CW.forEach(function(r){t+=r[c]||0});return t}).map(cell).join('')+'</tr>';
   var TR=[["15/08/2024","15 Aug 2024",CA,'<span class="fee" data-eur="130000"></span>',A("Chuyển nhượng","Transfer")],["13/03/2024","13 Mar 2024","Quảng Nam","",A("Hết hạn mượn","End of loan")],["09/03/2024","9 Mar 2024","Hà Nội","",A("Cho mượn","Loan")],["01/07/2022","1 Jul 2022","Quảng Nam","",A("Lên đội một","Promoted")],["01/01/2018","1 Jan 2018",A("Tạm nghỉ","Career break"),"",A("Rời học viện SLNA","Left SLNA academy")]];
   $('transfers').innerHTML=TR.map(function(t){return '<div class="trn"><span class="d num">'+A(t[0].slice(3),t[1].replace(/^\d+ /,''))+'</span><span><b>'+t[2]+'</b><br><span class="note">'+A(t[0],t[1])+' · '+t[4]+'</span></span>'+(t[3]||'<span></span>')+'</div>'}).join('');
   $('lt-head').innerHTML=heads([["#","#"],["CLB","Club",1],["Tr","P"],["T","W"],["H","D"],["B","L"],["BT","GF"],["BB","GA"],["HS","GD"],["Điểm","Pts"]]);
-  var LT=[["Thép Xanh Nam Định",8,3,1,22,8],[CA,7,3,1,18,7],["Hà Nội",8,0,4,22,16],["Ninh Bình",7,1,4,19,14],["Sông Lam Nghệ An",5,6,1,17,10],["Hải Phòng",5,1,6,22,22],["Thanh Hoá",4,4,4,14,19],["Hồng Lĩnh Hà Tĩnh",4,3,5,15,17],["Công An TP.HCM",4,2,5,15,13],["Bắc Ninh",3,3,5,9,11],["SHB Đà Nẵng",3,3,6,11,18],["Hoàng Anh Gia Lai",3,0,8,15,24],["Thể Công – Viettel",1,4,6,10,18],["Thành Phố Đồng Nai",2,1,8,6,18]];
+  var LT=[["Thép Xanh Nam Định",9,3,1,25,9],[CA,8,3,1,21,9],["Hà Nội",8,0,5,23,19],["Sông Lam Nghệ An",5,7,1,18,11],["Ninh Bình",7,1,4,19,14],["Thanh Hoá",5,4,4,15,19],["Công An TP.HCM",5,2,5,18,14],["Hải Phòng",5,1,7,23,25],["Hồng Lĩnh Hà Tĩnh",4,3,5,15,17],["Bắc Ninh",3,3,6,9,12],["SHB Đà Nẵng",3,3,7,13,21],["Hoàng Anh Gia Lai",3,1,8,16,25],["Thể Công – Viettel",1,5,6,11,19],["Thành Phố Đồng Nai",2,2,8,7,19]];
   $('lt-body').innerHTML=LT.map(function(r,i){var gd=r[4]-r[5];return '<tr'+(r[0]===CA?' class="me"':'')+'><td>'+(i+1)+'</td><td class="l">'+r[0]+'</td><td>'+(r[1]+r[2]+r[3])+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td><td>'+(gd>0?'+':'')+gd+'</td><td><b>'+(r[1]*3+r[2])+'</b></td></tr>'}).join('');
 
   // ---------- honours ----------
@@ -3515,6 +3683,321 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     [].forEach.call(sw.querySelectorAll('button'),function(b){b.addEventListener('click',function(){show(b.getAttribute('data-ik'))})});
     [].forEach.call(gs.querySelectorAll('button'),function(b){b.addEventListener('click',function(){ga=b.getAttribute('data-ga');[].forEach.call(gs.querySelectorAll('button'),function(o){o.setAttribute('aria-pressed',o===b)});show(cur)})});
     var sv=store('db-intl');show(sv==='youth'||sv==='fr'?sv:'off')})();
+  // ================= living 3D card (22/12/2026) =================
+  (function(){
+  var host=$('c3c');if(!host)return;
+  var MONO=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function T2(v){return v&&v.pop?(lang==='en'?v[1]:v[0]):v}
+  // base card numbers are read from the page, so they follow every update
+  var KP=[].map.call(document.querySelectorAll('section[data-page="overview"] .kpi'),function(k){return {n:(k.querySelector('.val').firstChild.nodeValue||'').trim(),s:k.querySelector('.s .v').textContent}});
+  function sub(i,re){var m=KP[i]&&KP[i].s.match(re);return m?m[1]:'–'}
+  var CN={apps:KP[0].n,goals:sub(0,/(\d+) bàn/),caps:KP[1].n,cg:sub(1,/(\d+) bàn/),tro:KP[3].n,aw:sub(3,/(\d+) giải/)};
+
+  /* 3D CARD EDITIONS. One entry per card.
+     src/pl: cut-out photo and its place on the card (x, y of top left, width; the card is 1000 x 1400).
+     rows: lines on the back. wait:1 = nomination still without a result; the card stays closed. */
+  var ED=[
+   {k:'base',art:'nine',no:'9',c:['#e02a35','#7d0c14','#2c0508'],g:'rgba(255,170,80,.34)',src:'img/card-base.webp',pl:[45,318,940],nat:0,
+    t:['Số 9 của CAHN',"CAHN's number 9"],s:['Thẻ gốc','Base card'],w:['Nguyễn Đình Bắc · Tiền đạo','Nguyễn Đình Bắc · Striker'],
+    n:[[CN.apps,['trận CLB','club apps']],[CN.goals,['bàn CLB','club goals']],[CN.caps,['trận ĐTQG','caps']],[CN.tro,['danh hiệu','trophies']]],
+    p:['Mặt sau là số liệu và chỉ số mới nhất của anh. Mỗi phiên bản đặc biệt gắn với một dấu mốc có thật: chạm vào thẻ nhỏ để mở.','The back holds his latest numbers and attributes. Each special edition marks a real milestone: tap a small card to open it.'],own:1,go:'career'},
+   {k:'sea',art:'drum',no:'7',c:['#f04a2c','#a3141a','#3a0608'],g:'rgba(255,120,60,.34)',src:'img/card-sea.webp',pl:[62,330,850],nat:1,
+    t:['Vàng SEA Games 33','SEA Games 33 gold'],s:['Huy chương vàng','Gold medal'],w:['03–18/12/2025 · Bangkok, Thái Lan','3–18 Dec 2025 · Bangkok, Thailand'],
+    n:[['4',['trận','apps']],['3',['bàn','goals']],['8.00',['điểm TB','avg rating']]],h:6,go:'international',
+    rows:[[['Lào','Laos'],'2–1','2 bàn · 9.8','2 goals · 9.8'],['Malaysia','2–0','8.0'],[['Philippines · BK','Philippines · SF'],'2–0','6.8'],[['Thái Lan · CK','Thailand · Final'],'3–2','1 bàn · 7.4','1 goal · 7.4']]},
+   {k:'uae',art:'drum',no:'7',c:['#1f8f63','#0b4532','#041a14'],g:'rgba(80,220,160,.26)',src:'img/card-uae.webp',pl:[14,362,972],nat:1,
+    t:['Vua phá lưới U23 châu Á','U-23 Asian Cup top scorer'],s:['Vua phá lưới','Top scorer'],w:['06–23/01/2026 · Ả Rập Xê Út','6–23 Jan 2026 · Saudi Arabia'],
+    n:[['6',['trận','apps']],['4',['bàn','goals']],['2',['kiến tạo','assists']],['7.38',['điểm TB','avg rating']]],h:14,go:'international',
+    rows:[['Jordan','2–0','7.7'],['Kyrgyzstan','2–1','7.0'],[['Ả Rập Xê Út','Saudi Arabia'],'1–0','6.7'],[['UAE · TK','UAE · QF'],'3–2','9.3'],[['Trung Quốc · BK','China · SF'],'0–3','6.5'],[['Hàn Quốc · hạng ba','South Korea · 3rd'],'2–2',['luân lưu · 7.1','pens · 7.1']]]},
+   {k:'vl',art:'gold',no:'9',c:['#ffd765','#b87812','#4a2604'],g:'rgba(255,205,90,.42)',src:'img/card-vl.webp',pl:[130,206,760],nat:0,
+    t:['Nhà vô địch V.League 1','V.League 1 champion'],s:['Vô địch 2025–26','Champion 2025–26'],w:['Mùa giải 2025–26 · Công An Hà Nội','2025–26 season · Công An Hà Nội'],
+    n:[['23',['trận V.League','league apps']],['10',['bàn','goals']],['3',['kiến tạo','assists']],['7.48',['điểm TB','avg rating']]],h:0,own:1,go:'honours',
+    rows:[[['Mọi giải đấu','All competitions'],'34',['13 bàn','13 goals']],[['Vô địch sớm','Won early by'],'3',['vòng','rounds']],[['Cầu thủ trẻ xuất sắc nhất','Best Young Player'],'★',''],[['Đội hình tiêu biểu','Team of the Season'],'★','']]},
+   {k:'mvp',art:'scene',no:'9',c:['#ffcf5a','#7a1016','#120405'],g:'rgba(255,214,110,.5)',holo:1,src:'img/card-mvp.webp',bg:'img/card-mvp-bg.webp',pl:[318,150,420],nat:1,
+    t:['MVP Đông Nam Á 2026','ASEAN Championship MVP'],s:['Cầu thủ xuất sắc nhất','Most Valuable Player'],w:['Tháng 7–8/2026 · Vô địch','Jul–Aug 2026 · Champions'],
+    n:[['5',['bàn','goals']],['3',['kiến tạo','assists']],['4–2',['chung kết','final, agg.']]],h:5,own:1,go:'international',
+    rows:[[['Đông Timor','Timor-Leste'],'7–0',['hat-trick đầu tiên','first hat-trick']],[['Campuchia','Cambodia'],'3–1',['2 bàn','2 goals']],[['Thái Lan · CK','Thailand · Final'],'4–2',['1 kiến tạo','1 assist']],[['Vua phá lưới','Top scorer'],'5',['đồng hạng','shared']]]},
+   {k:'dn',art:'night',no:'9',big:"90+6'",c:['#2f7fd0','#0d2f63','#040d20'],g:'rgba(110,180,255,.32)',src:'img/card-dn.webp',pl:[125,300,750],nat:0,
+    t:["Chi Lăng 90+6'","Chi Lăng 90+6'"],s:['Kiến tạo quyết định','The winning assist'],w:['21/12/2026 · SHB Đà Nẵng 2–3 Công An Hà Nội','21 Dec 2026 · SHB Đà Nẵng 2–3 Công An Hà Nội'],
+    n:[["90'",['trên sân','played']],['1',['kiến tạo','assist']],['12%',['bình chọn','fan vote']]],own:1,go:'matches',
+    p:['Đình Bắc đá chính và kiến tạo cho Léo Artur ghi bàn ấn định 3–2 ở phút 90+6. Đây là trận đá chính đầu tiên của anh sau khi trở lại ngày 13/12.',"Đình Bắc started and set up Léo Artur's 90+6' winner for 3–2. It was his first start since returning on 13 Dec."],
+    rows:[['Sabater',"10'",''],['Šaponjić',"35'",''],['Quang Hải',"44'",''],['Trung Nguyên',"64'",''],['Léo Artur',"90+6'",['KT: Đình Bắc','A: Đình Bắc']]]},
+   {k:'gb',wait:1,c:['#6d6a72','#2d2b31','#0e0d10'],g:'rgba(200,205,220,.16)',t:['Quả bóng vàng Việt Nam 2026','Vietnam Golden Ball 2026'],s:['Quả bóng vàng','Golden Ball'],w:['Đang chờ kết quả','Awaiting result'],
+    p:['Đình Bắc là một trong 21 ứng cử viên, danh sách công bố ngày 26/11/2026. Thẻ này chỉ mở nếu anh đoạt giải.','Đình Bắc is one of 21 candidates, announced on 26 Nov 2026. This card opens only if he wins.'],go:'honours'},
+   {k:'vc',wait:1,c:['#6d6a72','#2d2b31','#0e0d10'],g:'rgba(200,205,220,.16)',t:['Nam VĐV của năm · Cúp Chiến Thắng 2026','Male Athlete of the Year · Victory Cup 2026'],s:['Cúp Chiến Thắng','Victory Cup'],w:['Đang chờ kết quả','Awaiting result'],
+    p:['Đình Bắc được đề cử Nam VĐV của năm. Thẻ này chỉ mở nếu anh đoạt giải.','Đình Bắc is nominated for Male Athlete of the Year. This card opens only if he wins.'],go:'honours'}];
+  var REAL=ED.filter(function(e){return !e.wait}),seen={};
+  try{(store('db-c3')||'').split(',').forEach(function(k){if(k)seen[k]=1})}catch(e){}
+  seen.base=1;
+  function isOpen(e){return !e.wait&&!!seen[e.k]}
+  var IM={};
+  function img(u){return IM[u]||(IM[u]=new Promise(function(ok){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){ok(null)};i.src=u}))}
+  function assets(e){return Promise.all([e.src?img(e.src):null,e.bg?img(e.bg):null,img('img/crest-cahn.jpg')])}
+
+  // ---------- drawing (card space 1000 x 1400; m=1 paints the material map: red=metal, green=height, blue=holo) ----------
+  var W=1000,H=1400,TAU=6.28318;
+  function pen(c,m,e){
+    var gr=c.createLinearGradient(0,0,W,H);
+    (e.wait?[[0,'#f2f3f7'],[.3,'#8f929c'],[.5,'#dfe1e8'],[.75,'#5c5e67'],[1,'#b9bcc6']]:[[0,'#fff3c0'],[.25,'#e0a52c'],[.48,'#ffe08a'],[.72,'#a46a10'],[1,'#f2c04a']]).forEach(function(s){gr.addColorStop(s[0],s[1])});
+    return {gold:function(h,a){return m?'rgba(255,'+h+',0,'+(a==null?1:a)+')':gr},ink:function(col,h){return m?'rgb(0,'+(h||0)+',0)':col},m:m}}
+  function F(c,w,px,it){c.font=(it||'')+w+' '+px+'px "Barlow Condensed","Arial Narrow",Arial,sans-serif'}
+  function fit(c,s,w,px,max){F(c,w,px);var k=c.measureText(s).width;if(k>max)F(c,w,Math.floor(px*max/k))}
+  function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+  function ring(c,x,y,r){c.beginPath();c.arc(x,y,r,0,TAU);c.stroke()}
+  function star(c,x,y,r,q,n,rot){c.beginPath();for(var i=0;i<n*2;i++){var a=(rot||0)-TAU/4+i*TAU/(n*2),d=i%2?q:r;c[i?'lineTo':'moveTo'](x+d*Math.cos(a),y+d*Math.sin(a))}c.closePath()}
+  // engraving after the Dong Son bronze drums: 14-point sun, rings, flying birds
+  var BIRD=[[-52,2],[-20,-7],[-14,-15],[-4,-17],[2,-8],[16,-9],[34,-34],[40,-30],[30,-4],[62,4],[64,10],[26,10],[4,26],[-2,22],[6,7],[-12,4],[-20,-1]];
+  function drum(c,x,y,R,st){c.save();c.fillStyle=c.strokeStyle=st;c.lineJoin='round';
+    star(c,x,y,R*.25,R*.085,14);c.fill();
+    c.lineWidth=R*.008;[.275,.29,.40,.415,.60,.615,.71,.725,.84,.855,.985,1].forEach(function(k){ring(c,x,y,R*k)});
+    var i,a;
+    for(i=0;i<28;i++){a=i*TAU/28;c.beginPath();c.arc(x+Math.cos(a)*R*.345,y+Math.sin(a)*R*.345,R*.021,0,TAU);c.lineWidth=R*.008;c.stroke();c.beginPath();c.arc(x+Math.cos(a)*R*.345,y+Math.sin(a)*R*.345,R*.007,0,TAU);c.fill()}
+    for(i=0;i<12;i++){a=i*TAU/12+.13;c.save();c.translate(x+Math.cos(a)*R*.507,y+Math.sin(a)*R*.507);c.rotate(a+TAU/4);var k=R*.0021;c.scale(k,k);c.beginPath();BIRD.forEach(function(p,j){c[j?'lineTo':'moveTo'](p[0],p[1])});c.closePath();c.fill();c.restore()}
+    c.lineWidth=R*.008;for(i=0;i<120;i++){a=i*TAU/120;c.beginPath();c.moveTo(x+Math.cos(a)*R*.635,y+Math.sin(a)*R*.635);c.lineTo(x+Math.cos(a)*R*.69,y+Math.sin(a)*R*.69);c.stroke()}
+    c.beginPath();for(i=0;i<=108;i++){a=i*TAU/108;var d=R*(i%2?.745:.82);c[i?'lineTo':'moveTo'](x+Math.cos(a)*d,y+Math.sin(a)*d)}c.stroke();
+    for(i=0;i<60;i++){a=i*TAU/60;c.beginPath();c.arc(x+Math.cos(a)*R*.92,y+Math.sin(a)*R*.92,R*.024,0,TAU);c.stroke()}
+    c.restore()}
+  function rays(c,x,y,n,r0,r1,st){c.fillStyle=st;for(var i=0;i<n;i++){var a=i*TAU/n,b=a+TAU/n*.42;c.beginPath();c.moveTo(x+Math.cos(a)*r0,y+Math.sin(a)*r0);c.lineTo(x+Math.cos(a)*r1,y+Math.sin(a)*r1);c.lineTo(x+Math.cos(b)*r1,y+Math.sin(b)*r1);c.lineTo(x+Math.cos(b)*r0,y+Math.sin(b)*r0);c.closePath();c.fill()}}
+
+  // background layer (sits deep inside the card)
+  function dBg(c,e,A,m){var P=pen(c,m,e),g,i;
+    if(m){c.fillStyle=e.art==='gold'?'rgb(205,0,0)':'#000';c.fillRect(0,0,W,H)}
+    else{g=c.createRadialGradient(500,520,60,500,620,980);g.addColorStop(0,e.c[0]);g.addColorStop(.5,e.c[1]);g.addColorStop(1,e.c[2]);c.fillStyle=g;c.fillRect(0,0,W,H)}
+    if(e.art==='nine'){rays(c,500,560,36,330,1300,m?'rgb(0,0,0)':'rgba(255,190,110,.09)');c.globalAlpha=m?.75:.5;drum(c,500,560,640,P.gold(150));c.globalAlpha=1}
+    if(e.art==='drum'){c.globalAlpha=m?.95:.7;drum(c,500,520,560,P.gold(180));c.globalAlpha=1}
+    if(e.art==='gold'){rays(c,500,520,28,250,1400,m?'rgb(255,120,0)':'rgba(255,240,180,.28)');drum(c,500,520,470,m?'rgb(255,230,0)':'rgba(110,56,0,.55)')}
+    if(e.art==='night'){
+      if(!m)[[120,150],[880,150]].forEach(function(p){g=c.createRadialGradient(p[0],p[1],0,p[0],p[1],620);g.addColorStop(0,'rgba(240,250,255,.7)');g.addColorStop(.12,'rgba(150,205,255,.34)');g.addColorStop(1,'rgba(90,160,255,0)');c.fillStyle=g;c.fillRect(0,0,W,H)});
+      c.strokeStyle=P.gold(150);c.lineWidth=5;c.globalAlpha=m?.9:.55;
+      for(var y=0;y<9;y++)for(i=-1;i<8;i++)for(var r=3;r>0;r--){c.beginPath();c.arc(i*150+(y%2?75:0),800+y*75,r*25,Math.PI,TAU);c.stroke()}
+      c.globalAlpha=1}
+    if(e.art==='scene'&&A[1]){var ih=A[1],k=W/ih.width*1.06;
+      if(!m){c.drawImage(ih,-30,0,ih.width*k,ih.height*k);g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(60,24,0,.35)');g.addColorStop(.45,'rgba(40,8,4,.35)');g.addColorStop(1,'rgba(12,2,2,.96)');c.fillStyle=g;c.fillRect(0,0,W,H);
+        c.globalCompositeOperation='soft-light';c.fillStyle='#d98a20';c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over'}
+      else{c.fillStyle='rgb(0,0,120)';c.fillRect(0,0,W,H)}
+      c.globalAlpha=m?.8:.42;drum(c,510,470,520,P.gold(170));c.globalAlpha=1}
+    if(e.big){c.textAlign='center';c.textBaseline='alphabetic';fit(c,e.big,800,430,800);c.fillStyle=P.gold(220);c.fillText(e.big,500,420)}
+    if(!m){g=c.createLinearGradient(0,800,0,1400);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.6)');c.fillStyle=g;c.fillRect(0,0,W,H)}}
+
+  // frame + text layer (floats above him)
+  function border(c,P,e){
+    c.fillStyle=P.gold(120);c.beginPath();c.rect(0,0,W,H);
+    var o=34,q=52,k=70;c.moveTo(o+k,o);c.lineTo(o,o+k);c.lineTo(o,H-o-k);c.lineTo(o+k,H-o);c.lineTo(W-o-k,H-o);c.lineTo(W-o,H-o-k);c.lineTo(W-o,o+k);c.lineTo(W-o-k,o);c.closePath();c.fill('evenodd');
+    c.strokeStyle=P.gold(255);c.lineWidth=5;c.beginPath();c.moveTo(q+k,q);c.lineTo(q,q+k);c.lineTo(q,H-q-k);c.lineTo(q+k,H-q);c.lineTo(W-q-k,H-q);c.lineTo(W-q,H-q-k);c.lineTo(W-q,q+k);c.lineTo(W-q-k,q);c.closePath();c.stroke();
+    if(P.m){c.strokeStyle='rgb(255,20,0)';c.lineWidth=3;rr(c,14,14,W-28,H-28,44);c.stroke()}else{c.strokeStyle='rgba(90,40,0,.6)';c.lineWidth=2.5;rr(c,14,14,W-28,H-28,44);c.stroke()}}
+  function dBorder(c,e,A,m){border(c,pen(c,m,e),e)}
+  function badge2(c,e,A,P,x,y,r){
+    if(e.nat){var w=r*2.1,h=r*1.4;c.fillStyle=P.ink('#da251d',90);c.fillRect(x-w/2,y-h/2,w,h);star(c,x,y,h*.36,h*.14,5);c.fillStyle=P.ink('#ffdd00',200);c.fill();c.strokeStyle=P.gold(230);c.lineWidth=6;c.strokeRect(x-w/2,y-h/2,w,h)}
+    else{if(!P.m&&A[2]){c.save();c.beginPath();c.arc(x,y,r,0,TAU);c.clip();c.drawImage(A[2],x-r,y-r,r*2,r*2);c.restore()}else{c.fillStyle=P.ink('#fff',90);c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}c.strokeStyle=P.gold(230);c.lineWidth=7;ring(c,x,y,r+3)}}
+  function dText(c,e,A,m){var P=pen(c,m,e),g;c.textBaseline='alphabetic';
+    if(!m){g=c.createLinearGradient(0,930,0,1370);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.42,e.art==='gold'?'rgba(40,14,2,.86)':'rgba(10,3,4,.84)');g.addColorStop(1,e.art==='gold'?'rgba(30,8,2,.95)':'rgba(8,2,3,.95)');c.save();c.beginPath();c.moveTo(56,900);c.lineTo(944,900);c.lineTo(944,1276);c.lineTo(876,1345);c.lineTo(124,1345);c.lineTo(56,1276);c.closePath();c.fillStyle=g;c.fill();c.restore()}
+    if(!e.big){c.textAlign='left';F(c,800,210);
+    if(!m){c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=22}
+    c.fillStyle=e.art==='gold'?P.ink('#5b0d12',220):P.gold(230);c.fillText(e.no,88,262);
+    F(c,700,42);c.fillStyle=e.art==='gold'?P.ink('#5b0d12',150):P.ink('#fff',150);c.fillText(T2(['TIỀN ĐẠO','STRIKER']),92,318);
+    badge2(c,e,A,P,872,158,58)}c.shadowBlur=0;c.shadowColor='transparent';
+    c.textAlign='center';fit(c,'ĐÌNH BẮC',800,196,800);c.fillStyle=P.gold(240);c.fillText('ĐÌNH BẮC',500,1146);
+    fit(c,T2(e.s).toUpperCase(),700,58,760);c.fillStyle=P.ink('#fff',170);c.fillText(T2(e.s).toUpperCase(),500,1218);
+    c.fillStyle=P.gold(200);c.fillRect(140,1240,720,4);
+    var n=e.n.slice(0,3),w=720/n.length;n.forEach(function(x,i){var cx=140+w*(i+.5);
+      F(c,800,58);var a=c.measureText(x[0]).width;F(c,600,34);var lb=T2(x[1]),b=c.measureText(lb).width,s=Math.min(1,(w-16)/(a+b+12)),x0=cx-(a+b+12)*s/2;
+      c.textAlign='left';F(c,800,58*s);c.fillStyle=P.gold(200);c.fillText(x[0],x0,1308);F(c,600,34*s);c.fillStyle=P.ink('rgba(255,255,255,.88)',110);c.fillText(lb,x0+(a+12)*s,1308);c.textAlign='center'})}
+  function place(c,e,A){if(A[0])c.drawImage(A[0],e.pl[0],e.pl[1],e.pl[2],e.pl[2]*A[0].height/A[0].width)}
+
+  // back of the card: his numbers
+  function dBack(c,e,A,m){var P=pen(c,m,e),g,i;if(e.wait)return dSeal(c,e,A,m);
+    if(m){c.fillStyle='#000';c.fillRect(0,0,W,H)}else{g=c.createRadialGradient(500,300,40,500,700,1000);g.addColorStop(0,e.art==='gold'?'#6b1a1c':e.c[1]);g.addColorStop(1,e.c[2]);c.fillStyle=g;c.fillRect(0,0,W,H);c.fillStyle='rgba(0,0,0,.28)';c.fillRect(0,0,W,H)}
+    c.globalAlpha=e.k==='base'?(m?.24:.12):(m?.12:.07);drum(c,500,842,640,P.gold(130));c.globalAlpha=1;
+    border(c,P,e);c.textBaseline='alphabetic';
+    c.textAlign='left';var tt=e.k==='base'?'NGUYỄN ĐÌNH BẮC':T2(e.t).toUpperCase();fit(c,tt,800,96,640);c.fillStyle=P.gold(230);c.fillText(tt,96,196);
+    var sb=e.k==='base'?T2(['19/08/2004 · Nghệ An · 180 cm · 72 kg','19 Aug 2004 · Nghệ An · 180 cm · 72 kg']):T2(e.w);fit(c,sb,600,38,640);c.fillStyle=P.ink('rgba(255,255,255,.88)',110);c.fillText(sb,96,250);
+    badge2(c,e,A,P,840,186,62);
+    c.fillStyle=P.gold(200);c.fillRect(96,284,808,4);
+    var n=e.k==='base'?[[CN.apps,['trận CLB','club apps']],[CN.goals,['bàn CLB','club goals']],[CN.caps,['trận ĐTQG','caps']],[CN.cg,['bàn ĐTQG','intl goals']]]:e.n,w=808/n.length;
+    c.textAlign='center';n.forEach(function(x,i){var cx=96+w*(i+.5);fit(c,x[0],800,126,w-20);c.fillStyle=P.gold(240);c.fillText(x[0],cx,416);fit(c,T2(x[1]),600,38,w-14);c.fillStyle=P.ink('#fff',120);c.fillText(T2(x[1]),cx,466)});
+    c.fillStyle=P.gold(200);c.fillRect(96,500,808,4);
+    if(e.k==='base'){
+      var AT=window.ATTR||{},ys=Object.keys(AT),v=AT[ys[ys.length-1]]||{},ax=[['att','ATT'],['tec','TEC'],['tac','TAC'],['def','DEF'],['cre','CRE']],X=500,Y=842,R=212;
+      function pt(i,q){var a=-TAU/4+i*TAU/5;return [X+Math.cos(a)*q,Y+Math.sin(a)*q]}
+      function pg(f){c.beginPath();ax.forEach(function(z,i){var p=pt(i,f(z));c[i?'lineTo':'moveTo'](p[0],p[1])});c.closePath()}
+      c.lineWidth=2.5;c.strokeStyle=P.ink('rgba(255,255,255,.42)',60);[.25,.5,.75,1].forEach(function(k){pg(function(){return R*k});c.stroke()});
+      ax.forEach(function(z,i){var p=pt(i,R);c.beginPath();c.moveTo(X,Y);c.lineTo(p[0],p[1]);c.stroke()});
+      pg(function(z){return R*(v[z[0]]||0)/100});c.globalAlpha=m?1:.62;c.fillStyle=P.gold(170);c.fill();c.globalAlpha=1;c.lineWidth=6;c.strokeStyle=P.gold(240);c.stroke();
+      ax.forEach(function(z,i){var p=pt(i,R+66);F(c,700,42);c.fillStyle=P.ink('rgba(255,255,255,.8)',110);c.fillText(z[1],p[0],p[1]-4);F(c,800,64);c.fillStyle=P.gold(230);c.fillText(String(v[z[0]]||'–'),p[0],p[1]+50)});
+      c.fillStyle=P.gold(200);c.fillRect(96,1144,808,4);
+      [[CN.tro,['danh hiệu tập thể','team honours']],[CN.aw,['giải thưởng cá nhân','individual awards']]].forEach(function(x,i){var cx=96+404*(i+.5);F(c,800,104);c.fillStyle=P.gold(240);c.fillText(x[0],cx,1246);F(c,600,38);c.fillStyle=P.ink('#fff',120);c.fillText(T2(x[1]),cx,1294)})}
+    else{var N=e.rows.length,rh=Math.min(150,740/N),y0=520+(760-rh*N)/2;
+      e.rows.forEach(function(r,i){var y=y0+rh*(i+.5)+16;
+        if(i){c.fillStyle=P.ink('rgba(255,255,255,.2)',60);c.fillRect(96,y0+rh*i,808,2)}
+        c.textAlign='left';fit(c,T2(r[0]),700,54,360);c.fillStyle=P.ink('#fff',130);c.fillText(T2(r[0]),96,y);
+        c.textAlign='center';fit(c,r[1],800,76,160);c.fillStyle=P.gold(240);c.fillText(r[1],552,y+6);
+        c.textAlign='right';var z=r[3]?(lang==='en'?r[3]:r[2]):T2(r[2]);if(z){fit(c,z,600,44,262);c.fillStyle=P.ink('rgba(255,255,255,.86)',110);c.fillText(z,904,y)}})}}
+  // closed card
+  function dSeal(c,e,A,m){var P=pen(c,m,e),g;
+    if(m){c.fillStyle='#000';c.fillRect(0,0,W,H)}else{g=c.createRadialGradient(500,640,40,500,700,900);g.addColorStop(0,e.c[1]);g.addColorStop(1,e.c[2]);c.fillStyle=g;c.fillRect(0,0,W,H)}
+    c.globalAlpha=m?1:.85;drum(c,500,660,410,P.gold(200));c.globalAlpha=1;border(c,P,e);
+    c.textAlign='center';c.textBaseline='alphabetic';F(c,800,120);c.fillStyle=P.gold(240);c.fillText(e.wait?'?':'ĐB9',500,212);
+    fit(c,T2(e.s).toUpperCase(),800,84,780);c.fillStyle=P.gold(230);c.fillText(T2(e.s).toUpperCase(),500,1196);
+    var s=T2(e.wait?e.w:['Chạm để mở','Tap to open']);F(c,600,46);c.fillStyle=P.ink('rgba(255,255,255,.85)',120);c.fillText(s,500,1262)}
+
+  function mk(w,h){var k=document.createElement('canvas');k.width=w;k.height=h||Math.round(w*1.4);return k}
+  function lay(w,fn,e,A,m){var k=mk(w),c=k.getContext('2d');c.scale(w/W,w/W);fn(c,e,A,m);return k}
+  function flat(w,e,A,sealed){return lay(w,function(c){rr(c,0,0,W,H,56);c.clip();if(sealed||e.wait)return dSeal(c,e,A);dBg(c,e,A);dBorder(c,e,A);c.save();c.beginPath();c.rect(30,0,940,1345);c.clip();place(c,e,A);c.restore();dText(c,e,A)},e,A)}
+
+  // ---------- WebGL ----------
+  var VS='#version 300 es\nin vec3 p;in vec2 u;uniform mat4 vp;uniform mat3 rot;uniform vec3 off;out vec2 uv;out vec3 wp;void main(){wp=rot*(p+off)+vec3(0.,.045,0.);uv=u;gl_Position=vp*vec4(wp,1.);}';
+  var LIB='#version 300 es\nprecision highp float;in vec2 uv;in vec3 wp;uniform mat3 rot;uniform vec3 cam;uniform vec2 lg;uniform float t,holo,cool,sd;out vec4 o;'+
+    'float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}'+
+    // studio light: two soft boxes and a warm floor, moved by the pointer
+    'float env(vec3 r){float a=r.x*.9+r.y*.55;float b=exp(-pow((a-lg.x)*3.2,2.))*1.15+exp(-pow((a-lg.x+.62)*7.,2.))*.55+exp(-pow((a-lg.x-.7)*5.,2.))*.4;return .2+b+.22*smoothstep(-.2,.9,r.y-lg.y*.5);}'+
+    'vec3 gold(float e){vec3 w=e<.5?mix(vec3(.20,.085,.012),vec3(.80,.50,.11),e*2.):mix(vec3(.80,.50,.11),vec3(1.,.93,.66),min(1.,(e-.5)*1.5));vec3 s=mix(vec3(.10,.10,.12),vec3(.93,.95,1.),min(1.,e*.9));return mix(w,s,cool);}'+
+    'vec3 rb(float h){return .5+.5*cos(6.2832*(h+vec3(0.,.33,.67)));}'+
+    'float cardA(vec2 q){vec2 d=abs(q-.5)*vec2(1.,1.4)-vec2(.5,.7)+.056;float s=length(max(d,0.))+min(max(d.x,d.y),0.)-.056;float w=fwidth(s);return 1.-smoothstep(-w,w*.4,s);}'+
+    'vec3 nrm(sampler2D M,vec2 q,float k){vec2 e=vec2(1.6/1000.,1.6/1400.);float x=textureLod(M,q-vec2(e.x,0.),.6).g-textureLod(M,q+vec2(e.x,0.),.6).g,y=textureLod(M,q-vec2(0.,e.y),.6).g-textureLod(M,q+vec2(0.,e.y),.6).g;return normalize(vec3(x*k,-y*k,1.));}'+
+    'vec3 lit(vec3 c,vec3 mt,vec3 n,vec2 q,vec3 V){vec3 N=normalize(rot*vec3(n.x*sd,n.y,n.z*sd));vec3 R=reflect(-V,N);float e=env(R);'+
+      'vec2 g=q*vec2(260.,364.);vec2 id=floor(g);vec3 fn=normalize(vec3(hs(id)-.5,hs(id+7.)-.5,1.6));float sp=pow(max(dot(normalize(rot*vec3(fn.xy,fn.z*sd)),normalize(V+vec3(lg.x*1.2,.5+lg.y,.9))),0.),220.)*step(.72,hs(id+3.));'+
+      'vec3 m=gold(e)+sp*vec3(1.,.9,.6)*.9;float f=pow(1.-max(dot(N,V),0.),4.);vec3 d=c*(.72+.34*max(dot(N,normalize(vec3(lg.x,.5+lg.y,1.))),0.))+vec3(1.,.95,.86)*(max(e-.62,0.)*.13+f*.12);'+
+      'vec3 r=mix(d,m*mix(1.,.55+.6*dot(c,vec3(.33)),.35),mt.r);'+
+      'float h=dot(R.xy,vec2(1.3,.9))+q.x*.9+q.y*.6;float hb=holo*(mt.b*1.5+mt.r*.35)*(.25+max(e-.35,0.));return r+rb(h*1.4)*hb*.34;}';
+  // face: s0 colour, s1 material; layered window with depth when dep>0
+  var FBASE=LIB+'uniform sampler2D bc,bm,fc,fm,pc;uniform vec4 pr;uniform float dep;void main(){float a=cardA(uv);if(a<.002)discard;vec3 V=normalize(cam-wp);vec3 lv=transpose(rot)*V;vec2 q=uv;vec4 f=texture(fc,uv);vec3 fmt=texture(fm,uv).rgb;'+
+    'vec2 px=lv.xy/max(abs(lv.z),.35)*dep;vec2 bq=(uv-.5)*.93+.5-vec2(px.x,-px.y/1.4);vec3 c=texture(bc,bq).rgb;vec3 mt=texture(bm,bq).rgb;vec3 col=lit(c,mt,nrm(bm,bq,2.6),bq,V);'+
+    'vec2 sq=(uv+vec2(lg.x*.03-.012,-.022)-pr.xy)/pr.zw;if(sq.x>0.&&sq.x<1.&&sq.y>0.&&sq.y<1.)col*=1.-.5*textureLod(pc,sq,4.5).a;'+
+    'vec2 w=min(uv,1.-uv)*vec2(1.,1.4);float ed=min(w.x,w.y);col*=.55+.45*smoothstep(.034,.10,ed);'+
+    'if(f.a>.003){vec3 fcx=lit(f.rgb/max(f.a,.001),fmt/max(f.a,.001),nrm(fm,uv,3.2),uv,V);col=mix(col,fcx,f.a);}o=vec4(col*a,a);}';
+  var FPL=LIB+'uniform sampler2D pc;uniform vec4 pr;uniform vec2 tp;void main(){vec4 c=texture(pc,uv);vec2 q=pr.xy+uv*pr.zw;float s=smoothstep(.033,.037,q.x)*smoothstep(.033,.037,1.-q.x);s*=1.-smoothstep(.80,.9,q.y);s*=1.-smoothstep(.86,1.,uv.y);float a=c.a*s;if(a<.004)discard;vec3 V=normalize(cam-wp);vec3 N=normalize(rot*vec3((q.x-.5)*.9,.12,1.));'+
+    'float e=env(reflect(-V,N));vec3 k=c.rgb/max(c.a,.001);float rim=clamp(c.a-textureLod(pc,uv+vec2(sign(lg.x)*.012,-.008),3.).a,0.,1.);k=k*(.9+.2*max(dot(N,normalize(vec3(lg.x,.4+lg.y,1.))),0.))+vec3(1.,.8,.45)*(rim*.65+max(e-.7,0.)*.1);o=vec4(k*a,a);}';
+  var FTX=LIB+'uniform sampler2D fc,fm;void main(){vec4 f=texture(fc,uv);if(f.a<.004)discard;vec3 V=normalize(cam-wp);vec3 c=lit(f.rgb/f.a,texture(fm,uv).rgb/f.a,nrm(fm,uv,3.4),uv,V);o=vec4(c*f.a,f.a);}';
+  var FBK=LIB+'uniform sampler2D fc,fm;void main(){float a=cardA(uv);if(a<.002)discard;vec3 V=normalize(cam-wp);vec3 c=lit(texture(fc,uv).rgb,texture(fm,uv).rgb,nrm(fm,uv,3.),uv,V);o=vec4(c*a,a);}';
+  var FED=LIB+'void main(){vec3 V=normalize(cam-wp);vec3 N=normalize(rot*vec3(uv,0.));if(dot(N,V)<0.)discard;float e=env(reflect(-V,N));o=vec4(gold(e*.9+.08),1.);}';
+  var VP='#version 300 es\nin vec4 s;uniform mat4 vp;uniform float bt,t,px;out float al;out float w;void main(){vec3 p;float sz;w=s.w;if(s.w<.72){float k=bt*(.75+s.x*.5);vec3 d=normalize(vec3(s.x*2.-1.,s.y*2.-.7,s.z*2.-1.));float v=.5+1.3*s.w;p=d*(.25+v*(1.-exp(-2.6*k))*.95);p.y-=.32*k*k;al=bt>4.?0.:smoothstep(2.6,.4,k)*(.55+.45*sin(t*14.+s.x*40.));sz=4.+9.*s.z;}'+
+    'else{float k=fract(t*.035*(.6+s.x)+s.y);p=vec3((s.x-.5)*1.9+sin(t*.4+s.z*20.)*.08,k*2.1-1.05,(s.z-.5)*1.);al=.5*sin(k*3.1416)*(.6+.4*sin(t*2.+s.x*50.));sz=2.5+4.*s.z;}gl_Position=vp*vec4(p,1.);gl_PointSize=sz*px/gl_Position.w;}';
+  var FP='#version 300 es\nprecision highp float;in float al;in float w;out vec4 o;void main(){float d=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,.0,d);a=a*a*al;o=vec4(mix(vec3(1.,.76,.3),vec3(1.,.95,.8),fract(w*17.))*a,0.);}';
+
+  function start(){
+    var cv=document.createElement('canvas'),gl=null;
+    try{gl=cv.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'low-power'})}catch(e){}
+    if(!gl)return null;
+    var touch=window.matchMedia&&matchMedia('(pointer:coarse)').matches,TW=touch?768:1024;
+    function sh(ty,s){var x=gl.createShader(ty);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS)&&!gl.isContextLost())throw new Error('card shader: '+gl.getShaderInfoLog(x));return x}
+    function prog(v,f){var p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.bindAttribLocation(p,0,v===VP?'s':'p');gl.bindAttribLocation(p,1,'u');gl.linkProgram(p);var U={};return {p:p,u:function(n){return n in U?U[n]:(U[n]=gl.getUniformLocation(p,n))}}}
+    function buf(d,n,m){var va=gl.createVertexArray();gl.bindVertexArray(va);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);var st=(n+(m||0))*4;gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,n,gl.FLOAT,false,st,0);if(m){gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,m,gl.FLOAT,false,st,n*4)}return {a:va,n:d.length/(n+(m||0))}}
+    var G,PR,TX={};
+    function tex(name,src){var tx=TX[name]||(TX[name]=gl.createTexture());gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,tx);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      var an=gl.getExtension('EXT_texture_filter_anisotropic');if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,8)}
+    var TH=.012;
+    function init(){TX={};
+      PR={base:prog(VS,FBASE),pl:prog(VS,FPL),tx:prog(VS,FTX),bk:prog(VS,FBK),ed:prog(VS,FED),pt:prog(VP,FP)};
+      var q=function(s){return [-.5,-.7,0,s?1:0,1,.5,-.7,0,s?0:1,1,-.5,.7,0,s?1:0,0,.5,.7,0,s?0:1,0]};
+      G={f:buf(q(0),3,2),b:buf(q(1),3,2)};
+      var ed=[],r=.056,pts=[],i,j;[[.5-r,.7-r,0],[-.5+r,.7-r,1],[-.5+r,-.7+r,2],[.5-r,-.7+r,3]].forEach(function(k){for(i=0;i<=8;i++){var a=(k[2]+i/8)*TAU/4;pts.push([k[0]+Math.cos(a)*r,k[1]+Math.sin(a)*r,Math.cos(a),Math.sin(a)])}});
+      for(i=0;i<pts.length;i++){var A=pts[i],B=pts[(i+1)%pts.length];[[A,1],[A,-1],[B,1],[B,1],[A,-1],[B,-1]].forEach(function(z){ed.push(z[0][0],z[0][1],z[1]*TH,z[0][2],z[0][3])})}
+      G.e=buf(ed,3,2);
+      var s=[],sd=7;function rnd(){sd=(sd*16807)%2147483647;return sd/2147483647}for(j=0;j<190;j++)s.push(rnd(),rnd(),rnd(),rnd());G.p=buf(s,4);
+      gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0)}
+    init();host.appendChild(cv);
+    var cur=null,prect=[0,0,1,1],plq=null,has=false;
+    function load(e,A,sealed){cur=e;has=!sealed&&!e.wait&&!!A[0];
+      if(has){tex('bc',lay(TW,dBg,e,A,0));tex('bm',lay(TW,dBg,e,A,1));tex('fc',lay(TW,dBorder,e,A,0));tex('fm',lay(TW,dBorder,e,A,1));tex('tc',lay(TW,dText,e,A,0));tex('tm',lay(TW,dText,e,A,1));tex('pc',A[0]);
+        var h=e.pl[2]*A[0].height/A[0].width;prect=[e.pl[0]/W,e.pl[1]/H,e.pl[2]/W,h/H];var x0=prect[0]-.5,x1=x0+prect[2],y0=.7-prect[1]*1.4,y1=y0-h/W;
+        if(plq)gl.deleteVertexArray(plq.a);plq=buf([x0,y1,0,0,1,x1,y1,0,1,1,x0,y0,0,0,0,x1,y0,0,1,0],3,2)}
+      else{tex('sc',lay(TW,dSeal,e,A,0));tex('sm',lay(TW,dSeal,e,A,1))}
+      tex('kc',lay(TW,sealed?dSeal:dBack,e,A,0));tex('km',lay(TW,sealed?dSeal:dBack,e,A,1))}
+    function size(){var d=Math.min(2,window.devicePixelRatio||1),w=Math.round(host.clientWidth*d),h=Math.round(host.clientHeight*d);if(w&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}}
+    function draw(s){if(!cur||gl.isContextLost())return;size();var w=cv.width,h=cv.height,as=w/h,D=4.2;
+      gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT);
+      // fit the card (1 x 1.4) with room to turn
+      var f=Math.min(D/.93,D*as/.62),vp=new Float32Array([f/as,0,0,0,0,f,0,0,0,0,0,-1,0,0,0,D]);
+      var cy=Math.cos(s.y),sy=Math.sin(s.y),cx=Math.cos(s.x),sx=Math.sin(s.x),R=new Float32Array([cy,sx*sy,-cx*sy,0,cx,sx,sy,-sx*cy,cx*cy]),front=cx*cy*D-(.045*sx)>0;
+      function use(p,sd,o){gl.useProgram(p.p);gl.uniformMatrix4fv(p.u('vp'),false,vp);gl.uniformMatrix3fv(p.u('rot'),false,R);gl.uniform3f(p.u('off'),0,0,o);gl.uniform3f(p.u('cam'),0,0,D);gl.uniform2f(p.u('lg'),s.lx,s.ly);gl.uniform1f(p.u('t'),s.t);gl.uniform1f(p.u('holo'),cur.holo?1:.22);gl.uniform1f(p.u('cool'),cur.wait?1:0);gl.uniform1f(p.u('sd'),sd)}
+      function tx(p,l){l.forEach(function(z,i){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,TX[z[1]]);gl.uniform1i(p.u(z[0]),i)})}
+      function go(g,m){gl.bindVertexArray(g.a);gl.drawArrays(m==null?gl.TRIANGLE_STRIP:m,0,g.n)}
+      use(PR.ed,1,0);go(G.e,gl.TRIANGLES);
+      if(front&&has){use(PR.base,1,TH);tx(PR.base,[['bc','bc'],['bm','bm'],['fc','fc'],['fm','fm'],['pc','pc']]);gl.uniform4fv(PR.base.u('pr'),prect);gl.uniform1f(PR.base.u('dep'),.11);go(G.f);
+        use(PR.pl,1,TH+.05);tx(PR.pl,[['pc','pc']]);gl.uniform4fv(PR.pl.u('pr'),prect);go(plq);
+        use(PR.tx,1,TH+.085);tx(PR.tx,[['fc','tc'],['fm','tm']]);go(G.f)}
+      else if(front){use(PR.bk,1,TH);tx(PR.bk,[['fc','sc'],['fm','sm']]);go(G.f)}
+      else{use(PR.bk,-1,-TH);tx(PR.bk,[['fc','kc'],['fm','km']]);go(G.b)}
+      if(!MONO){gl.useProgram(PR.pt.p);gl.uniformMatrix4fv(PR.pt.u('vp'),false,vp);gl.uniform1f(PR.pt.u('t'),s.t);gl.uniform1f(PR.pt.u('bt'),s.b);gl.uniform1f(PR.pt.u('px'),h/220);gl.blendFunc(gl.ONE,gl.ONE);go(G.p,gl.POINTS);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)}}
+    cv.addEventListener('webglcontextlost',function(ev){ev.preventDefault()});
+    cv.addEventListener('webglcontextrestored',function(){init();plq=null;if(API.again)API.again()});
+    var API={load:load,draw:draw,gl:gl,kill:function(){cv.remove()}};return API}
+  // simple version: two flat faces turned with CSS
+  function plain(){var f=document.createElement('div');f.className='c3f';f.appendChild(mk(600));f.appendChild(mk(600));host.appendChild(f);
+    return {load:function(e,A,sealed){var a=flat(600,e,A,sealed),b=lay(600,function(c){rr(c,0,0,W,H,56);c.clip();(sealed?dSeal:dBack)(c,e,A)},e,A);f.replaceChild(a,f.firstChild);f.replaceChild(b,f.lastChild)},
+      draw:function(s){f.style.transform='perspective(1100px) rotateX('+(-s.x*57.3).toFixed(1)+'deg) rotateY('+(s.y*57.3).toFixed(1)+'deg)'},css:1}}
+
+  // ---------- behaviour ----------
+  var R3=null,sel=ED.filter(function(e){return e.k===store('db-c3s')&&isOpen(e)})[0]||ED[0],S={x:0,y:0,lx:0,ly:0,t:0,b:9},V={x:0,y:0},base=0,dragX=0,hov=null,tilt=null,drag=null,raf=0,last=0,vis=false,swap=null,tok=0;
+  function target(){var y=base,x=0;
+    if(drag)return [base+dragX,drag.ty];
+    if(hov){y+=hov[0]*.62;x=hov[1]*.42}else if(tilt){y+=tilt[0];x=tilt[1]}else if(!MONO){y+=Math.sin(S.t*.62)*.3;x=Math.sin(S.t*.43)*.09}
+    return [y,x]}
+  function step(now){raf=0;var dt=Math.min(.05,(now-last)/1000||.016);last=now;S.t+=MONO?0:dt;S.b+=dt;
+    var q=target(),n=MONO?1:Math.max(1,Math.ceil(dt/.012)),h=dt/n;
+    if(MONO){S.y=q[0];S.x=q[1]}else for(var i=0;i<n;i++){var k=drag?260:46,d=drag?30:8.6;V.y+=((q[0]-S.y)*k-V.y*d)*h;V.x+=((q[1]-S.x)*k-V.x*d)*h;S.y+=V.y*h;S.x+=V.x*h}
+    var l=hov||[0,0];S.lx+=((l[0]*.7+Math.sin(S.t*.5)*.18+Math.sin(S.y)*.55)-S.lx)*(MONO?1:Math.min(1,dt*7));S.ly+=((-l[1]*.6)-S.ly)*(MONO?1:Math.min(1,dt*7));
+    if(swap&&(MONO||Math.abs(base-S.y)<swap.at)){var f=swap.f;swap=null;f()}
+    if(R3)R3.draw(S);
+    if(!MONO||swap)wake()}
+  function wake(){if(!raf&&vis&&!document.hidden&&R3)raf=requestAnimationFrame(step)}
+  function facts(){var o=!isOpen(sel)&&!sel.wait;host.setAttribute('aria-label',(lang==='en'?'3D card: ':'Thẻ 3D: ')+T2(sel.t)+(lang==='en'?'. Press Enter to flip.':'. Nhấn Enter để lật.'))}
+  function put(e){return Promise.all([assets(e),fonts]).then(function(r){return r[0]})}
+  function safeLoad(e,A,s){try{R3.load(e,A,s)}catch(x){if(R3.css)throw x;/* e.g. page opened from disk: the browser won't share images with WebGL */R3.kill();R3=plain();R3.load(e,A,s)}}
+  function paintUI(){var n=REAL.filter(isOpen).length;$('c3cnt').innerHTML=A('Đã mở '+n+'/'+REAL.length,n+' of '+REAL.length+' opened');
+    [].forEach.call(document.querySelectorAll('.c3p'),function(p,i){p.classList.toggle('on',ED[i]===sel)});
+    [].forEach.call($('c3l').children,function(b,i){b.setAttribute('aria-pressed',ED[i]===sel)});
+    $('c3').style.setProperty('--c3g',sel.g);facts()}
+  function thumb(i){var e=ED[i],o=isOpen(e);(o?put(e):fonts.then(function(){return [null,null,null]})).then(function(A){var c=$('c3l').children[i].firstChild,f=flat(Math.min(200,Math.round(110*Math.min(2,window.devicePixelRatio||1))),e,A,!o);c.width=f.width;c.height=f.height;c.getContext('2d').drawImage(f,0,0)})}
+  function show(e,quiet){var first=!e.wait&&!seen[e.k],my=++tok;sel=e;
+    if(first){seen[e.k]=1;store('db-c3',Object.keys(seen).join(','))}if(!e.wait)store('db-c3s',e.k);paintUI();
+    put(e).then(function(A){if(my!==tok||!R3)return;
+      if(quiet){base=0;safeLoad(e,A);wake();return}
+      // spin, and change the card while it is turning fast
+      var turns=first?3:1;base=Math.round(base/TAU)*TAU+TAU*turns;hov=null;
+      swap={at:TAU*turns-1.5,f:function(){safeLoad(e,A);if(first){S.b=0;thumb(ED.indexOf(e))}}};wake()})}
+  function flip(d){base+=(d||1)*Math.PI;wake()}
+  function redraw(){var my=tok;put(sel).then(function(A){if(R3&&my===tok&&!swap){safeLoad(sel,A);wake()}});ED.forEach(function(e,i){thumb(i)});facts()}
+
+  $('c3t').innerHTML=ED.map(function(e){return '<div class="c3p"><div class="w">'+A(e.w[0],e.w[1])+'</div><h2>'+A(e.t[0],e.t[1])+'</h2>'+(e.n?'<div class="c3n">'+e.n.map(function(x){return '<span><b>'+x[0]+'</b>'+A(x[1][0],x[1][1])+'</span>'}).join('')+'</div>':'')+
+    '<p>'+(e.p?A(e.p[0],e.p[1]):HINFO[e.h][1])+'</p>'+(e.own?'<div class="cr">'+A('Ảnh: Thang Nguyen','Photo: Thang Nguyen')+'</div>':'')+'<a class="c3go" href="#'+e.go+'">'+A('Xem thêm →','See more →')+'</a></div>'}).join('');
+  $('c3l').innerHTML=ED.map(function(e){return '<button type="button"><canvas width="100" height="140" aria-hidden="true"></canvas><span>'+A(e.s[0],e.s[1])+'</span></button>'}).join('');
+  [].forEach.call($('c3l').children,function(b,i){b.addEventListener('click',function(){if(ED[i]===sel){flip();return}show(ED[i]);if(innerWidth<=900){var r=host.getBoundingClientRect();if(r.top<20||r.bottom>innerHeight)$('c3').scrollIntoView({behavior:MONO?'auto':'smooth',block:'start'})}})});
+  $('c3flip').addEventListener('click',function(){flip()});
+  host.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();flip()}else if(ev.key==='ArrowLeft'||ev.key==='ArrowRight'){ev.preventDefault();flip(ev.key==='ArrowLeft'?-1:1)}});
+  function rel(ev){var r=host.getBoundingClientRect();return [Math.max(-1,Math.min(1,((ev.clientX-r.left)/r.width-.5)*2)),Math.max(-1,Math.min(1,((ev.clientY-r.top)/r.height-.5)*2))]}
+  host.addEventListener('pointerdown',function(ev){if(ev.button)return;drag={x:ev.clientX,y:ev.clientY,mv:0,ty:S.x,t0:S.x,vx:0,lx:ev.clientX,lt:ev.timeStamp};dragX=S.y-base;try{host.setPointerCapture(ev.pointerId)}catch(e){}host.classList.add('drag');wake()});
+  host.addEventListener('pointermove',function(ev){if(!drag){if(ev.pointerType==='mouse'&&!swap){hov=rel(ev);wake()}return}
+    var dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;drag.mv=Math.max(drag.mv,Math.abs(dx)+Math.abs(dy));if(drag.b0==null)drag.b0=dragX;dragX=drag.b0+dx*.0105;drag.ty=Math.max(-.7,Math.min(.7,drag.t0+dy*.006));
+    var dt=ev.timeStamp-drag.lt;if(dt>0){drag.vx=.6*drag.vx+.4*(ev.clientX-drag.lx)/dt;drag.lx=ev.clientX;drag.lt=ev.timeStamp}wake()});
+  function end(ev){if(!drag)return;var d=drag;drag=null;host.classList.remove('drag');
+    if(ev.type==='pointerup'&&d.mv<8){var side=rel(ev)[0]<0?-1:1;flip(side)}
+    else base=Math.round((base+dragX+(ev.type==='pointerup'&&ev.timeStamp-d.lt<80?d.vx*1.6:0))/Math.PI)*Math.PI;
+    hov=ev.pointerType==='mouse'&&ev.type==='pointerup'?rel(ev):null;wake()}
+  host.addEventListener('pointerup',end);host.addEventListener('pointercancel',end);
+  host.addEventListener('pointerleave',function(){if(!drag){hov=null;wake()}});
+  // phone tilt: Android starts by itself, iPhone asks first
+  var DO=window.DeviceOrientationEvent,t0=null;
+  function onTilt(ev){if(ev.gamma==null||ev.beta==null)return;if(!t0)t0=[ev.gamma,ev.beta];t0[0]+=(ev.gamma-t0[0])*.01;t0[1]+=(ev.beta-t0[1])*.01;var c=function(v){return Math.max(-.6,Math.min(.6,v))};tilt=[c((ev.gamma-t0[0])*.022),c((ev.beta-t0[1])*.016)]}
+  if(DO&&!MONO&&matchMedia('(pointer:coarse)').matches){
+    if(typeof DO.requestPermission==='function'){var tb=$('c3tilt');tb.hidden=false;tb.addEventListener('click',function(){DO.requestPermission().then(function(r){if(r==='granted'){window.addEventListener('deviceorientation',onTilt);tb.hidden=true}},function(){})})}
+    else window.addEventListener('deviceorientation',onTilt)}
+  document.addEventListener('visibilitychange',function(){last=0;wake()});
+  window.addEventListener('resize',wake);
+
+  // the card starts only when it comes into view
+  var fonts=(document.fonts&&document.fonts.load?Promise.race([Promise.all([600,700,800].map(function(w){return document.fonts.load(w+' 40px "Barlow Condensed"','ĐÌNH BẮC Tiền đạo 90+6')})),new Promise(function(r){setTimeout(r,2500)})]).catch(function(){}):Promise.resolve());
+  if(document.fonts&&document.fonts.addEventListener){var fz=0;document.fonts.addEventListener('loadingdone',function(ev){if(R3&&[].some.call(ev.fontfaces||[],function(f){return /Barlow/.test(f.family)})){clearTimeout(fz);fz=setTimeout(redraw,150)}})}
+  function boot(){if(R3)return;try{R3=start()}catch(e){host.innerHTML='';R3=null}
+    if(!R3)R3=plain();else R3.again=function(){redraw()};
+    show(sel,true);ED.forEach(function(e,i){thumb(i)})}
+  paintUI();
+  [].forEach.call(document.querySelectorAll('button[data-lang]'),function(b){b.addEventListener('click',function(){if(R3)redraw();else facts()})});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(z){vis=z[z.length-1].isIntersecting;last=0;if(vis){boot();wake()}},{rootMargin:'120px'}).observe($('c3'));else{vis=true;boot()}
+  })();
+
   // ---------- routing ----------
   var PAGES=['overview','matches','signature','season','international','career','honours','media'];
   function route(){var p=(location.hash||'').slice(1);if(PAGES.indexOf(p)<0)p='overview';
