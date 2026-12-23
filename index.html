@@ -1432,7 +1432,7 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
 .ngh,.ngl,.gswh,.gswl{position:absolute;left:0;top:6px;width:60px;height:46px;border-radius:23px;pointer-events:none;will-change:transform,opacity}
 .ngh,.gswh{background:rgba(255,255,255,.17)}
 .ngl,.gswl,.gml{opacity:0;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 45%,rgba(255,255,255,.13));box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 2px 5px rgba(255,255,255,.4),inset 0 -2px 6px rgba(255,255,255,.22),0 5px 16px rgba(30,0,4,.4)}
-.ngl,.gswl{z-index:2}
+.ngl,.gswl{z-index:2;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 38%,rgba(255,255,255,.02) 68%,rgba(255,255,255,.12));box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 2px 4px rgba(255,255,255,.5),inset 0 -2px 5px rgba(255,255,255,.28),0 8px 20px rgba(30,0,4,.42)}
 /* glass switch: one table at a time */
 .gsw{position:relative;height:50px;max-width:520px;margin:12px 0 14px}
 .gswb{border-radius:25px;box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 0 0 1px rgba(255,255,255,.1)}
@@ -1742,15 +1742,23 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
   // ---- glass: a map that squeezes the picture towards the rim; at the very edge Chrome mirrors it ----
   var NS='http://www.w3.org/2000/svg',defs=null,fid=0,BEND=/Chrome\/\d/.test(navigator.userAgent)&&window.CSS&&CSS.supports('backdrop-filter','url(#x)');
   // el: the glass; w,h: its size; band: how far in from the edge it bends; pull: how much; pre/post: other filters
-  M.refract=function(el,w,h,band,pull,pre,post){if(!BEND||!w||!h)return;var k=w>400?1:2,W=Math.round(w*k),H=Math.round(h*k),c=document.createElement('canvas'),x=c.getContext('2d');c.width=W;c.height=H;
+  // deep: a thick lens for the mouse: it magnifies the middle, squeezes the sides and splits the colours a little at the rim
+  M.refract=function(el,w,h,band,pull,pre,post,deep){if(!BEND||!w||!h)return;var k=w>400?1:2,W=Math.round(w*k),H=Math.round(h*k),c=document.createElement('canvas'),x=c.getContext('2d');c.width=W;c.height=H;
     var im=x.createImageData(W,H),r=H/2,b=band*k;
     for(var j=0;j<H;j++)for(var i=0;i<W;i++){var px=i+.5-W/2,py=j+.5-H/2,qx=Math.max(0,Math.abs(px)-(W/2-r)),d=Math.hypot(qx,py)||1,e=r-d,m=e<b&&e>0?Math.pow(1-e/b,1.9):0,o=(j*W+i)*4;
-      im.data[o]=128+127*m*(px<0?-1:1)*qx/d;im.data[o+1]=128+60*m*py/d;im.data[o+2]=128;im.data[o+3]=255}
+      var dx=127*m*(px<0?-1:1)*qx/d,dy=60*m*py/d;
+      if(deep){var t=Math.min(1,Math.max(0,e/r/.8)),g=t*t*(3-2*t)*.27*255/pull/k;m=e>0&&e<r*.34?Math.pow(1-e/r/.34,1.6):0;dx=80*m*(px<0?-1:1)*qx/d-px*g;dy=80*m*py/d-py*g}
+      im.data[o]=128+dx;im.data[o+1]=128+dy;im.data[o+2]=128;im.data[o+3]=255}
     x.putImageData(im,0,0);
     var f=el.__f,g;if(!f){if(!defs){defs=document.createElementNS(NS,'svg');defs.setAttribute('width',0);defs.setAttribute('height',0);defs.setAttribute('aria-hidden','true');defs.style.position='absolute';document.body.appendChild(defs)}
       f=el.__f=document.createElementNS(NS,'filter');f.id='dbg'+(++fid);[['x',0],['y',0],['width','100%'],['height','100%'],['color-interpolation-filters','sRGB']].forEach(function(a){f.setAttribute(a[0],a[1])});
       g=document.createElementNS(NS,'feImage');[['x',0],['y',0],['preserveAspectRatio','none'],['result','m']].forEach(function(a){g.setAttribute(a[0],a[1])});f.appendChild(g);
-      g=document.createElementNS(NS,'feDisplacementMap');[['in','SourceGraphic'],['in2','m'],['scale',pull],['xChannelSelector','R'],['yChannelSelector','G']].forEach(function(a){g.setAttribute(a[0],a[1])});f.appendChild(g);defs.appendChild(f)}
+      function add(n,a){var q=document.createElementNS(NS,n);for(var z in a)q.setAttribute(z,a[z]);f.appendChild(q)}
+      function bend(sc,res){add('feDisplacementMap',{'in':'SourceGraphic',in2:'m',scale:sc,xChannelSelector:'R',yChannelSelector:'G',result:res})}
+      if(!deep)bend(pull,'o');
+      else{['1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0','0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0','0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0'].forEach(function(c,n){bend(pull*(1.025-n*.025),'d'+n);add('feColorMatrix',{'in':'d'+n,type:'matrix',values:c,result:'c'+n})});
+        add('feBlend',{'in':'c0',in2:'c1',mode:'screen',result:'rg'});add('feBlend',{'in':'rg',in2:'c2',mode:'screen',result:'z'});add('feGaussianBlur',{'in':'z',stdDeviation:.4})}
+      defs.appendChild(f)}
     g=f.firstChild;g.setAttribute('width',w);g.setAttribute('height',h);g.setAttribute('href',c.toDataURL());
     el.style.backdropFilter=(pre?pre+' ':'')+'url(#'+f.id+')'+(post?' '+post:'')};
 
@@ -1759,14 +1767,14 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
   // handed to the browser as one animation, so it stays smooth while the new page is being drawn.
   // o: lens, hi (flat highlight under the labels), h, gx/gy (how much it swells when raised)
   M.lens=function(o){var lens=o.lens,hi=o.hi,W=0,s={x:{x:0,v:0},w:{x:0,v:0},l:{x:0,v:0}},an=[],path=null,DT=1/120,A={};
-    function tf(q){var l=Math.max(0,q[2]);return 'translate3d('+(q[0]-W/2)+'px,0,0) scale('+(q[1]/W*(1+o.gx*l))+','+(1+o.gy*l)+')'}
+    function tf(q){var l=Math.max(0,q[2]),st=o.deep?Math.min(.24,Math.abs(q[3]||0)/5200):0;return 'translate3d('+(q[0]-W/2)+'px,0,0) scale('+(q[1]/W*(1+o.gx*l)*(1+st))+','+(1+o.gy*l)*(1-st*.45)+')'}
     function op(q){return Math.min(1,Math.max(0,q[2]*1.7))}
-    function rest(){var q=[s.x.x,s.w.x,s.l.x];lens.style.transform=hi.style.transform=tf(q);lens.style.opacity=op(q);hi.style.opacity=1-.75*op(q)}
+    function rest(){var q=[s.x.x,s.w.x,s.l.x,s.x.v];lens.style.transform=hi.style.transform=tf(q);lens.style.opacity=op(q);hi.style.opacity=1-.75*op(q)}
     function copy(p){return {x:p.x,v:p.v}}
     function freeze(){if(!path)return;var t=an[0]&&an[0].currentTime,i=t==null?0:Math.max(0,Math.min(path.length-1,Math.round(t/1000/DT))),q=path[i];
       s={x:copy(q.x),w:copy(q.w),l:copy(q.l)};an.forEach(function(a){a.cancel()});an=[];path=null;rest()}
     A.freeze=freeze;A.x=function(){return s.x.x};
-    A.size=function(w){w=Math.round(w);if(w===W)return;freeze();W=w;lens.style.width=hi.style.width=W+'px';M.refract(lens,W,o.h,o.h*.45,26,'','brightness(1.14) saturate(1.15)')};
+    A.size=function(w){w=Math.round(w);if(w===W)return;freeze();W=w;lens.style.width=hi.style.width=W+'px';M.refract(lens,W,o.h,o.h*.45,o.deep?40:26,'','brightness(1.14) saturate(1.15)',o.deep)};
     A.jump=function(to,l){freeze();s={x:{x:to.x,v:0},w:{x:to.w,v:0},l:{x:l||0,v:0}};rest()};
     // keep: how high it stays raised at the end (while the mouse rests on a tab)
     A.go=function(to,keep){keep=keep||0;freeze();if(!W)return;if(M.still()||!lens.animate){A.jump(to);return}
@@ -1777,20 +1785,26 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
         if(Math.abs(to.x-s.x.x)<d*.32)land=true;M.sp(s.l,land?keep:1,land?.25:.125,land?.95:.85,DT)
       }while(t<1.2&&!(land&&Math.abs(s.x.v)<2&&Math.abs(to.x-s.x.x)<.15&&Math.abs(s.l.x-keep)<.004));
       s={x:{x:to.x,v:0},w:{x:to.w,v:0},l:{x:keep,v:0}};rest();path=p;
-      var k=p.map(function(q){return [q.x.x,q.w.x,q.l.x]}),dur={duration:Math.max(1,(p.length-1)*DT*1000),easing:'linear'};
+      var k=p.map(function(q){return [q.x.x,q.w.x,q.l.x,q.x.v]}),dur={duration:Math.max(1,(p.length-1)*DT*1000),easing:'linear'};
       an=[lens.animate(k.map(function(q){return {transform:tf(q),opacity:op(q)}}),dur),hi.animate(k.map(function(q){return {transform:tf(q),opacity:1-.75*op(q)}}),dur)];
       an.forEach(function(a){a.playbackRate=M.rate});var mine=path;an[0].onfinish=function(){if(path===mine){path=null;an=[]}}};
     // follow a finger: one step towards x
-    A.follow=function(x,w,dt){M.sp(s.x,x,.16,.85,dt);M.sp(s.w,w,.3,.9,dt);M.sp(s.l,1,.2,.8,dt);rest()};
+    A.follow=function(x,w,dt,re,da){M.sp(s.x,x,re||.16,da||.85,dt);M.sp(s.w,w,.3,.9,dt);M.sp(s.l,1,.2,.8,dt);rest()};
+    A.busy=function(x){return Math.abs(s.x.x-x)>.2||Math.abs(s.x.v)>3||Math.abs(s.l.x-1)>.004};
     return A};
 
   // ---- a row of tabs with a lens; with a mouse, the lens lifts and glides to the tab under it ----
   // o: host, items(), cur() -> the selected tab, lens, hi, glass, h, gx, gy, onsize
-  M.tabs=function(o){var L=M.lens(o),over=null,at=null,kp=0;
+  M.tabs=function(o){o.deep=true;var L=M.lens(o),over=null,at=null,mx=0,live=0,lt=0;
     function spot(a){var g=o.host.getBoundingClientRect(),r=a.getBoundingClientRect();return {x:r.left-g.left+r.width/2,w:r.width}}
-    function go(){var a=over||o.cur(),k=over?.8:0;if(!a||a===at&&k===kp)return;at=a;kp=k;L.go(spot(a),k)}
-    function fit(){var a=o.cur(),b=o.host.getBoundingClientRect();if(!a||!a.offsetWidth)return;L.size(o.items()[0].offsetWidth);M.refract(o.glass,Math.round(b.width),Math.round(b.height),o.h*.42,30,'blur(7px)','saturate(1.7)');L.jump(spot(a),over===a?.8:0)}
-    o.host.addEventListener('pointerover',function(e){if(e.pointerType!=='mouse')return;var a=o.items().filter(function(i){return i.contains(e.target)})[0];if(a&&a!==over){over=a;go()}});
+    // over a tab the lens leans towards the mouse, so the word keeps bending as the mouse moves
+    function aim(){var p=spot(over);p.x+=Math.max(-.5,Math.min(.5,(mx-o.host.getBoundingClientRect().left-p.x)/p.w))*p.w*.62;return p}
+    function stop(){cancelAnimationFrame(live);live=0}
+    function step(t){var dt=Math.max(0,Math.min(.04,(t-lt)/1000)),p=aim();lt=t;L.follow(p.x,p.w,dt,.3,.74);live=L.busy(p.x)?requestAnimationFrame(step):0}
+    function chase(){if(M.still()){L.jump(spot(over));return}if(!live){L.freeze();lt=performance.now();live=requestAnimationFrame(step)}}
+    function go(){var a=o.cur();if(over){at=null;chase();return}if(!a||a===at)return;stop();at=a;L.go(spot(a),0)}
+    function fit(){var a=o.cur(),b=o.host.getBoundingClientRect();if(!a||!a.offsetWidth)return;L.size(o.items()[0].offsetWidth);M.refract(o.glass,Math.round(b.width),Math.round(b.height),o.h*.42,30,'blur(7px)','saturate(1.7)');stop();over=null;at=a;L.jump(spot(a))}
+    o.host.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;mx=e.clientX;var a=o.items().filter(function(i){return i.contains(e.target)})[0]||over;if(a){over=a;at=null;chase()}});
     o.host.addEventListener('pointerleave',function(){if(over){over=null;go()}});
     if(window.ResizeObserver)new ResizeObserver(fit).observe(o.host);else window.addEventListener('resize',fit);
     fit();return {go:go,fit:fit}};
@@ -3446,7 +3460,7 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
     function draw(){var t=TBL[cur];$('lt-name').innerHTML=t.name;$('lt-note').innerHTML=t.note;
       $('lt-body').innerHTML=t.rows.map(function(r,i){var gd=r[4]-r[5],c=(r[0]===CA?'me ':'')+(t.cut===i+1?'cut':'');return '<tr'+(c?' class="'+c.trim()+'"':'')+'><td>'+(i+1)+'</td><td class="l">'+r[0]+'</td><td>'+(r[1]+r[2]+r[3])+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td><td>'+(gd>0?'+':'')+gd+'</td><td><b>'+(r[1]*3+r[2])+'</b></td></tr>'}).join('')}
     draw();
-    var tabs=DBM.tabs({host:$('ltsw'),items:function(){return bs},cur:function(){return bs[cur]},glass:el[0],hi:el[1],lens:el[3],h:40,gx:.12,gy:.16});
+    var tabs=DBM.tabs({host:$('ltsw'),items:function(){return bs},cur:function(){return bs[cur]},glass:el[0],hi:el[1],lens:el[3],h:40,gx:.14,gy:.42});
     function pick(i){if(i===cur)return;var v=$('lt-view'),a=v.offsetHeight,d=i>cur?1:-1;cur=i;bs.forEach(function(b,k){b.setAttribute('aria-selected',k===i)});tabs.go();draw();
       if(DBM.still()||!v.animate)return;var z=v.offsetHeight,rate=DBM.rate;
       // the panel grows or shrinks to the new table while its rows slide in one after the other
@@ -4783,7 +4797,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
 
   // ---- computers: the same glass on the top menu ----
   var bar=document.querySelector('.nav .in'),el=['ngb','ngh','ngl'].map(function(c){var i=document.createElement('i');i.className=c;i.setAttribute('aria-hidden','true');bar.appendChild(i);return i});
-  var top=M.tabs({host:bar,items:function(){return [].slice.call(bar.querySelectorAll('a'))},cur:function(){return bar.querySelector('a[aria-current="page"]')},glass:el[0],hi:el[1],lens:el[2],h:46,gx:.12,gy:.17});
+  var top=M.tabs({host:bar,items:function(){return [].slice.call(bar.querySelectorAll('a'))},cur:function(){return bar.querySelector('a[aria-current="page"]')},glass:el[0],hi:el[1],lens:el[2],h:46,gx:.2,gy:.5});
   // the lens leaves first, the page follows two frames later
   bar.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();var h=a.getAttribute('href');
     [].forEach.call(bar.querySelectorAll('a'),function(o){if(o===a)o.setAttribute('aria-current','page');else o.removeAttribute('aria-current')});
