@@ -823,6 +823,7 @@ a.det:hover,.mrow:hover .det{letter-spacing:.1em;text-shadow:0 0 calc(8px*var(--
 .fxr.dnp{opacity:.62}.fxr.dnp .teams,.fxr.dnp .comp b{color:var(--muted)}.fxr.dnp:hover{opacity:.85}
 .cd0.cdnp{filter:grayscale(1);opacity:.6}.cpe.dnp .cpt{opacity:.7}
 .unc{color:var(--gold);font-size:.6em;margin-left:2px}
+.flh{margin:0 0 10px;font:700 19px/1.2 var(--display)}.flsec{margin-bottom:28px}
 .flmore{display:block;margin:6px auto 0;text-align:center}
 
 :root{--pur:#7b5be0}
@@ -3623,7 +3624,8 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
   function tagline(m){return (m.date?m.date+' · ':'')+(TAGS[m.tag]||'')}
   var LBL=[],lbi=0,lastFocus=null;
   // ---- Flickr album (JSONP, read-only, public photos) ----
-  var FCFG=window.FLICKR||null,FL={page:0,pages:1,busy:false,err:false,uid:(window.FLICKR&&window.FLICKR.uid)||null,total:0};
+  // The whole album list is read when Photos & Video opens, sorted newest first, and shown 12 at a time above the picked photos.
+  var FCFG=window.FLICKR||null,FL={show:12,page:0,pages:1,busy:false,err:false,uid:(window.FLICKR&&window.FLICKR.uid)||null,total:0};
   function fkey(){return FCFG.k}
   function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function jsonp(params,cb){var n='flcb'+Math.random().toString(36).slice(2),sc=document.createElement('script'),done=false;
@@ -3634,19 +3636,25 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     sc.src='https://api.flickr.com/services/rest/?'+params+'&api_key='+fkey()+'&format=json&jsoncallback='+n;document.head.appendChild(sc)}
   function loadFlickr(){if(!FCFG||FL.busy||FL.page>=FL.pages)return;FL.busy=true;FL.err=false;renderMedia();
     if(!FL.uid){jsonp('method=flickr.urls.lookupUser&url='+encodeURIComponent('https://www.flickr.com/photos/'+FCFG.user+'/'),function(d){FL.uid=d.user.id;FL.busy=false;loadFlickr()});return}
-    jsonp('method=flickr.photosets.getPhotos&photoset_id='+FCFG.album+'&user_id='+encodeURIComponent(FL.uid)+'&extras=url_c,url_l,url_h,date_taken&media=photos&privacy_filter=1&per_page=30&page='+(FL.page+1),function(d){
+    jsonp('method=flickr.photosets.getPhotos&photoset_id='+FCFG.album+'&user_id='+encodeURIComponent(FL.uid)+'&extras=url_c,url_l,url_h,date_taken,date_upload&media=photos&privacy_filter=1&per_page=500&page='+(FL.page+1),function(d){
       var ps=d.photoset;FL.page=+ps.page;FL.pages=+ps.pages;FL.total=+ps.total;
       var FOK=/^https:\/\/([a-z0-9-]+\.)*staticflickr\.com\/[\w\/.-]+$/;
       (ps.photo||[]).forEach(function(p){var u=p.url_c||p.url_l||p.url_h;if(!u||!FOK.test(u))return;if(p.url_l&&!FOK.test(p.url_l))p.url_l=null;var t=(p.title||'').trim();if(/^(_?DSC|IMG|P\d|DJI)/i.test(t))t='';t=esc(t);
-        MED.push({type:'photo',fl:1,pid:p.id,i:MED.length,url:u,big:p.url_l||u,w:+(p.width_c||p.width_l||0)||undefined,h:+(p.height_c||p.height_l||0)||undefined,vi:t,en:t,tag:'',date:(p.datetaken||'').slice(0,10)})});
-      FL.busy=false;renderMedia()})}
+        MED.push({type:'photo',fl:1,pid:p.id,i:MED.length,url:u,big:p.url_l||u,w:+(p.width_c||p.width_l||0)||undefined,h:+(p.height_c||p.height_l||0)||undefined,vi:t,en:t,tag:'',date:(p.datetaken||'').slice(0,10),at:p.datetaken||'',up:+p.dateupload||0})});
+      FL.busy=false;if(FL.page<FL.pages&&ps.photo.length)loadFlickr();else{FL.page=FL.pages;renderMedia()}})}
+  function flist(){return MED.filter(function(m){return m.fl}).sort(function(a,b){return a.at<b.at?1:a.at>b.at?-1:b.up-a.up})}
   function plabel(m){if(TAGS[m.tag])return TAGS[m.tag];if(m.fl&&m.date){var d=m.date.split('-').reverse().join('/');return A('Chụp ngày '+d,'Taken '+d)}return ''}
-  function moreBtn(){if(!FCFG||(mf!=='all'&&mf!=='photo'))return '';
+  function flOn(){return FCFG&&(mf==='all'||mf==='photo')}
+  function moreBtn(){if(!flOn())return '';
     if(FL.err)return '<p class="note mnone">'+A('Không tải được album Flickr (cần kết nối mạng).','Could not load the Flickr album (needs internet).')+' <button class="chip" id="fl-retry">'+A('Thử lại','Retry')+'</button></p>';
-    if(FL.busy)return '<p class="note flmore">'+A('Đang tải ảnh từ Flickr…','Loading photos from Flickr…')+'</p>';
-    var got=MED.filter(function(m){return m.fl}).length;
-    if(FL.page<FL.pages)return '<button class="chip flmore" id="fl-more">'+(FL.page===0?A('Xem thêm ảnh từ album Flickr','More photos from the Flickr album'):A('Xem thêm','Load more'))+(FL.total?' <span class="note">'+got+' / '+FL.total+'</span>':'')+'</button>';
-    return FL.total?'<p class="note flmore"><a class="det" href="https://www.flickr.com/photos/'+FCFG.user+'/albums/'+FCFG.album+'/" target="_blank" rel="noopener">'+A('Xem thêm trên Flickr ↗','More on Flickr ↗')+'</a></p>':''}
+    if(FL.page<FL.pages)return '<p class="note flmore">'+A('Đang tải ảnh từ Flickr…','Loading photos from Flickr…')+'</p>';
+    var n=flist().length;
+    if(FL.show<n)return '<button class="chip flmore" id="fl-more">'+A('Xem thêm','Load more')+' <span class="note">'+FL.show+' / '+n+'</span></button>';
+    return n?'<p class="note flmore"><a class="det" href="https://www.flickr.com/photos/'+FCFG.user+'/albums/'+FCFG.album+'/" target="_blank" rel="noopener">'+A('Xem trên Flickr ↗','See on Flickr ↗')+'</a></p>':''}
+  // newest Flickr photos first, then the picked photos; ph is the same list the big view steps through
+  function photos(ph,two){var n=ph.filter(function(m){return m.fl}).length,cls='<div class="masonry'+(two?' two':'')+'">';if(!flOn())return ph.length?cls+ph.map(pfig).join('')+'</div>':'';
+    return '<div class="flsec"><h4 class="flh">'+A('Mới nhất từ Flickr','Newest from Flickr')+'</h4>'+(n?cls+ph.slice(0,n).map(pfig).join('')+'</div>':'')+moreBtn()+'</div>'+
+      '<h4 class="flh">'+A('Ảnh chọn lọc','Picked photos')+'</h4>'+cls+ph.slice(n).map(function(m,k){return pfig(m,k+n)}).join('')+'</div>'}
   var mshow='p';
   function pfig(m,k){return '<figure class="mfig" data-k="'+k+'" tabindex="0" role="button"><img src="'+m.url+'" alt="'+m.vi+'"'+(m.w?' width="'+m.w+'" height="'+m.h+'"':'')+' loading="lazy" decoding="async">'+
     (m.vi?'<figcaption><small>'+(TAGS[m.tag]||'')+'</small>'+A(m.vi,m.en)+'</figcaption>':'')+'</figure>'}
@@ -3654,7 +3662,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     '<figcaption><small>'+tagline(m)+'</small>'+A(m.vi,m.en)+'</figcaption></figure>'}
   function mhead(vi,en,n){return '<div class="mhead"><h3>'+A(vi,en)+'</h3><span class="note num">'+n+'</span></div>'}
   function renderMedia(){
-    var vids=MED.filter(function(m){return m.type!=='photo'&&pass(m)}),ph=MED.filter(function(m){return m.type==='photo'&&pass(m)});
+    var vids=MED.filter(function(m){return m.type!=='photo'&&pass(m)}),ph=(flOn()?flist().slice(0,FL.show):[]).concat(MED.filter(function(m){return m.type==='photo'&&!m.fl&&pass(m)}));
     vids.sort(function(a,b){return (b.featured?1:0)-(a.featured?1:0)});
     var h='',vlist=vids;
     if(mf==='video'){
@@ -3664,24 +3672,24 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
         (window.PLAYLIST?' · <a class="det" href="https://www.youtube.com/playlist?list='+window.PLAYLIST+'" target="_blank" rel="noopener">'+A("Cả danh sách phát ↗","Full playlist ↗")+'</a>':'')+'</span></div></div>';
       if(vlist.length)h+='<div class="vgrid">'+vlist.map(vfig).join('')+'</div>';
     }else if(mf==='photo'){
-      h='<div class="masonry">'+ph.map(pfig).join('')+'</div>'+moreBtn();
+      h=photos(ph);
     }else{
       var none=function(vi,en){return '<p class="note mnone">'+A(vi,en)+'</p>'};
-      var pc=(ph.length?'<div class="masonry two">'+ph.map(pfig).join('')+'</div>':none("Chưa có ảnh trong mục này.","No photos here yet."))+moreBtn();
+      var pc=photos(ph,true)||none("Chưa có ảnh trong mục này.","No photos here yet.");
       var vc=vids.length?'<div class="vlist">'+vids.map(vfig).join('')+'</div>':none("Chưa có video trong mục này.","No videos here yet.");
-      var solo=!ph.length||!vids.length;
-      h='<div class="mswitch seg2" role="group" aria-label="Ảnh / Video"><button data-ms="p" aria-pressed="'+(mshow==='p')+'">'+A("Ảnh","Photos")+' <span class="num">'+ph.length+'</span></button><button data-ms="v" aria-pressed="'+(mshow==='v')+'">Video <span class="num">'+vids.length+'</span></button></div>'+
-        '<div class="msplit'+(solo?' solo':'')+'" data-show="'+mshow+'"><div class="mcolp">'+mhead("Ảnh","Photos",ph.length)+pc+'</div><div class="mcolv">'+mhead("Video","Video",vids.length)+vc+
+      var solo=!ph.length||!vids.length,pn=flOn()&&FL.page>=FL.pages&&flist().length||ph.length;
+      h='<div class="mswitch seg2" role="group" aria-label="Ảnh / Video"><button data-ms="p" aria-pressed="'+(mshow==='p')+'">'+A("Ảnh","Photos")+' <span class="num">'+pn+'</span></button><button data-ms="v" aria-pressed="'+(mshow==='v')+'">Video <span class="num">'+vids.length+'</span></button></div>'+
+        '<div class="msplit'+(solo?' solo':'')+'" data-show="'+mshow+'"><div class="mcolp">'+mhead("Ảnh","Photos",pn)+pc+'</div><div class="mcolv">'+mhead("Video","Video",vids.length)+vc+
         (vids.length&&window.PLAYLIST?'<a class="det" style="display:inline-block;margin-top:10px" href="https://www.youtube.com/playlist?list='+window.PLAYLIST+'" target="_blank" rel="noopener">'+A("Cả danh sách phát ↗","Full playlist ↗")+'</a>':'')+'</div></div>';
     }
     $('md-video').innerHTML=h;$('md-grid').innerHTML='';
-    var np=MED.filter(function(m){return m.type==='photo'}).length,nv=MED.filter(function(m){return m.type!=='photo'}).length;
+    var np=MED.filter(function(m){return m.type==='photo'&&!m.fl}).length,nv=MED.filter(function(m){return m.type!=='photo'}).length;
     $('md-count').innerHTML=A(np+' ảnh · '+nv+' video',np+' photos · '+nv+' videos');
     var fc=document.querySelector('.vcard[data-feat]');
     if(fc){var go=function(){fc.innerHTML=ifr(MED[+fc.getAttribute('data-feat')]);fc.style.cursor='default'};fc.addEventListener('click',go,{once:true});fc.addEventListener('keydown',function(e){if(e.key==='Enter')go()},{once:true})}
     function bind(sel,attr,list){[].forEach.call(document.querySelectorAll(sel),function(f){var o=function(){openLB(list,+f.getAttribute(attr))};f.addEventListener('click',o);
       f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();o()}})})}
-    bind('.vfig','data-vk',vlist);bind('.mfig','data-k',ph);if($('fl-more'))$('fl-more').addEventListener('click',loadFlickr);if($('fl-retry'))$('fl-retry').addEventListener('click',function(){FL.err=false;loadFlickr()});
+    bind('.vfig','data-vk',vlist);bind('.mfig','data-k',ph);if($('fl-more'))$('fl-more').addEventListener('click',function(){FL.show+=24;renderMedia()});if($('fl-retry'))$('fl-retry').addEventListener('click',function(){FL.err=false;loadFlickr()});
     [].forEach.call(document.querySelectorAll('[data-ms]'),function(b){b.addEventListener('click',function(){mshow=b.getAttribute('data-ms');
       document.querySelector('.msplit').setAttribute('data-show',mshow);[].forEach.call(document.querySelectorAll('[data-ms]'),function(o){o.setAttribute('aria-pressed',o===b)})})});
     spotify($('md-video'))}
@@ -3702,7 +3710,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
 
   // ---- hot ratings ----
   function heat(scope){[].forEach.call((scope||document).querySelectorAll('.rt'),function(r){if(parseFloat(r.textContent)>=8)r.classList.add('hot')})}
-  window.__onRoute=function(p){setTimeout(function(){drawHeats(document)},30);var sec=document.querySelector('section[data-page="'+p+'"]');moveInd();spotify(document);heat(document);if(sec)countUp(sec);countUp($('mast'))};
+  window.__onRoute=function(p){if(p==='media'&&!FL.err)loadFlickr();setTimeout(function(){drawHeats(document)},30);var sec=document.querySelector('section[data-page="'+p+'"]');moveInd();spotify(document);heat(document);if(sec)countUp(sec);countUp($('mast'))};
   setLook(store('db-look')==='light'?'light':'night');
   root.setAttribute('data-efx',store('db-efx')==='bold'?'bold':'soft');[].forEach.call(document.querySelectorAll('[data-ex]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-ex')===root.getAttribute('data-efx'))});
   initLights();
