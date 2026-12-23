@@ -146,13 +146,22 @@ html[data-look="light"] #attr .rg.out{stroke:rgba(60,28,20,.26);fill:rgba(60,28,
   .pst{padding:10px 16px 8px}.pst h2{font-size:24px}.pso{padding:0 16px 14px}.psa{padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
   .psl{height:186px}
 }
-/* ===== Overview extras: one slim row, everything opens on tap (23/12/2026) ===== */
-.xr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}
-.md:not([hidden])+.xr{margin-top:14px}
-.xr button{appearance:none;display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:700 15px/1.2 var(--body);cursor:pointer}
-.xr button i{font-style:normal;font-size:18px;line-height:1}
-.xr button:hover{border-color:var(--red);color:var(--red)}
-.xr button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* ===== Photos & Video sub-menu: photos, 3D card, posters (23/12/2026) ===== */
+.xt{display:flex;gap:26px;border-bottom:1px solid var(--line)}
+.xt button{appearance:none;min-height:46px;padding:6px 2px;margin-bottom:-1px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font:700 20px/1.1 var(--display);cursor:pointer}
+.xt button:hover{color:var(--ink)}
+.xt button[aria-current]{color:var(--ink);border-bottom-color:var(--gold)}
+.xt button:focus-visible,.vb button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* goal video inside a match report */
+.vb{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:14px 22px;align-items:center;margin:14px 0 18px}
+.vb .th{appearance:none;position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:6px;background:#0c0405 center/cover no-repeat;cursor:pointer}
+.vb .th i{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:#f4c443;color:#2a0a0c;display:grid;place-items:center;font:700 20px/1 var(--body);padding-left:4px;box-shadow:0 8px 26px rgba(0,0,0,.5)}
+.vb .th:hover i{background:#ffd869}
+.vb h4{margin:0 0 4px;font:700 24px/1.1 var(--display)}
+.vb p{margin:0 0 12px;font-size:14px;line-height:1.5;color:var(--muted)}
+.vb .bt{display:flex;flex-wrap:wrap;gap:8px}
+.rdc .vb .pstb{margin:0;min-height:42px;padding:8px 20px}
+@media (max-width:640px){.vb{grid-template-columns:minmax(0,1fr)}}
 /* the 3D card, full screen */
 .c3d{position:fixed;inset:0;z-index:65;background:#120607}
 .c3d[hidden],.vd[hidden]{display:none}
@@ -192,8 +201,6 @@ html[data-look="light"] #attr .rg.out{stroke:rgba(60,28,20,.26);fill:rgba(60,28,
 .vdl p{grid-column:1/-1;align-self:center;margin:0;text-align:center;font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.88)}
 .vdb .cr{margin:0;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.72);text-align:center}
 @media (max-width:760px){
-  .xr{gap:7px;margin-bottom:18px}
-  .xr button{gap:6px;padding:8px 4px;font-size:13px}.xr button i{font-size:16px}
   .vdh{flex-wrap:wrap;padding-left:14px}.vdh h2{font-size:23px;flex:1 0 100%;min-height:44px;display:flex;align-items:center}
   .vdt{margin-right:-58px;flex:1}.vdt button{flex:1;min-height:42px}
   .vdb{padding:12px 14px 14px}.vdl{gap:7px}.vdl button{padding:8px 9px;font-size:12px}.vdl button b{font-size:17px}
@@ -210,6 +217,7 @@ html[data-look="light"] #attr .rg.out{stroke:rgba(60,28,20,.26);fill:rgba(60,28,
 }
 /* ===== Matchday mode (22/12/2026) ===== */
 .md{display:grid;gap:12px}
+.md:not([hidden]){margin-bottom:22px}
 .mds{display:flex;align-items:center;justify-content:space-between;gap:14px 26px;flex-wrap:wrap;padding:14px 20px;border-radius:4px;background:var(--card);border-top:3px solid var(--gold)}
 .mdt{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 320px}
 .mdcr{display:flex;flex:none}
@@ -221,34 +229,8 @@ html[data-look="light"] #attr .rg.out{stroke:rgba(60,28,20,.26);fill:rgba(60,28,
 .mdc{display:flex;gap:6px}
 .mdc>span{display:grid;justify-items:center;min-width:54px;padding:7px 6px 6px;border-radius:4px;background:var(--sunk);font:800 27px/1 var(--display);font-variant-numeric:tabular-nums}
 .mdc>span>small{margin-top:3px;font:600 11px/1.2 var(--body);color:var(--muted)}
-/* the big panel: matchday, under way, waiting for the result, win */
-.mdb{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);min-height:400px;border-radius:4px;color:#fff;border-top:3px solid #f4c443;background:linear-gradient(105deg,#c4121d,#8d0c15 48%,#3d060a)}
-.mdb::before,.mdb::after{content:"";position:absolute;z-index:-1;top:-30%;width:46%;height:170%;background:conic-gradient(from 164deg at 50% 0,rgba(255,226,165,0),rgba(255,226,165,.34) 16deg,rgba(255,226,165,0) 32deg);-webkit-mask:linear-gradient(#000,transparent 82%);mask:linear-gradient(#000,transparent 82%);transform-origin:50% 0;animation:mdbeam 9s ease-in-out infinite alternate}
-.mdb::before{left:34%;--a:-24deg;--b:6deg}
-.mdb::after{right:-6%;--a:26deg;--b:-4deg;animation-delay:-4s}
-@keyframes mdbeam{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
-.mdb[data-mds="win"]{color:#2a0a0c;background:linear-gradient(105deg,#ffd75e,#f0b32c 50%,#a8121b 50.2%,#5c090f)}
-.mdb[data-mds="wait"]{background:linear-gradient(105deg,#7a0d14,#4d080d 48%,#240406)}
-.mdl{display:grid;gap:14px;align-content:center;justify-items:start;padding:28px 12px 28px 30px;min-width:0}
-.mdl h2{font-size:clamp(38px,5.4vw,68px);line-height:.94;color:inherit;text-shadow:none!important;text-wrap:balance}
-.mdm{font-size:14px;font-weight:600;line-height:1.45}
-.mdv{display:grid;grid-template-columns:auto auto auto;gap:18px;align-items:center}
-.mdv>div{display:grid;justify-items:center;gap:6px;max-width:130px;text-align:center;font:700 18px/1.1 var(--display)}
-.mdb .mdv .cbdg,.mdb .mdv .cbdg.cimg{width:66px;height:66px;font-size:19px}
-.mdv>b{font:800 58px/1 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
-.mdb .mdc>span{min-width:64px;padding:9px 6px 7px;background:rgba(20,3,5,.5);font-size:36px}
-.mdb .mdc>span>small{color:rgba(255,255,255,.82)}
-.mdp{margin:0;font-size:14.5px;line-height:1.5;max-width:52ch}
-.mdf{display:grid;gap:3px;margin:0;font-size:13.5px;line-height:1.45}
-.mdf div{display:flex;flex-wrap:wrap;gap:0 7px}.mdf dt{opacity:.84}.mdf dd{margin:0;font-weight:700}.mdf .nw{white-space:nowrap}
-.mdg{display:flex;flex-wrap:wrap;gap:8px}
-.mdg button{appearance:none;min-height:44px;padding:9px 18px;border:1px solid currentColor;border-radius:999px;background:none;color:inherit;font:700 14px var(--body);cursor:pointer}
-.mdg button.m{background:#a8121b;border-color:#a8121b;color:#fff}
-.mdg button:hover{background:rgba(42,10,12,.12)}.mdg button.m:hover{background:#8a0e16}
-.mdg button:focus-visible{outline:3px solid #2a0a0c;outline-offset:2px}
-.mdi{position:relative;min-width:0}
-.mdi img{position:absolute;left:50%;top:22px;transform:translateX(-50%);filter:drop-shadow(0 14px 26px rgba(0,0,0,.45))}
-.mdi img.steady,.mdi img.smile{width:420px;max-width:none;top:auto;bottom:0}.mdi img.navy{width:310px;max-width:none}.mdi img.nt{width:210px;max-width:none}
+.mds .mdsc{font:800 40px/1 var(--display);font-variant-numeric:tabular-nums}
+.mds .det{background:none;border:0;padding:0;cursor:pointer}
 .mdx{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted)}
 /* the whole site on a matchday: gold section bar, floodlit masthead, the match beside the crest */
 .mdk{white-space:nowrap;display:grid;line-height:1.25}.mdk b{color:#f4c443}
@@ -261,17 +243,9 @@ html[data-md] .nav a:focus-visible{outline-color:#a8121b;outline-offset:-3px}
 html[data-md] body::before{background:#f4c443!important}
 html[data-md] .mast::after{background:linear-gradient(90deg,rgba(116,8,16,.95) 0%,rgba(116,8,16,.8) 38%,rgba(116,8,16,.2) 70%,rgba(26,8,8,0) 100%),linear-gradient(0deg,rgba(168,18,27,.7),rgba(0,0,0,0) 50%)}
 @media (max-width:760px){
-  .mds{padding:14px 16px}.mdt{flex-basis:100%}.mdt b{font-size:22px}
-  .mds .mdc{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.mdc>span{min-width:0}
-  .mdb{grid-template-columns:minmax(0,1fr)}
-  .mdi{order:-1;height:220px;overflow:hidden}.mdi img{top:12px}.mdi img.navy{width:240px}.mdi img.steady,.mdi img.smile{width:232px}.mdi img.nt{width:170px}
-  .mdb[data-mds="win"]{background:linear-gradient(172deg,#a8121b,#7d0d15 219px,#f7c446 220px,#f0b32c)}
-  .mdb.np .mdi{display:none}.mdb.np[data-mds="win"]{background:linear-gradient(172deg,#ffd75e,#f0b32c)}
-  .mdl{padding:18px 16px 22px;justify-items:stretch}.mdv{gap:10px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.mdv>div{max-width:none}.mdv>b{font-size:48px}
-  .mdb .mdc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.mdb .mdc>span{min-width:0}
-  .mdb .mdv .cbdg,.mdb .mdv .cbdg.cimg{width:56px;height:56px}
+  .mds{padding:14px 16px}.mdt{flex-basis:100%}.mds:has(.mdsc){flex-wrap:nowrap;gap:12px}.mds:has(.mdsc) .mdt{flex:1 1 0;gap:10px}.mds .mdsc{font-size:34px;white-space:nowrap}.mdt b{font-size:22px}
+  .mds .mdc{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.mdc>span{min-width:0}
 }
-@media (prefers-reduced-motion:reduce){.mdb::before,.mdb::after{animation:none;transform:rotate(var(--b))}}
 </style>
 </head>
 <body>
@@ -740,7 +714,7 @@ a.det:hover,.mrow:hover .det{letter-spacing:.1em;text-shadow:0 0 calc(8px*var(--
 .nextm{border-radius:6px;padding:12px;margin-top:12px;background:var(--gold-soft)}
 @keyframes hot{0%,100%{box-shadow:0 0 0 rgba(31,127,209,0)}50%{box-shadow:0 0 calc(12px*var(--glow)) var(--r-top)}}
 @keyframes ring{0%{filter:drop-shadow(0 0 0 rgba(244,196,67,.9))}70%{filter:drop-shadow(0 0 calc(10px*var(--glow)) rgba(244,196,67,.9))}100%{filter:drop-shadow(0 0 0 rgba(244,196,67,0))}}
-.cd{display:flex;gap:8px;margin-top:6px}
+.cd{display:flex;gap:8px;margin-top:6px}.cd[hidden]{display:none}
 .cd>span{display:grid;place-items:center;min-width:46px;padding:4px 6px;border-radius:6px;background:var(--card);font:800 20px/1 var(--display);font-variant-numeric:tabular-nums}
 .cd small{display:block;font:600 9px var(--body);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:2px}
 /* ---- timeline lights ---- */
@@ -1450,14 +1424,8 @@ html:root[data-look="light"] .bdwm{opacity:.16}
 
 <!-- ============ OVERVIEW ============ -->
 <section data-page="overview">
-  <!-- Matchday mode: filled by the script from the fixtures and results -->
+  <!-- Matchday mode: one slim line on a match day only, filled by the script -->
   <div class="md" id="md" hidden></div>
-  <!-- slim row: 3D card, poster maker, goal videos. Nothing loads until it is tapped -->
-  <div class="xr">
-    <button type="button" data-cardopen><i aria-hidden="true">🃏</i><span class="v">Thẻ 3D</span><span class="e">3D card</span></button>
-    <button type="button" data-ps=""><i aria-hidden="true">🎨</i><span class="v">Tạo poster</span><span class="e">Posters</span></button>
-    <button type="button" data-vid><i aria-hidden="true">🎬</i><span class="v">Bàn thắng</span><span class="e">The goal</span></button>
-  </div>
   <div class="sec">
     <div class="kpis">
       <div class="kpi"><div class="eyebrow"><span class="v">Sự nghiệp CLB</span><span class="e">Club career</span></div><div class="val num">107<small class="v">trận</small><small class="e">apps</small></div><div class="s"><span class="v">36 bàn · đến 21/12/2026</span><span class="e">36 goals · to 21 Dec 2026</span></div></div>
@@ -1491,7 +1459,7 @@ html:root[data-look="light"] .bdwm{opacity:.16}
       <div class="mh"><div class="t">SHB Đà Nẵng</div><div class="sc num">2–3</div><div class="t">Công An Hà Nội</div>
         <div class="meta"><span class="v">21/12/2026 · SVĐ Chi Lăng · vòng 13 · Sabater 10', Šaponjić 35', Quang Hải 44', Trung Nguyên 64', Artur 90+6'</span><span class="e">21 Dec 2026 · Chi Lăng Stadium · round 13 · Sabater 10', Šaponjić 35', Quang Hải 44', Trung Nguyên 64', Artur 90+6'</span></div></div>
       <div class="callout"><b>🅰</b><span><span class="v">Đình Bắc đá chính và kiến tạo cho Léo Artur ghi bàn ấn định 3–2 ở phút 90+6. Đây là trận đá chính đầu tiên của anh sau khi trở lại ngày 13/12. Người hâm mộ chọn Quang Hải là cầu thủ hay nhất trận (52%), Đình Bắc đứng thứ ba (12%).</span><span class="e">Đình Bắc started and set up Léo Artur's 90+6' winner for 3–2. It was his first start since returning on 13 Dec. Fans voted Quang Hải player of the match (52%), with Đình Bắc third (12%).</span></span></div>
-      <div class="lmrow"><a href="#matches" class="det" id="lmdet"><span class="v">Xem chi tiết trận →</span><span class="e">Match details →</span></a><button type="button" class="pstb" data-ps="m:"><span class="v">Tạo poster trận này</span><span class="e">Make a poster of this match</span></button></div>
+      <div class="lmrow"><a href="#matches" class="det" id="lmdet"><span class="v">Xem chi tiết trận →</span><span class="e">Match details →</span></a><button type="button" class="pstb" data-ps="m:"><span class="v">Tạo poster trận này</span><span class="e">Make a poster of this match</span></button><button type="button" class="pstb" data-vid="game" data-vm="dn"><span class="v">▶ Xem bàn thắng</span><span class="e">▶ Watch the goal</span></button></div>
       <div class="nextm" id="nextm"></div>
       
     </div>
@@ -1600,6 +1568,7 @@ html:root[data-look="light"] .bdwm{opacity:.16}
 <section data-page="media" hidden>
   <div class="sec">
     <div class="head"><h2><span class="v">Ảnh &amp; Video</span><span class="e">Photos &amp; Video</span></h2><span class="note" id="md-count"></span></div>
+    <div class="xt" role="group" aria-label="Mục / Section"><button type="button" aria-current="true" id="xt-ph"><span class="v">Ảnh</span><span class="e">Photos</span></button><button type="button" data-cardopen><span class="v">Thẻ 3D</span><span class="e">3D card</span></button><button type="button" data-ps=""><span class="v">Poster</span><span class="e">Posters</span></button></div>
     <p class="credit"><span class="v">Ảnh &amp; video: <b>Thang Nguyen</b></span><span class="e">Photos &amp; video: <b>Thang Nguyen</b></span> · <a href="https://www.flickr.com/photos/subzeroman2k2/albums/72177720331484390/" target="_blank" rel="noopener"><span class="v">Xem toàn bộ album ảnh trên Flickr ↗</span><span class="e">See the full photo album on Flickr ↗</span></a></p>
     <div class="pick" id="md-pick"></div>
     <div id="md-video"></div>
@@ -3021,7 +2990,7 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
       if(m[8])st.push(m[8]+"'");if(m[9])st.push('⚽ '+m[9]);if(m[10])st.push(L("KT ","A ")+m[10]);if(m[14])st.push(m[14]);
       var sc=m[4]==null?'–':m[4]+'–'+m[5];
       RL.push('<div class="fxr'+(m[15]?' dnp':'')+(m[12]?' mrow'+(m[12]===curM?' sel':'')+'" data-m="'+m[12]+'" tabindex="0" role="button':'')+'"><div class="fxd"><b class="num">'+p[0]+'</b><span>'+L(DV[d.getDay()],DE[d.getDay()])+'</span></div>'+
-        '<div class="fxt"><div class="teams">'+hm+' <span class="vs">v</span> '+aw+'</div><div class="comp">'+C[m[1]]+(st.length?' · <b>'+st.join(' · ')+'</b>':'')+(m[12]?' · <span class="det">★ '+L("Chi tiết","Details")+'</span>':'')+'</div></div>'+
+        '<div class="fxt"><div class="teams">'+hm+' <span class="vs">v</span> '+aw+'</div><div class="comp">'+C[m[1]]+(st.length?' · <b>'+st.join(' · ')+'</b>':'')+(m[12]?' · <span class="det">★ '+L("Chi tiết","Details")+'</span>':'')+(m[12]==='dn'?' · <span class="det">▶ Video</span>':'')+'</div></div>'+
         '<div class="fxk res-k"><b class="num">'+sc+(m[13]?'<sup class="unc">*</sup>':'')+'</b><span><span class="res '+m[6]+'">'+L(RES[m[6]][0],RES[m[6]][1])+'</span> '+(m[7]==null?'<span class="rt" style="background:var(--muted)">–</span>':badge(m[7],1))+'</span></div></div>')});
     if(anyU)RL.push('<p class="note" style="margin:10px 0 4px">'+L("* Ngày hoặc tỉ số chưa được xác nhận.","* Date or score not yet confirmed.")+'</p>');
     $('m-list').innerHTML=RL.join('');
@@ -3487,7 +3456,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
   // ---------- Matchday mode ----------
   // Nothing to edit here: it reads FIX (fixtures), MT (results) and LT (league table).
   //  before the day: countdown · from 00:00 on the day: matchday look · from kick-off: under way · 2h15 later: waiting for the result.
-  //  When MT has the result, the wait ends. A win is celebrated until three days after the match, or until the next matchday.
+  //  When MT has the result, the wait ends; a win gets confetti that night. At 06:00 the next morning the page is back to normal.
   // To try it, open ndb7.space/?md=2026-12-25T18:00 : it moves this panel's clock (Vietnam time) and never makes up a result.
   (function(){var box=$('md');if(!box)return;var H=36e5,DAY=24*H,PLAY=2.25*H;
     var q=/[?&]md=(\d{4}-\d\d-\d\d)(?:T(\d\d:\d\d))?(?:&|$)/.exec(location.search),t0=q?Date.parse(q[1]+'T'+(q[2]||'00:00')+':00+07:00'):NaN,test=!isNaN(t0),off=test?t0-Date.now():0;
@@ -3501,9 +3470,9 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     var last=MT.filter(function(m){return !m[13]&&m[4]!=null})[0];
 
     function state(){var n=now(),i,x;
-      for(i=0;i<P.length;i++){x=P[i];if(n>=x.d&&n<(x.ko?Math.max(x.d+DAY,x.ko+12*H):x.d+DAY))return {s:!x.ko||n<x.ko?'day':n<x.ko+PLAY?'live':'wait',x:x,next:P[i+1]}}
+      for(i=0;i<P.length;i++){x=P[i];if(n>=x.d&&n<x.d+DAY+6*H)return {s:!x.ko||n<x.ko?'day':n<x.ko+PLAY?'live':'wait',x:x,next:P[i+1]}}
       var nx=P.filter(function(y){return y.d>n})[0],w=last&&last[6]==='W'?day0(res(last)):0;
-      return w&&n>=w&&n<w+4*DAY?{s:'win',m:last,next:nx}:{s:'',next:nx}}
+      return w&&n>=w&&n<w+DAY+6*H?{s:'win',m:last,next:nx}:{s:'',next:nx}}
 
     // ---- pieces ----
     function crest(n){var t=plain(n);if(n===CA)return '<span class="cbdg cimg"><img src="img/crest-cahn.jpg" alt=""></span>';
@@ -3514,36 +3483,17 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
       return a.map(function(x){return '<span>'+(x[0]<10?'0':'')+x[0]+'<small>'+L(x[1],x[2])+'</small></span>'}).join('')}
     function did(m){var g=m[9],a=m[10],o=[];if(g)o.push(g===3?'hat-trick':L(g+' bàn',g+(g>1?' goals':' goal')));if(a)o.push(L(a+' kiến tạo',a+(a>1?' assists':' assist')));if(m[8])o.push(L(m[8]+' phút',m[8]+' min'));if(m[7]!=null)o.push(L('điểm ','rated ')+m[7].toFixed(1));return o}
     function line(m){return sh(m[2])+' '+m[4]+'–'+m[5]+' '+sh(m[3])}
-    function facts(f){var o=[],opp=f[3]===CA||f[3]===VN?f[4]:f[3],me=f[3]===opp?f[4]:f[3];
-      function rank(n){for(var i=0;i<LT.length;i++)if(LT[i][0]===n)return '<span class="nw">'+sh(n)+' '+L('hạng '+(i+1)+' ('+(LT[i][1]*3+LT[i][2])+' điểm)','#'+(i+1)+' ('+(LT[i][1]*3+LT[i][2])+' pts)')+'</span>';return ''}
-      var lv=MT.filter(function(m){return m[1]==='VL1'})[0];
-      if(f[2]==='VL1'&&rank(me)&&rank(opp)&&lv)o.push([L('BXH đến '+lv[0].slice(0,5),'Table as of '+(+lv[0].slice(0,2))+' '+ME[lv[0].slice(3,5)-1].slice(0,3)),rank(me)+' · '+rank(opp)]);
-      var pl=MT.filter(function(m){return !m[13]&&!m[15]&&(m[8]||m[7]!=null||m[9]||m[10])})[0];
-      if(pl)o.push([L('Trận gần nhất Đình Bắc ra sân',"Đình Bắc's last match"),join([line(pl)].concat(did(pl)))]);
-      var pv=MT.filter(function(m){return !m[13]&&m[4]!=null&&(m[2]===opp||m[3]===opp)&&(m[2]===me||m[3]===me)})[0];
-      if(pv)o.push([L('Lần gặp trước','Last meeting'),join([pv[0].slice(0,5),line(pv)])]);
-      return o.length?'<dl class="mdf">'+o.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>'}).join('')+'</dl>':''}
-    function versus(a,b,mid){return '<div class="mdv"><div>'+crest(a)+sh(a)+'</div><b>'+mid+'</b><div>'+crest(b)+sh(b)+'</div></div>'}
-    var PIC={steady:'img/pose-steady.webp',smile:'img/card-base.webp',navy:'img/pose-navy.webp',nt:'img/card-mvp.webp'};
-    function big(s,left,pic){return '<div class="mdb'+(pic?'':' np')+'" data-mds="'+s+'"><div class="mdl">'+left+'</div><div class="mdi">'+(pic?'<img class="'+pic+'" src="'+PIC[pic]+'" alt="Nguyễn Đình Bắc" decoding="async">':'')+'</div></div>'}
-    function strip(x){if(!x)return '';var f=x.f;return '<div class="mds"><div class="mdt"><span class="mdcr">'+crest(f[3])+crest(f[4])+'</span><div><small>'+L('Trận tiếp theo','Next match')+' · '+FXC[f[2]]+'</small><b>'+sh(f[3])+' – '+sh(f[4])+'</b><small>'+join([when(f[0]),f[1]||L('chưa có giờ','time TBC'),f[5]])+'</small></div></div>'+
-      (x.ko?'<div class="mdc" role="timer" data-ko="'+x.ko+'" data-days="1"></div>':'')+'</div>'}
+    // one slim line: crests, the match, and the countdown or the score on the right
+    function strip(a,b,top,sub,right){return '<div class="mds"><div class="mdt"><span class="mdcr">'+crest(a)+crest(b)+'</span><div><small>'+top+'</small><b>'+sh(a)+' – '+sh(b)+'</b><small>'+sub+'</small></div></div>'+right+'</div>'}
 
-    // ---- the panel ----
+    // ---- the line ----
     function draw(z){var h='',f=z.x&&z.x.f,nt=f&&(f[3]===VN||f[4]===VN),mast='';
-      if(z.s==='win'){var m=z.m,vn=m[2]===VN||m[3]===VN,pl=!m[15],me=vn?VN:CA,mine=did(m),wh=res(m);
-        h=big('win','<div class="mdm">'+join([when(wh),C[m[1]]])+'</div><h2>'+(vn?L('Việt Nam thắng!','Vietnam win!'):L('CAHN thắng!','CAHN win!'))+'</h2>'+versus(m[2],m[3],m[4]+'–'+m[5])+
-          (m[4]===m[5]?'<p class="mdp">'+L('Thắng luân lưu','Won on penalties')+'</p>':'')+
-          (pl&&mine.length?'<p class="mdp"><b>Đình Bắc:</b> '+join(mine)+'</p>':'')+
-          '<div class="mdg"><button type="button" class="m" data-mdgo="c">'+L('Ăn mừng','Celebrate')+'</button>'+(m[12]&&pl?'<button type="button" data-ps="m:'+m[12]+'">'+L('Tạo poster','Make a poster')+'</button>':'')+(m[12]?'<button type="button" data-mdgo="r">'+L('Chi tiết trận','Match details')+'</button>':'')+'</div>',
-          pl?(vn?'nt':m[2]===me?'smile':'navy'):'');
-        mast='<b>'+(vn?L('Việt Nam thắng!','Vietnam win!'):L('CAHN thắng!','CAHN win!'))+'</b><span>'+line(m)+'</span>'}
+      if(z.s==='win'){var m=z.m,vn=m[2]===VN||m[3]===VN,mine=did(m),t=vn?L('Việt Nam thắng!','Vietnam win!'):L('CAHN thắng!','CAHN win!');
+        h=strip(m[2],m[3],t+' · '+C[m[1]],(!m[15]&&mine.length?'Đình Bắc: '+join(mine):'')+(m[12]?' · <button type="button" class="det" data-mdgo="r">'+L('Chi tiết trận →','Match details →')+'</button>':''),'<span class="mdsc">'+m[4]+'–'+m[5]+'</span>');
+        mast='<b>'+t+'</b><span>'+line(m)+'</span>'}
       else if(z.s){var t={day:L('Hôm nay '+(nt?'Việt Nam':'CAHN')+' ra sân',(nt?'Vietnam':'CAHN')+' play today'),live:L('Bóng đang lăn','Match under way'),wait:L('Chờ kết quả','Result to come')}[z.s];
-        h=big(z.s,'<div class="mdm">'+join([when(f[0]),FXC[f[2]],f[6],f[5]])+'</div><h2>'+t+'</h2>'+versus(f[3],f[4],f[1]||'v')+
-          (z.s==='day'&&z.x.ko?'<div class="mdc" role="timer" data-ko="'+z.x.ko+'"></div>':'')+
-          (z.s==='live'?'<p class="mdp">'+L('Trận đấu bắt đầu lúc '+f[1]+'. Tỉ số sẽ có ở đây khi trang được cập nhật sau trận.','Kick-off was at '+f[1]+' Vietnam time. The score will be here once the site is updated after the match.')+'</p>':z.s==='wait'?'<p class="mdp">'+L('Tỉ số sẽ có ở đây khi trang được cập nhật.','The score will be here once the site is updated.')+'</p>':'')+facts(f),nt?'nt':'steady');
+        h=strip(f[3],f[4],t+' · '+FXC[f[2]],join([f[1],f[5]]),z.s==='day'&&z.x.ko?'<div class="mdc" role="timer" data-ko="'+z.x.ko+'"></div>':'');
         mast='<b>'+(z.s==='day'?L('Ngày thi đấu','Matchday')+(f[1]?' · '+f[1]:''):t)+'</b><span>'+sh(f[3])+' – '+sh(f[4])+'</span>'}
-      if(z.s==='win'||!z.s)h+=strip(z.next);
       if(test)h+='<div class="mdx"><span>'+L('Đang xem thử','Preview')+': <span id="mdclk"></span></span><a href="./">'+L('Về giờ thật','Back to real time')+'</a></div>';
       box.innerHTML=h;box.hidden=!h;
       if(z.s)root.setAttribute('data-md',z.s);else root.removeAttribute('data-md');
@@ -3557,9 +3507,16 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     // confetti by itself once per win and visit, on the Overview only
     function party(){var p=(location.hash||'').slice(1);if(cel||!last||(p&&p!=='overview'))return;cel=true;setTimeout(function(){confetti('db-win-'+res(last))},700)}
     box.addEventListener('click',function(e){var b=e.target.closest('[data-mdgo]');if(!b)return;
-      if(b.getAttribute('data-mdgo')==='c')confetti('',true);else{location.hash='#matches';setTimeout(function(){openRep(last[12])},120)}});
+      location.hash='#matches';setTimeout(function(){openRep(last[12])},120)});
     window.addEventListener('hashchange',function(){if(root.getAttribute('data-md')==='win')party()});
     tick();setInterval(tick,1000)})();
+
+  // ---- live countdown to the next match, in the latest-match box ----
+  (function(){var nx=upcoming()[0];if(!nx||!nx[1]||!fxDate(nx)||!$('nextm'))return;
+    var ko=new Date(nx[0]+'T'+nx[1]+':00+07:00'),box=document.createElement('div');box.className='cd num';$('nextm').appendChild(box);
+    function u(){var s=Math.floor((ko-new Date())/1000);box.hidden=s<=0;if(s<=0)return;
+      box.innerHTML=[[Math.floor(s/86400),'ngày','days'],[Math.floor(s%86400/3600),'giờ','hrs'],[Math.floor(s%3600/60),'phút','min'],[s%60,'giây','sec']].map(function(x){return '<span>'+(x[0]<10?'0':'')+x[0]+'<small>'+L(x[1],x[2])+'</small></span>'}).join('')}
+    u();setInterval(u,1000)})();
 
   // ---- timeline lights ----
   if('IntersectionObserver' in window){var tio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('lit');tio.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});
@@ -4468,7 +4425,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     back=from||document.activeElement;if(dlg.hidden){ovf=document.body.style.overflow;document.body.style.overflow='hidden'}
     dlg.hidden=false;im.removeAttribute('src');hint();names();thumbs();all();
     var s=$('psl').querySelector('[aria-pressed="true"]');$('psl').scrollTop=s?Math.max(0,s.offsetTop-$('psl').offsetTop-60):0;$('psx').focus({preventScroll:true})}
-  function close(){if(dlg.hidden)return;dlg.hidden=true;tok++;document.body.style.overflow=ovf;if(location.hash==='#poster')history.replaceState(null,'','#overview');if(back&&back.focus)try{back.focus({preventScroll:true})}catch(e){}}
+  function close(){if(dlg.hidden)return;dlg.hidden=true;tok++;document.body.style.overflow=ovf;if(location.hash==='#poster')history.replaceState(null,'','#media');if(back&&back.focus)try{back.focus({preventScroll:true})}catch(e){}}
   $('psx').addEventListener('click',close);dlg.addEventListener('click',function(e){if(e.target===dlg)close()});
   document.addEventListener('keydown',function(e){if(dlg.hidden)return;
     if(e.key==='Escape'){e.stopPropagation();close()}
@@ -4498,7 +4455,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     function open(){if(!dlg.hidden||leaving)return;from=null;try{var h=location.hash;history.pushState(null,'',hash);from=h}catch(e){}show()}
     function close(){if(dlg.hidden)return;hide();
       if(from!==null){leaving=true;setTimeout(function(){leaving=false},600);history.back()}
-      else if(location.hash===hash)history.replaceState(null,'','#overview')}
+      else if(location.hash===hash)history.replaceState(null,'',hash==='#goal'?'#matches':'#media')}
     x.addEventListener('click',close);
     window.addEventListener('hashchange',function(){
       if(location.hash===hash){if(dlg.hidden){from=null;show()}return}
@@ -4521,7 +4478,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
   var CLIPS={
     game:[
       {f:'video/bac-matrix.mp4',i:'img/goal-bac.webp',mb:25,t:['Đình Bắc','Đình Bắc'],s:['Pha đi bóng và kiến tạo','The run and the assist']},
-      {f:'video/artur-matrix.mp4',i:'img/goal-artur.webp',mb:25,t:['Léo Artur','Léo Artur'],s:['Cú sút ấn định 3–2','The shot that made it 3–2']},
+      {f:'video/artur-matrix-2.mp4',i:'img/goal-artur.webp',mb:25,t:['Léo Artur','Léo Artur'],s:['Cú sút ấn định 3–2','The shot that made it 3–2']},
       {f:'video/su-phu.mp4',i:'img/goal-su-phu.webp',mb:24,t:['Sư Phụ','Sư Phụ'],s:['Khoảnh khắc với Quế Ngọc Hải','The moment with Quế Ngọc Hải']}],
     orig:[{f:'video/original.mp4',i:'img/goal-original.webp',mb:25,t:['Original','Original'],s:['Bàn thắng như trên FPT Play: hình, tiếng bình luận và các góc quay chậm.','The goal as shown on FPT Play: picture, commentary and slow-motion replays.']}]};
   var tab='game',n=0,on=false;
@@ -4542,15 +4499,19 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});else if(v.webkitDisplayingFullscreen&&v.webkitExitFullscreen)v.webkitExitFullscreen();
     n=0;poster()});
   v.addEventListener('error',function(){if(!on||!v.hasAttribute('src'))return;poster();err.hidden=false});
-  var open=screen(dlg,$('vdx'),'#goal',function(){tab='game';n=0;poster()},stop);
-  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-vid]'))open()});
-  // button inside the Đà Nẵng match report
-  var _or=openRep;openRep=function(k){_or(k);if(k!=='dn')return;var c=$('rdlg').querySelector('.rdc'),h=c.querySelector('.mh'),b=document.createElement('button');b.type='button';b.className='pstb';b.style.marginRight='8px';b.setAttribute('data-vid','');b.innerHTML='▶ '+A('Xem bàn thắng','Watch the goal');if(h)h.parentNode.insertBefore(b,h.nextSibling)};
+  var want='game',open=screen(dlg,$('vdx'),'#goal',function(){tab=want;want='game';n=0;poster()},stop);
+  // data-vid="game" or "orig": which version to open on
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-vid]');if(b){want=b.getAttribute('data-vid')==='orig'?'orig':'game';open()}});
+  [].forEach.call(document.querySelectorAll('.lmrow [data-vm]'),function(b){b.hidden=MT[0][12]!==b.getAttribute('data-vm')});
+  // video block under the score of the Đà Nẵng report
+  var _or=openRep;openRep=function(k){_or(k);if(k!=='dn')return;var h=$('rdlg').querySelector('.rdc .mh'),b=document.createElement('div');if(!h)return;b.className='vb';
+    b.innerHTML='<button type="button" class="th" data-vid="game" aria-label="Xem bàn thắng / Watch the goal" style="background-image:url(img/goal-bac.webp)"><i aria-hidden="true">▶</i></button><div><h4>'+A("Bàn thắng 90+6'","The 90+6' winner")+'</h4><p>'+A('Game: Đình Bắc, Léo Artur và Sư Phụ. Original: bàn thắng như trên FPT Play.','Game: Đình Bắc, Léo Artur and Sư Phụ. Original: the goal as shown on FPT Play.')+'</p><div class="bt"><button type="button" class="pstb" data-vid="game">▶ Game</button><button type="button" class="pstb" data-vid="orig">▶ Original</button></div></div>';
+    h.parentNode.insertBefore(b,h.nextSibling)};
   })();
 
   // ---------- routing ----------
   var PAGES=['overview','matches','signature','season','international','career','honours','media'];
-  function route(){var p=(location.hash||'').slice(1);if(PAGES.indexOf(p)<0)p='overview';
+  function route(){var p=(location.hash||'').slice(1);p={card:'media',poster:'media',goal:'matches'}[p]||p;if(PAGES.indexOf(p)<0)p='overview';
     [].forEach.call(document.querySelectorAll('section[data-page]'),function(s){s.hidden=s.getAttribute('data-page')!==p});
     [].forEach.call(document.querySelectorAll('.nav a'),function(a){if(a.getAttribute('data-p')===p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     $('mast').classList.toggle('compact',p!=='overview');$('srcfoot').hidden=p!=='overview';window.__onRoute&&window.__onRoute(p)}
