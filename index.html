@@ -823,6 +823,8 @@ a.det:hover,.mrow:hover .det{letter-spacing:.1em;text-shadow:0 0 calc(8px*var(--
 .fxr.dnp{opacity:.62}.fxr.dnp .teams,.fxr.dnp .comp b{color:var(--muted)}.fxr.dnp:hover{opacity:.85}
 .cd0.cdnp{filter:grayscale(1);opacity:.6}.cpe.dnp .cpt{opacity:.7}
 .unc{color:var(--gold);font-size:.6em;margin-left:2px}
+/* league table on phones: goals for/against give way so the points are always in view */
+@media (max-width:520px){#ltp th,#ltp td{padding-left:2.5px;padding-right:2.5px;font-size:13px}#ltp th{font-size:11px;letter-spacing:0}#ltp tr>:nth-child(7),#ltp tr>:nth-child(8){display:none}}
 .flh{margin:0 0 10px;font:700 19px/1.2 var(--display)}.flsec{margin-bottom:28px}
 .flmore{display:block;margin:6px auto 0;text-align:center}
 
@@ -1547,6 +1549,11 @@ html[data-md] .mast .mtop{margin-top:46px}
 <section data-page="season" hidden>
   <div class="sec">
     <div class="head"><h2><span class="v">Thống kê mùa giải</span><span class="e">Season stats</span></h2></div>
+    <div class="panel" id="ltp">
+      <h3 style="margin-bottom:4px"><span class="v">BXH V.League 1 2026/27</span><span class="e">V.League 1 2026/27 table</span></h3>
+      <div class="tbl"><table><thead><tr id="lt-head"></tr></thead><tbody id="lt-body"></tbody></table></div>
+      <div class="note" style="margin-top:8px"><span class="v">Cập nhật 22/12 · CAHN, Bắc Ninh, Công An TP.HCM và Đồng Nai đá ít hơn một trận</span><span class="e">As of 22 Dec · CAHN, Bắc Ninh, Công An TP.HCM and Đồng Nai have a game in hand</span></div>
+    </div>
     <div class="pick" id="s-pick"></div>
     <div class="panel" id="s-view"></div>
   </div>
@@ -1587,18 +1594,11 @@ html[data-md] .mast .mtop{margin-top:46px}
         <tr id="club-head"></tr></thead><tbody id="club-body"></tbody></table></div>
       <div class="note" style="margin-top:8px"><span class="v">Đến 21/12/2026. Khác = Siêu cúp Quốc gia và ASEAN Club Championship.</span><span class="e">To 21 Dec 2026. Other = Vietnamese Super Cup and ASEAN Club Championship.</span></div>
     </div>
-    <div class="grid2">
       <div class="panel">
         <h3 style="margin-bottom:4px"><span class="v">Lịch sử chuyển nhượng</span><span class="e">Transfer history</span></h3>
         <div id="transfers"></div>
         <div class="note" style="margin-top:8px"><span class="v">Hợp đồng mượn sang Hà Nội bị huỷ sau 4 ngày, chưa ra sân.</span><span class="e">The Hà Nội loan was cancelled after 4 days, with no appearances.</span></div>
       </div>
-      <div class="panel">
-        <h3 style="margin-bottom:4px"><span class="v">BXH V.League 1 2026/27</span><span class="e">V.League 1 2026/27 table</span></h3>
-        <div class="tbl"><table><thead><tr id="lt-head"></tr></thead><tbody id="lt-body"></tbody></table></div>
-        <div class="note" style="margin-top:8px"><span class="v">Cập nhật 21/12 · vòng 13 chưa đá xong (CAHN đã đá 12 trận)</span><span class="e">As of 21 Dec · round 13 not yet complete (CAHN have played 12)</span></div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -3347,7 +3347,7 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
   var TR=[["15/08/2024","15 Aug 2024",CA,'<span class="fee" data-eur="130000"></span>',A("Chuyển nhượng","Transfer")],["13/03/2024","13 Mar 2024","Quảng Nam","",A("Hết hạn mượn","End of loan")],["09/03/2024","9 Mar 2024","Hà Nội","",A("Cho mượn","Loan")],["01/07/2022","1 Jul 2022","Quảng Nam","",A("Lên đội một","Promoted")],["01/01/2018","1 Jan 2018",A("Tạm nghỉ","Career break"),"",A("Rời học viện SLNA","Left SLNA academy")]];
   $('transfers').innerHTML=TR.map(function(t){return '<div class="trn"><span class="d num">'+A(t[0].slice(3),t[1].replace(/^\d+ /,''))+'</span><span><b>'+t[2]+'</b><br><span class="note">'+A(t[0],t[1])+' · '+t[4]+'</span></span>'+(t[3]||'<span></span>')+'</div>'}).join('');
   $('lt-head').innerHTML=heads([["#","#"],["CLB","Club",1],["Tr","P"],["T","W"],["H","D"],["B","L"],["BT","GF"],["BB","GA"],["HS","GD"],["Điểm","Pts"]]);
-  var LT=[["Thép Xanh Nam Định",9,3,1,25,9],[CA,8,3,1,21,9],["Hà Nội",8,0,5,23,19],["Sông Lam Nghệ An",5,7,1,18,11],["Ninh Bình",7,1,4,19,14],["Thanh Hoá",5,4,4,15,19],["Công An TP.HCM",5,2,5,18,14],["Hải Phòng",5,1,7,23,25],["Hồng Lĩnh Hà Tĩnh",4,3,5,15,17],["Bắc Ninh",3,3,6,9,12],["SHB Đà Nẵng",3,3,7,13,21],["Hoàng Anh Gia Lai",3,1,8,16,25],["Thể Công – Viettel",1,5,6,11,19],["Thành Phố Đồng Nai",2,2,8,7,19]];
+  var LT=[["Thép Xanh Nam Định",9,3,1,25,9],[CA,8,3,1,21,9],["Ninh Bình",8,1,4,20,14],["Hà Nội",8,0,5,23,19],["Sông Lam Nghệ An",5,7,1,18,11],["Thanh Hoá",5,4,4,15,19],["Công An TP.HCM",5,2,5,18,14],["Hải Phòng",5,1,7,23,25],["Hồng Lĩnh Hà Tĩnh",4,3,6,15,18],["Hoàng Anh Gia Lai",4,1,8,17,25],["Bắc Ninh",3,3,6,9,12],["SHB Đà Nẵng",3,3,7,13,21],["Thể Công – Viettel",1,5,7,11,20],["Thành Phố Đồng Nai",2,2,8,7,19]];
   $('lt-body').innerHTML=LT.map(function(r,i){var gd=r[4]-r[5];return '<tr'+(r[0]===CA?' class="me"':'')+'><td>'+(i+1)+'</td><td class="l">'+r[0]+'</td><td>'+(r[1]+r[2]+r[3])+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td><td>'+(gd>0?'+':'')+gd+'</td><td><b>'+(r[1]*3+r[2])+'</b></td></tr>'}).join('');
 
   // ---------- honours ----------
