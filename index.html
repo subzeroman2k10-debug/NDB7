@@ -116,7 +116,8 @@ html[data-look="light"] #attr .rg.out{stroke:rgba(60,28,20,.26);fill:rgba(60,28,
 .cdd .psv img[hidden],.cdd .psv video[hidden],.cdd .psw[hidden],.cda[hidden]{display:none}
 .psv video{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:calc(100% - 44px);max-height:calc(100% - 44px);border-radius:6px;box-shadow:0 16px 40px rgba(0,0,0,.55)}
 .cdd .psv .psw{z-index:1;padding:9px 16px;border-radius:999px;background:rgba(20,8,8,.82);color:#fff}
-.cdd .pstabs{margin:0}
+.cdd .pstabs{margin:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:460px){.cdd .pstabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cdd .fnr{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}
 .cdd .fnr button{color:var(--muted)}.cdd .fnr button[aria-pressed="true"]{color:var(--ink)}
 .cdd .fnr button[aria-pressed="true"] i{box-shadow:0 0 0 2px var(--card),0 0 0 5px var(--gold)}
@@ -1746,13 +1747,13 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
   </div>
 </div></div>
 
-<!-- Card download: photo of the front or back, or a 5-second video, all made in the browser -->
+<!-- Card download: photo of the front or back, a 5-second video or a print sheet, all made in the browser -->
 <div class="psd cdd" id="cdd" hidden role="dialog" aria-modal="true" aria-labelledby="cdh"><div class="psb">
   <div class="psv"><img id="cdi" alt="" hidden><video id="cdv" muted loop playsinline hidden></video><span class="psw" id="cdw" role="status"></span></div>
   <div class="psc">
     <div class="pst"><h2 id="cdh"><span class="v">Tải thẻ</span><span class="e">Get the card</span></h2><button class="psx" id="cdx" type="button" aria-label="Đóng / Close">✕</button></div>
     <div class="pso">
-      <div class="pstabs" id="cdt" role="group" aria-label="Kiểu tải / Format"><button type="button" data-v="f"><span class="v">Mặt trước</span><span class="e">Front</span></button><button type="button" data-v="b"><span class="v">Mặt sau</span><span class="e">Back</span></button><button type="button" data-v="v"><span class="v">Video 5 giây</span><span class="e">5 s video</span></button></div>
+      <div class="pstabs" id="cdt" role="group" aria-label="Kiểu tải / Format"><button type="button" data-v="f"><span class="v">Mặt trước</span><span class="e">Front</span></button><button type="button" data-v="b"><span class="v">Mặt sau</span><span class="e">Back</span></button><button type="button" data-v="v"><span class="v">Video 5 giây</span><span class="e">5 s video</span></button><button type="button" data-v="p"><span class="v">Bản in</span><span class="e">Print</span></button></div>
       <div class="cda" id="cda" hidden><span class="v">Bạn đang mở trang trong ứng dụng khác, nơi việc tải về thường bị chặn. Hãy mở menu của ứng dụng (⋯ hoặc ⋮) và chọn mở bằng trình duyệt, hoặc chép liên kết rồi dán vào Safari hay Chrome.</span><span class="e">You opened this page inside another app, where downloads are often blocked. Open the app's menu (⋯ or ⋮) and choose to open in your browser, or copy the link and paste it into Safari or Chrome.</span><button type="button" id="cdc"><span class="v">Chép liên kết</span><span class="e">Copy link</span></button></div>
       <fieldset class="psg"><legend><span class="v">Chất liệu thẻ</span><span class="e">Card finish</span></legend><div class="fnr" data-fin></div></fieldset>
     </div>
@@ -4523,7 +4524,8 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     function draw(s){if(!cur||gl.isContextLost())return;if(!s.ex)size();else if(cv.width!==s.ex[0]||cv.height!==s.ex[1]){cv.width=s.ex[0];cv.height=s.ex[1]}var w=cv.width,h=cv.height,as=w/h,D=4.2;
       gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT);
       // fit the card (1 x 1.4) with room to turn
-      var f=Math.min(D/.93,D*as/.62),vp=new Float32Array([f/as,0,0,0,0,f,0,0,0,0,0,-1,0,0,0,D]);
+      var f=Math.min(D/.93,D*as/.62),vp;if(s.fill)f=2*as*(D-TH); // print: the front of the card fills the picture exactly
+      vp=new Float32Array([f/as,0,0,0,0,f,0,0,0,0,0,-1,0,s.fill?-.045*f:0,0,D]);
       var cy=Math.cos(s.y),sy=Math.sin(s.y),cx=Math.cos(s.x),sx=Math.sin(s.x),R=new Float32Array([cy,sx*sy,-cx*sy,0,cx,sx,sy,-sx*cy,cx*cy]),front=cx*cy*D-(.045*sx)>0;
       var X=cur.fx||{},mt=X.r||(cur.wait?SILV:GOLD);
       function use(p,sd,o){gl.useProgram(p.p);gl.uniformMatrix4fv(p.u('vp'),false,vp);gl.uniformMatrix3fv(p.u('rot'),false,R);gl.uniform3f(p.u('off'),0,0,o);gl.uniform3f(p.u('cam'),0,0,D);gl.uniform2f(p.u('lg'),s.lx,s.ly);gl.uniform1f(p.u('t'),s.t);gl.uniform1f(p.u('holo'),X.holo||(X.glit||!X.k?(cur.holo?1:.22):.1));gl.uniform1f(p.u('glit'),X.glit||0);gl.uniform1f(p.u('gloss'),X.gloss||0);gl.uniform1f(p.u('fan'),cur.fan?1:0);gl.uniform3fv(p.u('gA'),mt[0]);gl.uniform3fv(p.u('gB'),mt[1]);gl.uniform3fv(p.u('gC'),mt[2]);gl.uniform3fv(p.u('rimc'),mt===GOLD?[1,.8,.45]:mt[2]);gl.uniform1f(p.u('sd'),sd)}
@@ -4538,7 +4540,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
       if(s.ex?s.pt:!MONO){gl.useProgram(PR.pt.p);gl.uniform3fv(PR.pt.u('dc'),mt===GOLD?[1,.76,.3]:mt[1]);gl.uniformMatrix4fv(PR.pt.u('vp'),false,vp);gl.uniform1f(PR.pt.u('t'),s.t);gl.uniform1f(PR.pt.u('bt'),s.b);gl.uniform1f(PR.pt.u('px'),h/(s.ex?262:220));gl.blendFunc(gl.ONE,gl.ONE);go(G.p,gl.POINTS);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)}}
     cv.addEventListener('webglcontextlost',function(ev){ev.preventDefault()});
     cv.addEventListener('webglcontextrestored',function(){init();plq=null;if(API.again)API.again()});
-    var API={load:load,draw:draw,gl:gl,cv:cv,sharp:function(v){TW=v||!touch?1024:768},kill:function(){cv.remove()}};return API}
+    var API={load:load,draw:draw,gl:gl,cv:cv,sharp:function(v){TW=v>1?v:v||!touch?1024:768},kill:function(){cv.remove()}};return API}
   // simple version: two flat faces turned with CSS
   function plain(){var f=document.createElement('div');f.className='c3f';f.appendChild(mk(600));f.appendChild(mk(600));host.appendChild(f);
     return {load:function(e,A,sealed){var a=flat(600,e,A,sealed),b=lay(600,function(c){rr(c,0,0,W,H,56);c.clip();(sealed?dSeal:dBack)(c,e,A)},e,A);f.replaceChild(a,f.firstChild);f.replaceChild(b,f.lastChild)},
@@ -4623,7 +4625,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
   function ready(){var h=!!FAN.im;zm.disabled=$('fco').disabled=$('fcg').disabled=!h;$('fcp').innerHTML=h?A('Đổi ảnh','Change photo'):A('Chọn ảnh','Choose a photo');$('fcp').classList.toggle('m',!h);cv.classList.toggle('has',h);
     $('c3ed').innerHTML=h?A('Sửa thẻ','Edit card'):A('Làm thẻ','Make card')}
   function pick(f){if(!f)return;var my=++loadTok,u=URL.createObjectURL(f),i=new Image();say('Đang mở ảnh…','Opening the photo…');
-    i.onload=function(){URL.revokeObjectURL(u);if(my!==loadTok)return;var w=i.naturalWidth,h=i.naturalHeight,k=Math.min(1,2000/Math.max(w,h));if(!w||!h)return bad();
+    i.onload=function(){URL.revokeObjectURL(u);if(my!==loadTok)return;var w=i.naturalWidth,h=i.naturalHeight,k=Math.min(1,3000/Math.max(w,h));if(!w||!h)return bad();
       var p=mk(Math.max(1,Math.round(w*k)),Math.max(1,Math.round(h*k))),q=p.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,p.width,p.height);q.imageSmoothingQuality='high';q.drawImage(i,0,0,p.width,p.height);
       FAN.im=p;FAN.z=1;FAN.x=0;FAN.y=1e6;limit();FAN.y*=.5;say('');ready();deco()};
     function bad(){URL.revokeObjectURL(u);if(my===loadTok)say('Không mở được ảnh này. Hãy thử ảnh JPG hoặc PNG.',"This photo can't be opened. Try a JPG or PNG.")}
@@ -4703,6 +4705,24 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     k=scene(e,EW,EH);var s={x:.05,y:side==='b'?Math.PI+.17:-.17,lx:side==='b'?.2:-.2,ly:.1,t:4,b:9,ex:[EW,EH]};
     R3.draw(s);k.getContext('2d').drawImage(R3.cv,0,0);return k}
 
+  // print sheet: 15 x 10 cm photo paper at 600 dpi with the front and back at real card size (6.3 x 8.82 cm), 1.4 mm bleed and cutting marks
+  var DPI=600;function px(mm){return Math.round(mm/25.4*DPI)}
+  function sheet(e,A){var SW=px(150),SH=px(100),w=px(63),h=px(88.2),k=mk(SW,SH),c=k.getContext('2d'),y=Math.round((SH-h)/2)-px(.8),gap=Math.round((SW-2*w)/3),g=px(1.2),l=px(2.6);
+    c.fillStyle='#fff';c.fillRect(0,0,SW,SH);c.imageSmoothingQuality='high';
+    ['f','b'].forEach(function(side,i){var x=gap+i*(w+gap),src;
+      if(R3.css)src=side==='b'?lay(w,function(q){rr(q,0,0,W,H,56);q.clip();dBack(q,e,A)},e,A):flat(w,e,A);
+      else{R3.draw({x:0,y:side==='b'?Math.PI:0,lx:side==='b'?.12:-.2,ly:.1,t:4,b:9,ex:[w,h],fill:1});src=R3.cv}
+      // a slightly larger copy underneath fills the round corners and gives the bleed
+      var bx=px(1.4),by=px(1.4);c.drawImage(src,x-bx,y-by,w+2*bx,h+2*by);c.drawImage(src,x,y,w,h);
+      c.fillStyle='#555';[[x,-1],[x+w,1]].forEach(function(p){[[y,-1],[y+h,1]].forEach(function(q){
+        c.fillRect(p[0]-1,q[1]<0?q[0]-bx-g-l+px(.9):q[0]+bx+g-px(.9),3,l-px(.6));c.fillRect(p[1]<0?p[0]-bx-g-l+px(.6):p[0]+bx+g-px(.6),q[0]-1,l,3)})})});
+    c.textAlign='right';c.textBaseline='alphabetic';F(c,700,px(2.6));c.fillStyle='#444';c.fillText('ndb7.space',SW-gap-px(6),SH-px(1.6));
+    return k}
+  // write the real size into the JPG, so it prints at 15 x 10 cm
+  function sized(b){return new Response(b).arrayBuffer().then(function(a){var u=new Uint8Array(a),d=[1,DPI>>8,DPI&255,DPI>>8,DPI&255];
+    if(u[2]===255&&u[3]===0xe0&&u[6]===0x4a){u.set(d,13);return new Blob([u],{type:'image/jpeg'})}
+    return new Blob([u.slice(0,2),new Uint8Array([255,0xe0,0,16,0x4a,0x46,0x49,0x46,0,1,1].concat(d,[0,0])),u.slice(2)],{type:'image/jpeg'})})}
+
   // a plain MP4 around the H.264 frames
   function mp4(w,h,fr,cfg,desc){var enc=new TextEncoder(),TS=90000,i;
     function cat(l){var n=0;l.forEach(function(x){n+=x.length});var o=new Uint8Array(n),p=0;l.forEach(function(x){o.set(x,p);p+=x.length});return o}
@@ -4748,21 +4768,23 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
         var ds=info.description,u=ds.buffer?new Uint8Array(ds.buffer,ds.byteOffset,ds.byteLength):new Uint8Array(ds);return mp4(w,h,fr,info,u)})}
     return rest().then(next).catch(function(x){stop();throw x})}
 
-  function make(){var my=++job,e=look(sel),m=mode;drop();say('');note(m==='v'?'Đang tạo video…':'Đang tạo ảnh…',m==='v'?'Making the video…':'Making the photo…');marks();
+  function make(){var my=++job,e=look(sel),m=mode;drop();say('');note(m==='v'?'Đang tạo video…':m==='p'?'Đang tạo bản in…':'Đang tạo ảnh…',m==='v'?'Making the video…':m==='p'?'Making the print file…':'Making the photo…');marks();
     // one at a time: they share the 3D card
     run=run.then(function(){if(my!==job)return;
       return put(sel).then(function(A){if(my!==job)return;if(!R3)throw new Error('no card');
-        if(R3.sharp)R3.sharp(true);if(!R3.css)R3.load(e,A);
+        if(R3.sharp)R3.sharp(m==='p'?1536:1);if(!R3.css)R3.load(e,A);
+        if(m==='p')return new Promise(function(ok){sheet(e,A).toBlob(ok,'image/jpeg',.95)}).then(function(b){return b&&sized(b)});
         if(m!=='v')return new Promise(function(ok){photo(e,A,m).toBlob(ok,'image/jpeg',.94)});
         return codec().then(function(cf){if(cf)return film(e,cf,my);
           if(my===job){note('');say('Trình duyệt này chưa tạo được video. Bạn vẫn tải được ảnh mặt trước và mặt sau.',"This browser can't make the video. You can still get the front and back photos.")}
           return 0})})
       .then(function(b){if(my!==job||b===0||b===undefined)return;if(!b)throw new Error('empty');
-        var n=(sel.fan?'the-fan-db7':'the-dinh-bac-'+sel.k)+(e.fx?'-'+e.fx.k:'')+(m==='v'?'.mp4':m==='b'?'-mat-sau.jpg':'.jpg');
+        var n=(sel.fan?'the-fan-db7':'the-dinh-bac-'+sel.k)+(e.fx?'-'+e.fx.k:'')+(m==='v'?'.mp4':m==='b'?'-mat-sau.jpg':m==='p'?'-ban-in-15x10cm.jpg':'.jpg');
         file=new File([b],n,{type:b.type});url=URL.createObjectURL(b);note('');
         if(m==='v'){vd.src=url;vd.hidden=false;var q=vd.play();if(q)q.catch(function(){vd.controls=true})}else{im.src=url;im.alt=T2(sel.t);im.hidden=false}
         var sh=canShare(file);bs.hidden=!sh;bd.classList.toggle('m',!sh);bs.disabled=bd.disabled=false;
-        if(touch&&m!=='v')say('Nếu không lưu được, nhấn giữ vào ảnh để lưu.',"If saving doesn't work, press and hold the picture.")})
+        if(m==='p')say('Mặt trước và mặt sau đúng cỡ thẻ 6,3 × 8,8 cm. In trên giấy ảnh 10 × 15 cm, tỉ lệ 100%, rồi cắt theo vạch.','Front and back at real card size, 6.3 × 8.8 cm. Print on 10 × 15 cm photo paper at 100%, then cut along the marks.');
+        else if(touch&&m!=='v')say('Nếu không lưu được, nhấn giữ vào ảnh để lưu.',"If saving doesn't work, press and hold the picture.")})
       .catch(function(){if(my!==job)return;note('');say(m==='v'?'Chưa tạo được video. Hãy thử lại, hoặc tải ảnh.':'Chưa tạo được ảnh. Hãy thử lại.',m==='v'?"The video couldn't be made. Try again, or get the photo.":"The photo couldn't be made. Please try again.")})})}
   function marks(){[].forEach.call($('cdt').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===mode)});finUI()}
   function open(){if(sel.wait||!R3)return;if(sel.fan&&!FAN.im){C3X.fan();return}swap=null;tok++;back=document.activeElement;busy=true;if(raf){cancelAnimationFrame(raf);raf=0}
