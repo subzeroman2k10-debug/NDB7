@@ -120,6 +120,23 @@ html[data-look="light"] #attr .rg.out{stroke:rgba(60,28,20,.26);fill:rgba(60,28,
 .cdd .fnr{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}
 .cdd .fnr button{color:var(--muted)}.cdd .fnr button[aria-pressed="true"]{color:var(--ink)}
 .cdd .fnr button[aria-pressed="true"] i{box-shadow:0 0 0 2px var(--card),0 0 0 5px var(--gold)}
+/* the fan's own card */
+.c3l{grid-template-columns:repeat(9,minmax(0,1fr))}
+.fcd .psv canvas{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:calc(100% - 44px);max-height:calc(100% - 44px);filter:drop-shadow(0 16px 30px rgba(0,0,0,.55));cursor:pointer;border-radius:5%/3.6%}
+.fcd .psv canvas.has{cursor:move;touch-action:none}
+.fcd .psv canvas:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.fcd .pso{align-content:start}
+.fcd .fcu{display:grid;gap:8px}
+.fcd .fcu button{appearance:none;min-height:46px;border-radius:999px;border:1px solid var(--red);background:none;color:var(--ink);font:700 14.5px var(--body);cursor:pointer}
+.fcd .fcu button.m{background:var(--red);color:#fff}
+.fcd .fcu p{margin:0;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.fct{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:12px}
+.fcd label{display:grid;gap:6px;font:700 13px var(--body);color:var(--ink);min-width:0}
+.fcd input:not([type=range]):not([type=file]){box-sizing:border-box;width:100%;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--sunk);color:var(--ink);font:600 16px var(--body)}
+.fcd input:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.fcd input[type=range]{width:100%;height:32px;margin:0;accent-color:#f4c443;cursor:pointer}
+.fcd input[type=range]:disabled{opacity:.4}
+@media (max-width:760px){.fcd .psv canvas{max-width:calc(100% - 24px);max-height:calc(100% - 24px)}.fcd .psb{grid-template-rows:minmax(0,46%) minmax(0,1fr)}}
 .cda{padding:12px 14px;border-radius:8px;background:var(--gold-soft);font-size:13.5px;line-height:1.5;color:var(--ink)}
 .cda button{display:block;margin-top:8px;appearance:none;border:1px solid var(--red);background:none;color:var(--ink);border-radius:999px;min-height:42px;padding:8px 18px;font:700 13.5px var(--body);cursor:pointer}
 .psd{position:fixed;inset:0;z-index:70;background:rgba(10,4,4,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-items:center;padding:16px}
@@ -1672,7 +1689,7 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
 <section data-page="media" hidden>
   <div class="sec">
     <div class="head"><h2><span class="v">Ảnh &amp; Video</span><span class="e">Photos &amp; Video</span></h2><span class="note" id="md-count"></span></div>
-    <div class="xt" role="group" aria-label="Mục / Section"><button type="button" aria-current="true" id="xt-ph"><span class="v">Ảnh</span><span class="e">Photos</span></button><button type="button" data-cardopen><span class="v">Thẻ 3D</span><span class="e">3D card</span></button><button type="button" data-ps=""><span class="v">Poster</span><span class="e">Posters</span></button></div>
+    <div class="xt" role="group" aria-label="Mục / Section"><button type="button" aria-current="true" id="xt-ph"><span class="v">Ảnh</span><span class="e">Photos</span></button><button type="button" data-cardopen><span class="v">Thẻ 3D</span><span class="e">3D card</span></button><button type="button" data-cardopen="fan"><span class="v">Thẻ của bạn</span><span class="e">Your card</span></button><button type="button" data-ps=""><span class="v">Poster</span><span class="e">Posters</span></button></div>
     <p class="credit"><span class="v">Ảnh &amp; video: <b>Thang Nguyen</b></span><span class="e">Photos &amp; video: <b>Thang Nguyen</b></span> · <a href="https://www.flickr.com/photos/subzeroman2k2/albums/72177720331484390/" target="_blank" rel="noopener"><span class="v">Xem toàn bộ album ảnh trên Flickr ↗</span><span class="e">See the full photo album on Flickr ↗</span></a></p>
     <div class="pick" id="md-pick"></div>
     <div id="md-video"></div>
@@ -1703,7 +1720,7 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
     <div class="c3s">
       <div class="c3sh" aria-hidden="true"></div>
       <div class="c3c" id="c3c" role="button" tabindex="0"></div>
-      <div class="c3b"><button id="c3flip"><span class="v">Lật thẻ</span><span class="e">Flip card</span></button><button id="c3dl" class="dl"><span class="v">Tải thẻ</span><span class="e">Get card</span></button><button id="c3tilt" hidden><span class="v">Nghiêng theo điện thoại</span><span class="e">Tilt with phone</span></button></div>
+      <div class="c3b"><button id="c3flip"><span class="v">Lật thẻ</span><span class="e">Flip card</span></button><button id="c3ed" hidden></button><button id="c3dl" class="dl"><span class="v">Tải thẻ</span><span class="e">Get card</span></button><button id="c3tilt" hidden><span class="v">Nghiêng theo điện thoại</span><span class="e">Tilt with phone</span></button></div>
     </div>
     <div class="c3i">
       <div class="c3h"><b><span class="v">Thẻ sưu tập ĐB9</span><span class="e">ĐB9 collectible card</span></b><span id="c3cnt" aria-live="polite"></span></div>
@@ -1711,6 +1728,21 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
       <div class="c3l" id="c3l" role="group" aria-label="Phiên bản / Editions"></div>
       <div class="c3k" id="c3k"><div class="kt"><span class="v">Chất liệu thẻ</span><span class="e">Card finish</span></div><div class="fnr" data-fin role="group" aria-label="Chất liệu thẻ / Card finish"></div></div>
     </div>
+  </div>
+</div></div>
+
+<!-- The fan's own card: photo editor. The photo never leaves the browser -->
+<div class="psd cdd fcd" id="fcd" hidden role="dialog" aria-modal="true" aria-labelledby="fch"><div class="psb">
+  <div class="psv"><canvas id="fcv" width="600" height="840" tabindex="0" role="img" aria-label="Thẻ của bạn: kéo hoặc dùng phím mũi tên để chỉnh ảnh / Your card: drag or use the arrow keys to move the photo"></canvas></div>
+  <div class="psc">
+    <div class="pst"><h2 id="fch"><span class="v">Thẻ của bạn</span><span class="e">Your card</span></h2><button class="psx" id="fcx" type="button" aria-label="Đóng / Close">✕</button></div>
+    <div class="pso">
+      <div class="fcu"><button type="button" id="fcp" class="m"></button><input type="file" id="fcf" accept="image/*" hidden><p><span class="v">Ảnh ở lại trong máy của bạn. Trang không gửi đi và không lưu ảnh.</span><span class="e">Your photo stays on your device. This page doesn't send or save it.</span></p></div>
+      <label><span><span class="v">Phóng to (kéo ảnh trên thẻ để canh vị trí)</span><span class="e">Zoom (drag the photo on the card to move it)</span></span><input type="range" id="fcz" min="1" max="4" step="0.01" value="1" disabled></label>
+      <div class="fct"><label><span><span class="v">Tên trên thẻ</span><span class="e">Name on the card</span></span><input id="fcn" type="text" maxlength="18" autocomplete="off" autocapitalize="words" spellcheck="false"></label><label><span><span class="v">Số áo</span><span class="e">Number</span></span><input id="fcs" type="text" inputmode="numeric" maxlength="2" autocomplete="off" value="12"></label></div>
+      <fieldset class="psg"><legend><span class="v">Chất liệu thẻ</span><span class="e">Card finish</span></legend><div class="fnr" data-fin></div></fieldset>
+    </div>
+    <div class="psa"><div><button type="button" class="m" id="fco" disabled><span class="v">Xem thẻ 3D</span><span class="e">See it in 3D</span></button><button type="button" id="fcg" disabled><span class="v">Tải thẻ</span><span class="e">Get card</span></button></div><p id="fcm" aria-live="polite"></p></div>
   </div>
 </div></div>
 
@@ -4204,6 +4236,10 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     t:['Số 9 của CAHN',"CAHN's number 9"],s:['Thẻ gốc','Base card'],w:['Nguyễn Đình Bắc · Tiền đạo','Nguyễn Đình Bắc · Striker'],
     n:[[CN.apps,['trận CLB','club apps']],[CN.goals,['bàn CLB','club goals']],[CN.caps,['trận ĐTQG','caps']],[CN.tro,['danh hiệu','trophies']]],
     p:['Mặt sau là số liệu và chỉ số mới nhất của anh. Mỗi phiên bản đặc biệt gắn với một dấu mốc có thật: chạm vào thẻ nhỏ để mở.','The back holds his latest numbers and attributes. Each special edition marks a real milestone: tap a small card to open it.'],own:1,go:'career'},
+   // the fan's own card: no facts about Đình Bắc on it, see FAN below
+   {k:'fan',fan:1,no:'',c:['#e02a35','#7d0c14','#2c0508'],g:'rgba(255,170,80,.34)',pl:[0,0,1000],
+    t:['Thẻ của bạn','Your card'],s:['Thẻ của bạn','Your card'],w:['Thẻ Fan ĐB7','ĐB7 Fan card'],
+    p:['Chọn ảnh của bạn, viết tên và số áo, chọn chất liệu rồi tải thẻ về. Ảnh ở lại trong máy của bạn.','Choose your photo, add a name and number, pick a finish and get your card. The photo stays on your device.']},
    {k:'sea',art:'drum',no:'7',c:['#f04a2c','#a3141a','#3a0608'],g:'rgba(255,120,60,.34)',src:'img/card-sea.webp',pl:[62,330,850],nat:1,
     t:['Vàng SEA Games 33','SEA Games 33 gold'],s:['Huy chương vàng','Gold medal'],w:['03–18/12/2025 · Bangkok, Thái Lan','3–18 Dec 2025 · Bangkok, Thailand'],
     n:[['4',['trận','apps']],['3',['bàn','goals']],['8.00',['điểm TB','avg rating']]],h:6,go:'international',
@@ -4240,7 +4276,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
    {k:'gold',t:['Vàng','Gold'],c:['#ffdf7a','#c08a1c','#5a3204'],bk:'#7a4c0a',m:MG,r:GOLD,foil:1,dk:'rgba(110,56,0,.55)',nk:'#5b0d12',lt:'255,225,140',g:'rgba(255,205,90,.42)',sw:'linear-gradient(135deg,#fff3c0,#e0a52c 40%,#ffe08a 55%,#a46a10)'},
    {k:'silver',t:['Bạc','Silver'],c:['#f3f5f9','#98a0ad','#343942'],bk:'#4b525e',m:MS,r:SILV,foil:1,dk:'rgba(40,48,62,.55)',nk:'#0f1726',lt:'225,235,255',g:'rgba(205,215,235,.34)',sw:'linear-gradient(135deg,#fff,#969aa5 40%,#e4e6ec 55%,#5c5e67)'},
    {k:'bronze',t:['Đồng','Bronze'],c:['#f0a875','#9a5227','#371808'],bk:'#5e2d12',m:['#ffe0c4','#b56a38','#f0b084','#6e3413','#cf8450'],r:[[.13,.045,.015],[.62,.30,.13],[1,.78,.58]],foil:1,dk:'rgba(70,26,6,.6)',nk:'#250a01',lt:'255,190,140',g:'rgba(235,145,85,.36)',sw:'linear-gradient(135deg,#ffe0c4,#b56a38 40%,#f0b084 55%,#6e3413)'},
-   {k:'holo',t:['Holo','Holo'],c:['#f2f4fb','#a9b0c4','#474d60'],bk:'#3a3f58',m:MS,r:[[.16,.16,.20],[.46,.47,.53],[.86,.88,.94]],foil:1,holo:3.4,dk:'rgba(44,40,80,.5)',nk:'#160e38',lt:'235,225,255',g:'rgba(190,170,255,.36)',sw:'conic-gradient(#ff9aa8,#ffe08a,#9af0b0,#8fd8ff,#c3a2ff,#ff9aa8)'},
+   {k:'holo',t:['Holo','Holo'],c:['#f2f4fb','#a9b0c4','#474d60'],bk:'#3a3f58',m:['#ff9fb0','#ffe08a','#9af0b8','#8fd0ff','#d0a8ff'],r:[[.16,.16,.20],[.46,.47,.53],[.86,.88,.94]],foil:1,holo:3.4,dk:'rgba(44,40,80,.5)',nk:'#160e38',lt:'235,225,255',g:'rgba(190,170,255,.36)',sw:'conic-gradient(#ff9aa8,#ffe08a,#9af0b0,#8fd8ff,#c3a2ff,#ff9aa8)'},
    {k:'glitter',t:['Kim tuyến','Glitter'],glit:1,m:MG,r:GOLD,sw:'radial-gradient(circle at 30% 30%,#fff 0 4%,transparent 6%),radial-gradient(circle at 66% 24%,#ffe9a0 0 5%,transparent 7%),radial-gradient(circle at 74% 62%,#fff 0 4%,transparent 6%),radial-gradient(circle at 40% 72%,#ffd0dc 0 5%,transparent 7%),radial-gradient(circle at 52% 46%,#fff6cc 0 4%,transparent 6%),linear-gradient(135deg,#ff5a7a,#a3123c)'},
    {k:'black',t:['Đen & vàng','Black & gold'],c:['#29292e','#101013','#000'],dim:'#6b696e',bk:'#1c1c20',m:MG,r:GOLD,lt:'150,118,60',g:'rgba(255,200,90,.22)',sw:'linear-gradient(135deg,#2c2c31 46%,#ffd766 47% 56%,#0b0b0d 57%)'},
    {k:'lacquer',t:['Sơn mài đỏ','Red lacquer'],c:['#8f0a10','#4c0307','#140002'],bk:'#4d0508',m:MG,r:GOLD,gloss:1,leaf:1,dim:'#8a5a5a',lt:'225,90,60',g:'rgba(230,40,40,.34)',sw:'linear-gradient(150deg,#ff8a7a 4%,#b3121a 24%,#6a060b 60%,#2a0204)'}];
@@ -4249,13 +4285,16 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
   // the edition as it looks now: same facts, colours from its finish
   function look(e){var f=fin(e);if(!f.k)return e;var o=Object.create(e);o.fx=f;if(f.c)o.c=f.c;if(f.g)o.g=f.g;return o}
   function foil(e){return e.fx&&!e.fx.glit?!!e.fx.foil:e.art==='gold'}
-  var REAL=ED.filter(function(e){return !e.wait}),seen={};
+  var REAL=ED.filter(function(e){return !e.wait&&!e.fan}),seen={};
   try{(store('db-c3')||'').split(',').forEach(function(k){if(k)seen[k]=1})}catch(e){}
-  seen.base=1;
+  seen.base=seen.fan=1;
+  // what the fan chose: photo (canvas), zoom, offset from the middle in card units, name, number
+  var FAN={im:null,z:1,x:0,y:0,name:'',no:'12'},FH=1180,FZ=.93;
   function isOpen(e){return !e.wait&&!!seen[e.k]}
   var IM={};
   function img(u){return IM[u]||(IM[u]=new Promise(function(ok){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){ok(null)};i.src=u}))}
-  function assets(e){return Promise.all([e.src?img(e.src):null,e.bg?img(e.bg):null,img('img/crest-cahn.jpg')])}
+  var BLANK=document.createElement('canvas');BLANK.width=BLANK.height=2;
+  function assets(e){if(e.fan)return Promise.resolve([BLANK,null,null]);return Promise.all([e.src?img(e.src):null,e.bg?img(e.bg):null,img('img/crest-cahn.jpg')])}
 
   // ---------- drawing (card space 1000 x 1400; m=1 paints the material map: red=metal, green=height, blue=holo) ----------
   var W=1000,H=1400,TAU=6.28318;
@@ -4288,8 +4327,40 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     c.fillStyle=P.gold(210);for(i=0;i<150;i++){var a=rn()*TAU,d=360+rn()*620,x=500+Math.cos(a)*d*.8,y=600+Math.sin(a)*d,z=3+Math.pow(rn(),3)*22,n=5+Math.floor(rn()*3);if(y<top)continue;
       c.beginPath();for(j=0;j<n;j++){var b=j*TAU/n+rn()*.6,k=z*(.5+rn()*.7);c[j?'lineTo':'moveTo'](x+Math.cos(b)*k,y+Math.sin(b)*k)}c.closePath();c.fill()}}
 
+  // ---- the fan's card ----
+  // the 3D card shows the background slightly enlarged, so the flat pictures do the same
+  function inset(c){c.translate(W/2,H/2);c.scale(1/FZ,1/FZ);c.translate(-W/2,-H/2)}
+  function fSize(){var k=Math.max(W/FAN.im.width,FH/FAN.im.height)*FAN.z;return {w:FAN.im.width*k,h:FAN.im.height*k}}
+  function fPhoto(c,e){var g=c.createRadialGradient(500,520,60,500,620,980);g.addColorStop(0,e.c[0]);g.addColorStop(.5,e.c[1]);g.addColorStop(1,e.c[2]);c.fillStyle=g;c.fillRect(-60,-60,W+120,H+120);
+    if(FAN.im){var s=fSize();c.save();c.beginPath();c.rect(-60,-60,W+120,FH+60);c.clip();c.imageSmoothingQuality='high';c.drawImage(FAN.im,W/2+FAN.x-s.w/2,FH/2+FAN.y-s.h/2,s.w,s.h);c.restore()}}
+  // engraving around the photo, clear in the middle where the face is
+  function fDec(c,e,m){var P=pen(c,m,e),g,k=mk(500),q=k.getContext('2d');
+    if(!m){g=c.createLinearGradient(0,0,0,420);g.addColorStop(0,'rgba(0,0,0,.5)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(-60,-60,W+120,480);
+      g=c.createLinearGradient(0,860,0,FH-4);g.addColorStop(0,'rgba(10,3,4,0)');g.addColorStop(1,'rgba(10,3,4,1)');c.fillStyle=g;c.fillRect(-60,860,W+120,H)}
+    q.scale(.5,.5);drum(q,500,600,700,pen(q,m,e).gold(180));q.setTransform(.5,0,0,.5,0,0);q.globalCompositeOperation='destination-out';
+    g=q.createRadialGradient(500,600,FAN.im?430:330,500,600,FAN.im?640:420);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=g;q.fillRect(0,0,W,H);
+    c.globalAlpha=m?.9:.75;c.drawImage(k,0,0,W,H);c.globalAlpha=1;
+    if(!FAN.im){c.fillStyle=P.ink('rgba(255,255,255,.26)',60);c.beginPath();c.arc(500,520,120,0,TAU);c.fill();c.beginPath();c.moveTo(250,900);c.bezierCurveTo(250,740,350,680,500,680);c.bezierCurveTo(650,680,750,740,750,900);c.closePath();c.fill();
+      c.fillStyle=P.gold(230);c.fillRect(486,464,28,112);c.fillRect(444,506,112,28)}}
+  function fBg(c,e,m){if(m){c.fillStyle=e.fx&&e.fx.holo?'rgb(0,0,16)':'#000';c.fillRect(0,0,W,H)}else fPhoto(c,e);fDec(c,e,m)}
+  function fName(){return (FAN.name||T2(['Tên bạn','Your name'])).toUpperCase()}
+  function fText(c,e,m){var P=pen(c,m,e),g;c.textBaseline='alphabetic';
+    if(!m){g=c.createLinearGradient(0,930,0,1370);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.42,'rgba(10,3,4,.84)');g.addColorStop(1,'rgba(8,2,3,.95)');c.save();c.beginPath();c.moveTo(56,900);c.lineTo(944,900);c.lineTo(944,1276);c.lineTo(876,1345);c.lineTo(124,1345);c.lineTo(56,1276);c.closePath();c.fillStyle=g;c.fill();c.restore();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=24}
+    c.textAlign='left';if(FAN.no){F(c,800,210);c.fillStyle=P.gold(230);c.fillText(FAN.no,88,262)}
+    F(c,700,42);c.fillStyle=P.ink('#fff',150);c.fillText('FAN ĐB7',92,FAN.no?318:140);
+    c.shadowBlur=0;c.shadowColor='transparent';c.textAlign='center';fit(c,fName(),800,196,800);c.fillStyle=P.gold(240);c.fillText(fName(),500,1122);
+    F(c,700,52);c.fillStyle=P.ink('#fff',170);c.fillText(T2(['THẺ FAN ĐB7','ĐB7 FAN CARD']),500,1222);
+    c.fillStyle=P.gold(200);c.fillRect(140,1240,720,4);
+    var s=T2(['Cổ động viên Nguyễn Đình Bắc','Nguyễn Đình Bắc supporter']);fit(c,s,600,42,720);c.fillStyle=P.ink('rgba(255,255,255,.88)',110);c.fillText(s,500,1304)}
+  function fBack(c,e,m){var P=pen(c,m,e),g;
+    if(m){c.fillStyle='#000';c.fillRect(0,0,W,H)}else{g=c.createRadialGradient(500,560,40,500,700,1000);g.addColorStop(0,e.fx&&e.fx.bk?e.fx.bk:e.c[1]);g.addColorStop(1,e.c[2]);c.fillStyle=g;c.fillRect(0,0,W,H)}
+    c.globalAlpha=m?1:.85;drum(c,500,600,410,P.gold(200));c.globalAlpha=1;border(c,P,e);
+    c.textAlign='center';c.textBaseline='alphabetic';fit(c,fName()+(FAN.no?' · '+FAN.no:''),800,130,800);c.fillStyle=P.gold(240);c.fillText(fName()+(FAN.no?' · '+FAN.no:''),500,1142);
+    F(c,700,58);c.fillStyle=P.ink('#fff',150);c.fillText(T2(['THẺ FAN ĐB7','ĐB7 FAN CARD']),500,1236);
+    F(c,600,42);c.fillStyle=P.ink('rgba(255,255,255,.88)',110);c.fillText(T2(['Cổ động viên Nguyễn Đình Bắc','Nguyễn Đình Bắc supporter']),500,1296)}
+
   // background layer (sits deep inside the card)
-  function dBg(c,e,A,m){var P=pen(c,m,e),g,i,X=e.fx||{},fo=X.foil;
+  function dBg(c,e,A,m){if(e.fan)return fBg(c,e,m);var P=pen(c,m,e),g,i,X=e.fx||{},fo=X.foil;
     // engraving: metal on a coloured card, dark ink pressed into a metal one
     function en(h){return fo?(m?'rgb(255,'+Math.min(255,h+60)+',0)':X.dk):P.gold(h)}
     if(m){c.fillStyle=foil(e)?(X.holo?'rgb(205,0,255)':'rgb(205,0,0)'):'#000';c.fillRect(0,0,W,H)}
@@ -4325,7 +4396,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
   function badge2(c,e,A,P,x,y,r){
     if(e.nat){var w=r*2.1,h=r*1.4;c.fillStyle=P.ink('#da251d',90);c.fillRect(x-w/2,y-h/2,w,h);star(c,x,y,h*.36,h*.14,5);c.fillStyle=P.ink('#ffdd00',200);c.fill();c.strokeStyle=P.gold(230);c.lineWidth=6;c.strokeRect(x-w/2,y-h/2,w,h)}
     else{if(!P.m&&A[2]){c.save();c.beginPath();c.arc(x,y,r,0,TAU);c.clip();c.drawImage(A[2],x-r,y-r,r*2,r*2);c.restore()}else{c.fillStyle=P.ink('#fff',90);c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}c.strokeStyle=P.gold(230);c.lineWidth=7;ring(c,x,y,r+3)}}
-  function dText(c,e,A,m){var P=pen(c,m,e),g;c.textBaseline='alphabetic';
+  function dText(c,e,A,m){if(e.fan)return fText(c,e,m);var P=pen(c,m,e),g;c.textBaseline='alphabetic';
     if(!m){g=c.createLinearGradient(0,930,0,1370);g.addColorStop(0,'rgba(0,0,0,0)');var wm=e.art==='gold'&&!e.fx;g.addColorStop(.42,wm?'rgba(40,14,2,.86)':'rgba(10,3,4,.84)');g.addColorStop(1,wm?'rgba(30,8,2,.95)':'rgba(8,2,3,.95)');c.save();c.beginPath();c.moveTo(56,900);c.lineTo(944,900);c.lineTo(944,1276);c.lineTo(876,1345);c.lineTo(124,1345);c.lineTo(56,1276);c.closePath();c.fillStyle=g;c.fill();c.restore()}
     if(!e.big){c.textAlign='left';F(c,800,210);
     if(!m&&!(e.fx&&e.fx.foil)){c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=22}
@@ -4341,7 +4412,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
   function place(c,e,A){if(A[0])c.drawImage(A[0],e.pl[0],e.pl[1],e.pl[2],e.pl[2]*A[0].height/A[0].width)}
 
   // back of the card: his numbers
-  function dBack(c,e,A,m){var P=pen(c,m,e),g,i;if(e.wait)return dSeal(c,e,A,m);
+  function dBack(c,e,A,m){var P=pen(c,m,e),g,i;if(e.wait)return dSeal(c,e,A,m);if(e.fan)return fBack(c,e,m);
     if(m){c.fillStyle='#000';c.fillRect(0,0,W,H)}else{g=c.createRadialGradient(500,300,40,500,700,1000);g.addColorStop(0,e.fx&&e.fx.bk?e.fx.bk:e.art==='gold'?'#6b1a1c':e.c[1]);g.addColorStop(1,e.c[2]);c.fillStyle=g;c.fillRect(0,0,W,H);c.fillStyle='rgba(0,0,0,.28)';c.fillRect(0,0,W,H)}
     c.globalAlpha=e.k==='base'?(m?.24:.12):(m?.12:.07);drum(c,500,842,640,P.gold(130));c.globalAlpha=1;
     border(c,P,e);c.textBaseline='alphabetic';
@@ -4378,11 +4449,11 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
 
   function mk(w,h){var k=document.createElement('canvas');k.width=w;k.height=h||Math.round(w*1.4);return k}
   function lay(w,fn,e,A,m){var k=mk(w),c=k.getContext('2d');c.scale(w/W,w/W);fn(c,e,A,m);return k}
-  function flat(w,e,A,sealed){return lay(w,function(c){rr(c,0,0,W,H,56);c.clip();if(sealed||e.wait)return dSeal(c,e,A);dBg(c,e,A);if(e.fx&&e.fx.glit){c.fillStyle='rgba(255,246,215,.9)';for(var i=0,q=5;i<420;i++){q=(q*16807)%2147483647;var x=q%W;q=(q*16807)%2147483647;c.beginPath();c.arc(x,q%H,1.5+q%5,0,TAU);c.fill()}}dBorder(c,e,A);c.save();c.beginPath();c.rect(30,0,940,1345);c.clip();place(c,e,A);c.restore();dText(c,e,A)},e,A)}
+  function flat(w,e,A,sealed){return lay(w,function(c){rr(c,0,0,W,H,56);c.clip();if(sealed||e.wait)return dSeal(c,e,A);if(e.fan){c.save();inset(c)}dBg(c,e,A);if(e.fan)c.restore();if(e.fx&&e.fx.glit&&!e.fan){c.fillStyle='rgba(255,246,215,.9)';for(var i=0,q=5;i<420;i++){q=(q*16807)%2147483647;var x=q%W;q=(q*16807)%2147483647;c.beginPath();c.arc(x,q%H,1.5+q%5,0,TAU);c.fill()}}dBorder(c,e,A);c.save();c.beginPath();c.rect(30,0,940,1345);c.clip();place(c,e,A);c.restore();dText(c,e,A)},e,A)}
 
   // ---------- WebGL ----------
   var VS='#version 300 es\nin vec3 p;in vec2 u;uniform mat4 vp;uniform mat3 rot;uniform vec3 off;out vec2 uv;out vec3 wp;void main(){wp=rot*(p+off)+vec3(0.,.045,0.);uv=u;gl_Position=vp*vec4(wp,1.);}';
-  var LIB='#version 300 es\nprecision highp float;in vec2 uv;in vec3 wp;uniform mat3 rot;uniform vec3 cam;uniform vec2 lg;uniform float t,holo,glit,gloss,sd;uniform vec3 gA,gB,gC,rimc;out vec4 o;'+
+  var LIB='#version 300 es\nprecision highp float;in vec2 uv;in vec3 wp;uniform mat3 rot;uniform vec3 cam;uniform vec2 lg;uniform float t,holo,glit,gloss,sd,fan;uniform vec3 gA,gB,gC,rimc;out vec4 o;'+
     'float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}'+
     // studio light: two soft boxes and a warm floor, moved by the pointer
     'float env(vec3 r){float a=r.x*.9+r.y*.55;float b=exp(-pow((a-lg.x)*3.2,2.))*1.15+exp(-pow((a-lg.x+.62)*7.,2.))*.55+exp(-pow((a-lg.x-.7)*5.,2.))*.4;return .2+b+.22*smoothstep(-.2,.9,r.y-lg.y*.5);}'+
@@ -4401,9 +4472,9 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
       'float d=1.-smoothstep(.22,.42,length(f));vec3 n=normalize(vec3((hs(id)-.5)*1.25,(hs(id+7.)-.5)*1.25,1.));float k=max(dot(normalize(rot*vec3(n.xy,n.z*sd)),L),0.);b+=d*(hs(id+3.)-.35)*.5;s+=d*(pow(k,90.)*1.5+pow(k,14.)*.16)*mix(vec3(1.,.95,.85),rb(hs(id+9.)),.45);}return c*(1.+b*.7)+s;}';
   // face: s0 colour, s1 material; layered window with depth when dep>0
   var FBASE=LIB+'uniform sampler2D bc,bm,fc,fm,pc;uniform vec4 pr;uniform float dep;void main(){float a=cardA(uv);if(a<.002)discard;vec3 V=normalize(cam-wp);vec3 lv=transpose(rot)*V;vec2 q=uv;vec4 f=texture(fc,uv);vec3 fmt=texture(fm,uv).rgb;'+
-    'vec2 px=lv.xy/max(abs(lv.z),.35)*dep;vec2 bq=(uv-.5)*.93+.5-vec2(px.x,-px.y/1.4);vec3 c=texture(bc,bq).rgb;vec3 mt=texture(bm,bq).rgb;vec3 col=lit(c,mt,nrm(bm,bq,2.6),bq,V);if(glit>0.)col=flk(col,bq,V);'+
+    'vec2 px=lv.xy/max(abs(lv.z),.35)*dep;vec2 bq=(uv-.5)*.93+.5-vec2(px.x,-px.y/1.4);vec3 c=texture(bc,bq).rgb;vec3 mt=texture(bm,bq).rgb;vec3 col=lit(c,mt,nrm(bm,bq,2.6),bq,V);float cl=mix(1.,smoothstep(.27,.52,length((uv-vec2(.5,.40))*vec2(1.,1.15))),fan);if(glit>0.)col=mix(col,flk(col,bq,V),cl);'+
     // lacquer: a clear coat with its own thin, sharp reflection
-    'if(gloss>0.){vec3 gr=reflect(-V,normalize(rot*vec3(0.,0.,1.)));float ga=gr.x*.9+gr.y*.55+(uv.x-.5)*.5-(uv.y-.5)*.28;col+=gloss*(1.-mt.r)*vec3(1.,.72,.62)*(.34*(1.-smoothstep(0.,.10,abs(ga-lg.x*.8-.16)))+.16*(1.-smoothstep(0.,.035,abs(ga-lg.x*.8-.33)))+.05);}'+
+    'if(gloss>0.){vec3 gr=reflect(-V,normalize(rot*vec3(0.,0.,1.)));float ga=gr.x*.9+gr.y*.55+(uv.x-.5)*.5-(uv.y-.5)*.28;col+=gloss*(1.-mt.r)*vec3(1.,.72,.62)*(.34*(1.-smoothstep(0.,.10,abs(ga-lg.x*.8-.16)))+.16*(1.-smoothstep(0.,.035,abs(ga-lg.x*.8-.33)))+.05)*mix(1.,.35+.5*cl,fan);}'+
     'vec2 sq=(uv+vec2(lg.x*.03-.012,-.022)-pr.xy)/pr.zw;if(sq.x>0.&&sq.x<1.&&sq.y>0.&&sq.y<1.)col*=1.-.5*textureLod(pc,sq,4.5).a;'+
     'vec2 w=min(uv,1.-uv)*vec2(1.,1.4);float ed=min(w.x,w.y);col*=.55+.45*smoothstep(.034,.10,ed);'+
     'if(f.a>.003){vec3 fcx=lit(f.rgb/max(f.a,.001),fmt/max(f.a,.001),nrm(fm,uv,3.2),uv,V);col=mix(col,fcx,f.a);}o=vec4(col*a,a);}';
@@ -4455,7 +4526,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
       var f=Math.min(D/.93,D*as/.62),vp=new Float32Array([f/as,0,0,0,0,f,0,0,0,0,0,-1,0,0,0,D]);
       var cy=Math.cos(s.y),sy=Math.sin(s.y),cx=Math.cos(s.x),sx=Math.sin(s.x),R=new Float32Array([cy,sx*sy,-cx*sy,0,cx,sx,sy,-sx*cy,cx*cy]),front=cx*cy*D-(.045*sx)>0;
       var X=cur.fx||{},mt=X.r||(cur.wait?SILV:GOLD);
-      function use(p,sd,o){gl.useProgram(p.p);gl.uniformMatrix4fv(p.u('vp'),false,vp);gl.uniformMatrix3fv(p.u('rot'),false,R);gl.uniform3f(p.u('off'),0,0,o);gl.uniform3f(p.u('cam'),0,0,D);gl.uniform2f(p.u('lg'),s.lx,s.ly);gl.uniform1f(p.u('t'),s.t);gl.uniform1f(p.u('holo'),X.holo||(X.glit||!X.k?(cur.holo?1:.22):.1));gl.uniform1f(p.u('glit'),X.glit||0);gl.uniform1f(p.u('gloss'),X.gloss||0);gl.uniform3fv(p.u('gA'),mt[0]);gl.uniform3fv(p.u('gB'),mt[1]);gl.uniform3fv(p.u('gC'),mt[2]);gl.uniform3fv(p.u('rimc'),mt===GOLD?[1,.8,.45]:mt[2]);gl.uniform1f(p.u('sd'),sd)}
+      function use(p,sd,o){gl.useProgram(p.p);gl.uniformMatrix4fv(p.u('vp'),false,vp);gl.uniformMatrix3fv(p.u('rot'),false,R);gl.uniform3f(p.u('off'),0,0,o);gl.uniform3f(p.u('cam'),0,0,D);gl.uniform2f(p.u('lg'),s.lx,s.ly);gl.uniform1f(p.u('t'),s.t);gl.uniform1f(p.u('holo'),X.holo||(X.glit||!X.k?(cur.holo?1:.22):.1));gl.uniform1f(p.u('glit'),X.glit||0);gl.uniform1f(p.u('gloss'),X.gloss||0);gl.uniform1f(p.u('fan'),cur.fan?1:0);gl.uniform3fv(p.u('gA'),mt[0]);gl.uniform3fv(p.u('gB'),mt[1]);gl.uniform3fv(p.u('gC'),mt[2]);gl.uniform3fv(p.u('rimc'),mt===GOLD?[1,.8,.45]:mt[2]);gl.uniform1f(p.u('sd'),sd)}
       function tx(p,l){l.forEach(function(z,i){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,TX[z[1]]);gl.uniform1i(p.u(z[0]),i)})}
       function go(g,m){gl.bindVertexArray(g.a);gl.drawArrays(m==null?gl.TRIANGLE_STRIP:m,0,g.n)}
       use(PR.ed,1,0);go(G.e,gl.TRIANGLES);
@@ -4493,11 +4564,11 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
   function paintUI(){var n=REAL.filter(isOpen).length;$('c3cnt').innerHTML=A('Đã mở '+n+'/'+REAL.length,n+' of '+REAL.length+' opened');
     [].forEach.call(document.querySelectorAll('.c3p'),function(p,i){p.classList.toggle('on',ED[i]===sel)});
     [].forEach.call($('c3l').children,function(b,i){b.setAttribute('aria-pressed',ED[i]===sel)});
-    $('c3').style.setProperty('--c3g',look(sel).g);$('c3dl').hidden=$('c3k').hidden=!!sel.wait;finUI();facts()}
+    $('c3').style.setProperty('--c3g',look(sel).g);$('c3dl').hidden=$('c3k').hidden=!!sel.wait;$('c3ed').hidden=!sel.fan;$('c3flip').hidden=!!sel.fan;finUI();facts()}
   function finUI(){[].forEach.call(document.querySelectorAll('[data-fin] button'),function(b){var on=b.getAttribute('data-v')===fin(sel).k,r=b.parentNode;b.setAttribute('aria-pressed',on);if(on&&r.scrollWidth>r.clientWidth)r.scrollLeft=b.offsetLeft-r.offsetLeft-(r.clientWidth-b.offsetWidth)/2})}
   function thumb(i){var e=ED[i],o=isOpen(e);(o?put(e):fonts.then(function(){return [null,null,null]})).then(function(A){var c=$('c3l').children[i].firstChild,f=flat(Math.min(200,Math.round(110*Math.min(2,window.devicePixelRatio||1))),look(e),A,!o);c.width=f.width;c.height=f.height;c.getContext('2d').drawImage(f,0,0)})}
   function show(e,quiet){var first=!e.wait&&!seen[e.k],my=++tok;sel=e;
-    if(first){seen[e.k]=1;store('db-c3',Object.keys(seen).join(','))}if(!e.wait)store('db-c3s',e.k);paintUI();
+    if(first){seen[e.k]=1;store('db-c3',Object.keys(seen).join(','))}if(!e.wait&&!e.fan)store('db-c3s',e.k);paintUI();
     put(e).then(function(A){if(my!==tok||!R3)return;
       if(quiet){base=0;safeLoad(e,A);wake();return}
       // spin, and change the card while it is turning fast
@@ -4507,9 +4578,9 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
   function redraw(){var my=tok;put(sel).then(function(A){if(R3&&my===tok&&!swap){safeLoad(sel,A);wake()}});ED.forEach(function(e,i){thumb(i)});facts()}
 
   $('c3t').innerHTML=ED.map(function(e){return '<div class="c3p"><div class="w">'+A(e.w[0],e.w[1])+'</div><h2>'+A(e.t[0],e.t[1])+'</h2>'+(e.n?'<div class="c3n">'+e.n.map(function(x){return '<span><b>'+x[0]+'</b>'+A(x[1][0],x[1][1])+'</span>'}).join('')+'</div>':'')+
-    '<p>'+(e.p?A(e.p[0],e.p[1]):HINFO[e.h][1])+'</p>'+(e.own?'<div class="cr">'+A('Ảnh: Thang Nguyen','Photo: Thang Nguyen')+'</div>':'')+'<div class="c3a"><a class="c3go" href="#'+e.go+'">'+A('Xem thêm →','See more →')+'</a>'+(e.wait?'':'<button type="button" class="c3go" data-ps="'+(e.k==='base'?'s:club-goals':'e:'+e.k)+'">'+A('Tạo poster','Make a poster')+'</button>')+'</div></div>'}).join('');
+    '<p>'+(e.p?A(e.p[0],e.p[1]):HINFO[e.h][1])+'</p>'+(e.own?'<div class="cr">'+A('Ảnh: Thang Nguyen','Photo: Thang Nguyen')+'</div>':'')+'<div class="c3a">'+(e.fan?'<button type="button" class="c3go" data-cardopen="fan">'+A('Chỉnh ảnh, tên và số','Edit photo, name and number')+'</button>':'<a class="c3go" href="#'+e.go+'">'+A('Xem thêm →','See more →')+'</a>'+(e.wait?'':'<button type="button" class="c3go" data-ps="'+(e.k==='base'?'s:club-goals':'e:'+e.k)+'">'+A('Tạo poster','Make a poster')+'</button>')+'')+'</div></div>'}).join('');
   $('c3l').innerHTML=ED.map(function(e){return '<button type="button"><canvas width="100" height="140" aria-hidden="true"></canvas><span>'+A(e.s[0],e.s[1])+'</span></button>'}).join('');
-  [].forEach.call($('c3l').children,function(b,i){b.addEventListener('click',function(){if(ED[i]===sel){flip();return}show(ED[i]);if(innerWidth<=900){var r=host.getBoundingClientRect();if(r.top<20||r.bottom>innerHeight)$('c3').scrollIntoView({behavior:MONO?'auto':'smooth',block:'start'})}})});
+  [].forEach.call($('c3l').children,function(b,i){b.addEventListener('click',function(){if(ED[i].fan){if(FAN.im&&sel!==ED[i])show(ED[i]);else C3X.fan();return}if(ED[i]===sel){flip();return}show(ED[i]);if(innerWidth<=900){var r=host.getBoundingClientRect();if(r.top<20||r.bottom>innerHeight)$('c3').scrollIntoView({behavior:MONO?'auto':'smooth',block:'start'})}})});
   $('c3flip').addEventListener('click',function(){flip()});
   [].forEach.call(document.querySelectorAll('[data-fin]'),function(b){b.innerHTML=FIN.map(function(f){return '<button type="button" data-v="'+f.k+'"><i style="background:'+f.sw+'"></i><span>'+A(f.t[0],f.t[1])+'</span></button>'}).join('')});
   function setFin(k){if(sel.wait||fin(sel).k===k)return false;if(k)FN[sel.k]=k;else delete FN[sel.k];store('db-c3f',JSON.stringify(FN));paintUI();thumb(ED.indexOf(sel));return true}
@@ -4534,6 +4605,69 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     else window.addEventListener('deviceorientation',onTilt)}
   document.addEventListener('visibilitychange',function(){last=0;wake()});
   window.addEventListener('resize',wake);
+
+  // ---------- the fan's own card: photo, name and number (24/12/2026) ----------
+  // The photo is read and drawn in the fan's browser only. Nothing is sent or saved; it is gone when the page is closed.
+  (function(){
+  var dlg=$('fcd'),cv=$('fcv'),c=cv.getContext('2d'),fi=$('fcf'),zm=$('fcz'),nm=$('fcn'),no=$('fcs'),msg=$('fcm'),fan=ED.filter(function(e){return e.fan})[0];
+  var over=null,raf2=0,back=null,pts={},pin=0,loadTok=0;
+  function say(vi,en){msg.innerHTML=vi?A(vi,en):''}
+  // the photo is drawn on every move, the rest of the card only when it changes
+  function deco(){over=lay(cv.width,function(q){rr(q,0,0,W,H,56);q.clip();q.save();inset(q);fDec(q,fan2(),0);q.restore();dBorder(q,fan2());dText(q,fan2())},fan2());paint()}
+  function fan2(){return look(fan)}
+  function paint(){if(raf2)return;raf2=requestAnimationFrame(function(){raf2=0;if(dlg.hidden)return;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.save();c.scale(cv.width/W,cv.width/W);rr(c,0,0,W,H,56);c.clip();c.save();inset(c);fPhoto(c,fan2());c.restore();c.restore();if(over)c.drawImage(over,0,0)})}
+  function limit(){FAN.z=Math.max(1,Math.min(4,FAN.z));if(!FAN.im)return;var s=fSize();
+    FAN.x=Math.max(-(s.w-W)/2,Math.min((s.w-W)/2,FAN.x));FAN.y=Math.max(-(s.h-FH)/2,Math.min((s.h-FH)/2,FAN.y));zm.value=FAN.z}
+  // zoom around the middle of the frame
+  function zoom(z){z=Math.max(1,Math.min(4,z));var k=z/FAN.z;FAN.x*=k;FAN.y*=k;FAN.z=z;limit();paint()}
+  function ready(){var h=!!FAN.im;zm.disabled=$('fco').disabled=$('fcg').disabled=!h;$('fcp').innerHTML=h?A('Đổi ảnh','Change photo'):A('Chọn ảnh','Choose a photo');$('fcp').classList.toggle('m',!h);cv.classList.toggle('has',h);
+    $('c3ed').innerHTML=h?A('Sửa thẻ','Edit card'):A('Làm thẻ','Make card')}
+  function pick(f){if(!f)return;var my=++loadTok,u=URL.createObjectURL(f),i=new Image();say('Đang mở ảnh…','Opening the photo…');
+    i.onload=function(){URL.revokeObjectURL(u);if(my!==loadTok)return;var w=i.naturalWidth,h=i.naturalHeight,k=Math.min(1,2000/Math.max(w,h));if(!w||!h)return bad();
+      var p=mk(Math.max(1,Math.round(w*k)),Math.max(1,Math.round(h*k))),q=p.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,p.width,p.height);q.imageSmoothingQuality='high';q.drawImage(i,0,0,p.width,p.height);
+      FAN.im=p;FAN.z=1;FAN.x=0;FAN.y=1e6;limit();FAN.y*=.5;say('');ready();deco()};
+    function bad(){URL.revokeObjectURL(u);if(my===loadTok)say('Không mở được ảnh này. Hãy thử ảnh JPG hoặc PNG.',"This photo can't be opened. Try a JPG or PNG.")}
+    i.onerror=bad;i.src=u}
+  function text(){FAN.name=nm.value.replace(/\s+/g,' ').trim().normalize('NFC');var d=no.value.replace(/\D/g,'').slice(0,2);if(d!==no.value)no.value=d;FAN.no=d;deco();
+    // letters the page has not used yet may need another part of the font
+    if(document.fonts&&document.fonts.load&&FAN.name)document.fonts.load('800 40px "Barlow Condensed"',FAN.name.toUpperCase()).then(function(){if(!dlg.hidden)deco()},function(){})}
+
+  function open(){if(!dlg.hidden)return;back=document.activeElement;busy=true;tok++;swap=null;if(raf){cancelAnimationFrame(raf);raf=0}
+    dlg.hidden=false;say('');ready();fonts.then(deco);deco();finUI();$('fcx').focus({preventScroll:true})}
+  function close(then){if(dlg.hidden)return;dlg.hidden=true;pts={};thumb(ED.indexOf(fan));base=0;S.y=0;V.y=0;
+    if(then){then();return}
+    var my=tok;put(sel).then(function(A){if(!dlg.hidden||my!==tok||!$('cdd').hidden)return;busy=false;if(R3){safeLoad(sel,A);last=0;wake()}});
+    if(back&&back.offsetParent)try{back.focus({preventScroll:true})}catch(e){}}
+  C3X.fan=function(){if(sel!==fan){sel=fan;paintUI()}open()};
+
+  $('fcp').addEventListener('click',function(){fi.click()});
+  fi.addEventListener('change',function(){pick(fi.files&&fi.files[0]);fi.value=''});
+  zm.addEventListener('input',function(){zoom(+zm.value)});
+  nm.addEventListener('input',text);no.addEventListener('input',text);
+  [nm,no].forEach(function(i){i.addEventListener('keydown',function(e){if(e.key==='Enter')i.blur()})});
+  dlg.querySelector('[data-fin]').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&setFin(b.getAttribute('data-v')))deco()});
+  $('fcx').addEventListener('click',function(){close()});$('fco').addEventListener('click',function(){close()});
+  $('fcg').addEventListener('click',function(){close(C3X.dl)});
+  $('c3ed').addEventListener('click',open);
+  window.addEventListener('hashchange',function(){close()});
+
+  // move with one finger or the mouse, zoom with two fingers or the wheel
+  function two(){var k=Object.keys(pts);return k.length>1?Math.hypot(pts[k[0]].x-pts[k[1]].x,pts[k[0]].y-pts[k[1]].y):0}
+  cv.addEventListener('pointerdown',function(e){if(e.button)return;if(!FAN.im){return}pts[e.pointerId]={x:e.clientX,y:e.clientY};pin=two();try{cv.setPointerCapture(e.pointerId)}catch(x){}});
+  cv.addEventListener('pointermove',function(e){var p=pts[e.pointerId];if(!p)return;var n=Object.keys(pts).length,k=W*FZ/cv.getBoundingClientRect().width/Math.min(n,2);FAN.x+=(e.clientX-p.x)*k;FAN.y+=(e.clientY-p.y)*k;p.x=e.clientX;p.y=e.clientY;
+    var d=two();if(d&&pin)zoom(FAN.z*d/pin);pin=d;limit();paint()});
+  function up(e){delete pts[e.pointerId];pin=two()}
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('click',function(){if(!FAN.im)fi.click()});
+  cv.addEventListener('wheel',function(e){if(!FAN.im)return;e.preventDefault();zoom(FAN.z*Math.exp(-e.deltaY*.0015))},{passive:false});
+  cv.addEventListener('keydown',function(e){var m={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];
+    if(!FAN.im){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}return}
+    if(m){e.preventDefault();FAN.x+=m[0];FAN.y+=m[1];limit();paint()}else if(e.key==='+'||e.key==='=')zoom(FAN.z*1.1);else if(e.key==='-')zoom(FAN.z/1.1)});
+  window.addEventListener('keydown',function(e){if(dlg.hidden)return;
+    if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close()}
+    else if(e.key==='Tab'){var f=[].filter.call(dlg.querySelectorAll('button,input:not([type=file]),canvas[tabindex]'),function(b){return !b.disabled&&b.offsetParent}),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}},true);
+  ready();
+  })();
 
   // ---------- download: photo of the front or back, or a 5-second video (24/12/2026) ----------
   // Everything is made in the fan's browser from the same 3D card. The video needs WebCodecs (Chrome 94+, Safari 16.4+, Firefox 130+).
@@ -4624,20 +4758,20 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
           if(my===job){note('');say('Trình duyệt này chưa tạo được video. Bạn vẫn tải được ảnh mặt trước và mặt sau.',"This browser can't make the video. You can still get the front and back photos.")}
           return 0})})
       .then(function(b){if(my!==job||b===0||b===undefined)return;if(!b)throw new Error('empty');
-        var n='the-dinh-bac-'+sel.k+(e.fx?'-'+e.fx.k:'')+(m==='v'?'.mp4':m==='b'?'-mat-sau.jpg':'.jpg');
+        var n=(sel.fan?'the-fan-db7':'the-dinh-bac-'+sel.k)+(e.fx?'-'+e.fx.k:'')+(m==='v'?'.mp4':m==='b'?'-mat-sau.jpg':'.jpg');
         file=new File([b],n,{type:b.type});url=URL.createObjectURL(b);note('');
         if(m==='v'){vd.src=url;vd.hidden=false;var q=vd.play();if(q)q.catch(function(){vd.controls=true})}else{im.src=url;im.alt=T2(sel.t);im.hidden=false}
         var sh=canShare(file);bs.hidden=!sh;bd.classList.toggle('m',!sh);bs.disabled=bd.disabled=false;
         if(touch&&m!=='v')say('Nếu không lưu được, nhấn giữ vào ảnh để lưu.',"If saving doesn't work, press and hold the picture.")})
       .catch(function(){if(my!==job)return;note('');say(m==='v'?'Chưa tạo được video. Hãy thử lại, hoặc tải ảnh.':'Chưa tạo được ảnh. Hãy thử lại.',m==='v'?"The video couldn't be made. Try again, or get the photo.":"The photo couldn't be made. Please try again.")})})}
   function marks(){[].forEach.call($('cdt').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===mode)});finUI()}
-  function open(){if(sel.wait||!R3)return;swap=null;back=document.activeElement;busy=true;if(raf){cancelAnimationFrame(raf);raf=0}
+  function open(){if(sel.wait||!R3)return;if(sel.fan&&!FAN.im){C3X.fan();return}swap=null;tok++;back=document.activeElement;busy=true;if(raf){cancelAnimationFrame(raf);raf=0}
     mode=Math.cos(S.y)<0?'b':'f';$('cda').hidden=!inApp;bs.hidden=true;dlg.hidden=false;$('cdx').focus({preventScroll:true});make()}
   function close(){if(dlg.hidden)return;dlg.hidden=true;job++;drop();
     // give the card on screen its own size and state back
     run=run.then(function(){if(!dlg.hidden)return;if(R3.sharp)R3.sharp(false);return put(sel).then(function(A){if(!dlg.hidden)return;safeLoad(sel,A);thumb(ED.indexOf(sel));busy=false;last=0;wake()})});
     if(back&&back.focus)try{back.focus({preventScroll:true})}catch(e){}}
-  $('c3dl').addEventListener('click',open);$('cdx').addEventListener('click',close);
+  C3X.dl=open;$('c3dl').addEventListener('click',open);$('cdx').addEventListener('click',close);
   dlg.addEventListener('click',function(e){if(e.target===dlg)close()});
   window.addEventListener('hashchange',close);
   $('cdt').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.getAttribute('data-v')!==mode){mode=b.getAttribute('data-v');make()}});
@@ -4860,14 +4994,15 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
       if(from!==null&&location.hash===from&&(leaving||!dlg.hidden))STAY=true;
       leaving=false;from=null;if(!dlg.hidden)hide()});
     // on window, so it runs before the poster maker's own handler and leaves the keys to it when it is on top
-    window.addEventListener('keydown',function(e){if(dlg.hidden||!$('psd').hidden||!$('cdd').hidden)return;
+    window.addEventListener('keydown',function(e){if(dlg.hidden||!$('psd').hidden||!$('cdd').hidden||!$('fcd').hidden)return;
       if(e.key==='Escape'){e.stopPropagation();close()}
       else if(e.key==='Tab'){var f=[].filter.call(dlg.querySelectorAll('button,a[href],video,[tabindex="0"]'),function(b){return b.offsetParent}),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}},true);
     if(location.hash===hash)setTimeout(show,0);
     return open}
 
-  (function(){var open=screen($('c3d'),$('c3x'),'#card');
-    document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-cardopen]'))open()})})();
+  (function(){var want=location.hash==='#fan';if(want)history.replaceState(null,'','#card'); // direct link: ndb7.space/#fan
+    var open=screen($('c3d'),$('c3x'),'#card');if(want&&C3X.fan)setTimeout(C3X.fan,0);
+    document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cardopen]');if(!b)return;open();if(b.getAttribute('data-cardopen')==='fan'&&C3X.fan)C3X.fan()})})();
 
   /* GOAL VIDEOS. One entry per clip; "game" clips play one after the other in this order.
      Every file stays under 25 MB (GitHub's upload limit). mb = size shown before anything is loaded. */
