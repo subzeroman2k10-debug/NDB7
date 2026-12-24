@@ -4702,7 +4702,8 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
   function photo(e,A,side){var k,c;
     if(R3.css){k=scene(e,EW,EH);c=k.getContext('2d');c.save();c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=60;c.shadowOffsetY=24;
       c.drawImage(side==='b'?lay(870,function(q){rr(q,0,0,W,H,56);q.clip();dBack(q,e,A)},e,A):flat(870,e,A),105,300);c.restore();return k}
-    k=scene(e,EW,EH);var s={x:.05,y:side==='b'?Math.PI+.17:-.17,lx:side==='b'?.2:-.2,ly:.1,t:4,b:9,ex:[EW,EH]};
+    k=scene(e,EW,EH);var s={x:0,y:side==='b'?Math.PI:0,lx:side==='b'?.12:-.2, // straight on, so the photo can be printed too
+      ly:.1,t:4,b:9,ex:[EW,EH]};
     R3.draw(s);k.getContext('2d').drawImage(R3.cv,0,0);return k}
 
   // print sheet: 15 x 10 cm photo paper at 600 dpi with the front and back at real card size (6.3 x 8.82 cm), 1.4 mm bleed and cutting marks
