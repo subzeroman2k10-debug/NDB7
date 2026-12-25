@@ -4251,16 +4251,16 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
    {k:'fan',fan:1,no:'',c:['#e02a35','#7d0c14','#2c0508'],g:'rgba(255,170,80,.34)',pl:[0,0,1000],
     t:['Thẻ của bạn','Your card'],s:['Thẻ của bạn','Your card'],w:['Thẻ Fan ĐB7','ĐB7 Fan card'],
     p:['Chọn ảnh của bạn, viết tên và số áo, chọn chất liệu rồi tải thẻ về. Ảnh ở lại trong máy của bạn.','Choose your photo, add a name and number, pick a finish and get your card. The photo stays on your device.']},
-   // AYE cards: pictures only, front and back, see AYE below. They hold no facts and no photo.
+   // AYE cards: pictures only, front (with his photo) and back, see AYE below. They hold no facts.
    {k:'dia',aye:1,c:['#5d78c8','#1a2a63','#040817'],g:'rgba(150,185,255,.40)',r:[[.16,.17,.21],[.62,.65,.74],[1,1,1]],
     t:['AYE · Kim cương','AYE · Diamond'],s:['AYE Kim cương','AYE Diamond'],w:['Thẻ đặc biệt','Special card'],
-    p:['Chữ AYE nạm kín kim cương, bên dưới một sợi dây chuyền. Nghiêng thẻ để từng viên đá lóe sáng, chạm để xem mặt sau.','AYE paved in diamonds under a diamond necklace. Tilt the card and the stones flash one by one. Tap to see the back.']},
+    p:['Đình Bắc trong khung trái tim kim cương, bên dưới là chữ AYE. Nghiêng thẻ để từng viên đá lóe sáng, chạm để xem mặt sau.','Đình Bắc in a heart of diamonds, with AYE underneath. Tilt the card and the stones flash one by one. Tap to see the back.']},
    {k:'heart',aye:1,c:['#ff8fb8','#b52a63','#3a0620'],g:'rgba(255,140,190,.44)',r:[[.34,.12,.10],[.88,.52,.44],[1,.90,.84]],
     t:['AYE · Trái tim pha lê','AYE · Crystal heart'],s:['AYE Trái tim','AYE Heart'],w:['Thẻ đặc biệt','Special card'],
-    p:['Trái tim pha lê hồng trên nền lụa, viền ngọc trai và đá quý. Mặt sau là hai trái tim cạnh nhau.','A pink crystal heart on satin, with pearls and gemstones all around. Two hearts sit side by side on the back.']},
+    p:['Đình Bắc giữa khung trái tim pha lê và ngọc trai trên nền lụa hồng. Mặt sau là một trái tim pha lê lớn.','Đình Bắc in a heart of crystals and pearls on pink satin. A big crystal heart fills the back.']},
    {k:'sky',aye:1,deep:1,c:['#9a6bff','#4a1f8c','#0b0526'],g:'rgba(190,140,255,.42)',r:[[.20,.17,.32],[.60,.56,.80],[.96,.95,1]],
     t:['AYE · Trời sao','AYE · Starry sky'],s:['AYE Trời sao','AYE Starry sky'],w:['Thẻ đặc biệt','Special card'],
-    p:['Chữ AYE ghép từ ngàn vì sao, soi bóng xuống mặt hồ. Nghiêng thẻ để thấy bầu trời sâu phía sau, chạm để xem vầng trăng.','AYE written in thousands of stars above a still lake. Tilt the card to look deep into the sky. Tap to see the moon.']},
+    p:['Đình Bắc dưới ánh trăng, giữa trái tim ghép từ những vì sao. Nghiêng thẻ để thấy bầu trời sâu phía sau, chạm để xem mặt hồ.','Đình Bắc in the moonlight, inside a heart of stars. Tilt the card to look deep into the sky. Tap to see the lake.']},
    {k:'sea',art:'drum',no:'7',c:['#f04a2c','#a3141a','#3a0608'],g:'rgba(255,120,60,.34)',src:'img/card-sea.webp',pl:[62,330,850],nat:1,
     t:['Vàng SEA Games 33','SEA Games 33 gold'],s:['Huy chương vàng','Gold medal'],w:['03–18/12/2025 · Bangkok, Thái Lan','3–18 Dec 2025 · Bangkok, Thailand'],
     n:[['4',['trận','apps']],['3',['bàn','goals']],['8.00',['điểm TB','avg rating']]],h:6,go:'international',
@@ -4568,12 +4568,12 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
   function img(u){return IM[u]||(IM[u]=new Promise(function(ok){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){ok(null)};i.src=u}))}
   var BLANK=document.createElement('canvas');BLANK.width=BLANK.height=2;
   /* AYE CARDS (24/12/2026). Each side is one picture, plus the same picture with the light further left (0) and right (1): the card blends them as it turns.
-     deep:1 = the frame and the shining letters are their own layers (frame = PNG-like transparency, letters = light on black), so the sky lies behind them.
-     aye-<key>-t.webp is the small card in the list. */
-  function ayeSet(e){var n={},b='img/aye-'+e.k+'-';(e.deep?['f','b','fw','bw','fr','fr0','fr1']:['f','f0','f1','b','b0','b1']).forEach(function(k){n[k]=b+k+'.webp'});return n}
+     deep:1 = the frame, the shining letters and his photo (p) are their own layers (letters = light on black, the others see-through), so the sky lies behind them.
+     aye2-<key>-t.webp is the small card in the list. */
+  function ayeSet(e){var n={},b='img/aye2-'+e.k+'-';(e.deep?['f','b','fw','bw','p','fr','fr0','fr1']:['f','f0','f1','b','b0','b1']).forEach(function(k){n[k]=b+k+'.webp'});return n}
   function ayeLoad(e){var n=ayeSet(e),k=Object.keys(n);return Promise.all(k.map(function(x){return img(n[x])})).then(function(l){var o={};k.forEach(function(x,i){o[x]=l[i]||BLANK});return o})}
   function dAye(c,e,A,side){var i=A[side];c.fillStyle=e.c[2];c.fillRect(0,0,W,H);c.imageSmoothingQuality='high';if(!i)return;c.drawImage(i,0,0,W,H);
-    if(e.deep){c.globalCompositeOperation='screen';c.drawImage(A[side+'w'],0,0,W,H);c.globalCompositeOperation='source-over';c.drawImage(A.fr,0,0,W,H)}}
+    if(e.deep){c.globalCompositeOperation='screen';c.drawImage(A[side+'w'],0,0,W,H);c.globalCompositeOperation='source-over';if(side==='f')c.drawImage(A.p,0,0,W,H);c.drawImage(A.fr,0,0,W,H)}}
   function assets(e){if(e.aye)return ayeLoad(e);if(e.fan)return Promise.resolve([BLANK,null,null]);return Promise.all([e.src?img(e.src):null,e.bg?img(e.bg):null,img('img/crest-cahn.jpg')])}
 
   // ---------- drawing (card space 1000 x 1400; m=1 paints the material map: red=metal, green=height, blue=holo) ----------
@@ -4776,14 +4776,15 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
   var FTX=LIB+'uniform sampler2D fc,fm;void main(){vec4 f=texture(fc,uv);if(f.a<.004)discard;vec3 V=normalize(cam-wp);vec3 c=lit(f.rgb/f.a,texture(fm,uv).rgb/f.a,nrm(fm,uv,3.4),uv,V);o=vec4(c*f.a,f.a);}';
   var FBK=LIB+'uniform sampler2D fc,fm;void main(){float a=cardA(uv);if(a<.002)discard;vec3 V=normalize(cam-wp);vec3 fmt=texture(fm,uv).rgb;vec3 c=lit(texture(fc,uv).rgb,fmt,nrm(fm,uv,3.),uv,V);if(glit>0.)c=mix(c,flk(c,uv,V),.3*(1.-fmt.r));o=vec4(c*a,a);}';
   // AYE cards. m0: the picture, m1/m2: light from the left/right (of the frame on a deep card), wd: letters made of light, fr: frame
-  var FAY=LIB+'uniform sampler2D m0,m1,m2,wd,fr;uniform float deep;'+
+  var FAY=LIB+'uniform sampler2D m0,m1,m2,wd,fr,hm;uniform float deep,who;'+
     // small star-shaped flashes that sit on the brightest points and come and go with the angle
+    'float calm(vec2 q){return 1.-who*(1.-smoothstep(.85,1.1,length((q-vec2(.5,.405))/vec2(.20,.185))));}'+
     'vec3 spk(sampler2D M,vec2 q,float ph,vec2 n,float th,float sz){vec2 g=q*n;vec2 id=floor(g);vec3 s=vec3(0.);for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 c=id+vec2(float(i),float(j));float h=hs(c+3.7);vec2 o=c+.5+(vec2(hs(c+1.3),hs(c+5.1))-.5)*.8;vec3 k=textureLod(M,o/n,1.5).rgb;float l=dot(k,vec3(.3,.5,.2));float on=smoothstep(th,th+.22,l)*pow(.5+.5*cos(ph*(9.+8.*h)+t*(.5+.9*hs(c+8.))+h*40.),22.);if(on<.004)continue;'+
       'vec2 d=abs(g-o)*vec2(1.,1.4*n.x/n.y);float r=length(d);float ray=exp(-d.x*46./sz)*exp(-d.y*5./sz)+exp(-d.y*46./sz)*exp(-d.x*5./sz);s+=on*(ray*1.1+exp(-r*r*90./sz)*.9)*smoothstep(1.,.45,r)*mix(vec3(1.),.6+.7*rb(h*3.+ph*.5),.38);}return s;}'+
     'void main(){float a=cardA(uv);if(a<.002)discard;vec3 V=normalize(cam-wp);vec3 N=normalize(rot*vec3(0.,0.,sd));vec3 lv=transpose(rot)*V;lv.x*=sd;lv.z*=sd;float ph=N.x*1.9+N.y*1.3+lg.x*.75+lg.y*.35;'+
     'float w=sin((ph+(uv.x-uv.y)*.30)*2.3);float w0=max(-w,0.),w1=max(w,0.);vec3 c;'+
-    'if(deep<.5){c=texture(m0,uv).rgb;vec3 b=textureLod(m0,uv,.7).rgb;c+=(texture(m1,uv).rgb-b)*w0+(texture(m2,uv).rgb-b)*w1;c=max(c,0.);c+=spk(m0,uv,ph,vec2(17.,24.),.62,.9);}'+
-    'else{vec2 px=lv.xy/max(abs(lv.z),.35);px.y/=-1.4;vec2 q=(uv-.5)*.945+.5-px*.075;c=texture(m0,q).rgb;c+=spk(m0,q,ph,vec2(15.,21.),.50,.8)*.8;vec2 z=uv+px*.018;vec3 l=texture(wd,z).rgb*(.94+.14*sin(t*1.3+z.x*9.+ph*3.));c=1.-(1.-min(c,1.))*(1.-min(l,1.));c+=spk(wd,z,ph,vec2(19.,26.6),.42,1.)*.9;'+
+    'if(deep<.5){c=texture(m0,uv).rgb;vec3 b=textureLod(m0,uv,.7).rgb;c+=(texture(m1,uv).rgb-b)*w0+(texture(m2,uv).rgb-b)*w1;c=max(c,0.);c+=spk(m0,uv,ph,vec2(17.,24.),.62,.9)*calm(uv);}'+
+    'else{vec2 px=lv.xy/max(abs(lv.z),.35);px.y/=-1.4;vec2 q=(uv-.5)*.945+.5-px*.075;c=texture(m0,q).rgb;c+=spk(m0,q,ph,vec2(15.,21.),.50,.8)*.8;vec2 z=uv+px*.018;vec3 l=texture(wd,z).rgb*(.94+.14*sin(t*1.3+z.x*9.+ph*3.));c=1.-(1.-min(c,1.))*(1.-min(l,1.));c+=spk(wd,z,ph,vec2(19.,26.6),.42,1.)*.9;if(who>.5){vec4 k=texture(hm,uv+px*.034);c=mix(c,k.rgb/max(k.a,.01)*(.95+.12*w),k.a);}'+
       'vec2 e=min(uv,1.-uv)*vec2(1.,1.4);c*=.62+.38*smoothstep(.05,.15,min(e.x,e.y)+dot(px,sign(.5-uv))*.05);'+
       'vec4 f=texture(fr,uv);vec4 b=textureLod(fr,uv,.7);vec4 y=f+(texture(m1,uv)-b)*w0+(texture(m2,uv)-b)*w1;c=mix(c,max(y.rgb,0.)/max(f.a,.01),f.a);c+=spk(fr,uv,ph,vec2(17.,24.),.5,.7)*f.a;}'+
     // a thin clear coat over everything
@@ -4819,7 +4820,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     init();host.appendChild(cv);
     var cur=null,prect=[0,0,1,1],plq=null,has=false;
     function load(e,A,sealed){cur=e;has=!sealed&&!e.wait&&!!A[0];
-      if(e.aye){(e.deep?['f','b','fw','bw','fr','fr0','fr1']:['f','f0','f1','b','b0','b1']).forEach(function(k){if(AY[k]!==A[k]){tex('y'+k,A[k]);AY[k]=A[k]}});return}
+      if(e.aye){(e.deep?['f','b','fw','bw','p','fr','fr0','fr1']:['f','f0','f1','b','b0','b1']).forEach(function(k){if(AY[k]!==A[k]){tex('y'+k,A[k]);AY[k]=A[k]}});return}
       if(has){tex('bc',lay(TW,dBg,e,A,0));tex('bm',lay(TW,dBg,e,A,1));tex('fc',lay(TW,dBorder,e,A,0));tex('fm',lay(TW,dBorder,e,A,1));tex('tc',lay(TW,dText,e,A,0));tex('tm',lay(TW,dText,e,A,1));tex('pc',A[0]);
         var h=e.pl[2]*A[0].height/A[0].width;prect=[e.pl[0]/W,e.pl[1]/H,e.pl[2]/W,h/H];var x0=prect[0]-.5,x1=x0+prect[2],y0=.7-prect[1]*1.4,y1=y0-h/W;
         if(plq)gl.deleteVertexArray(plq.a);plq=buf([x0,y1,0,0,1,x1,y1,0,1,1,x0,y0,0,0,0,x1,y0,0,1,0],3,2)}
@@ -4838,7 +4839,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
       function tx(p,l){l.forEach(function(z,i){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,TX[z[1]]);gl.uniform1i(p.u(z[0]),i)})}
       function go(g,m){gl.bindVertexArray(g.a);gl.drawArrays(m==null?gl.TRIANGLE_STRIP:m,0,g.n)}
       use(PR.ed,1,0);go(G.e,gl.TRIANGLES);
-      if(cur.aye){var d=front?'f':'b',w=cur.deep;use(PR.ay,front?1:-1,front?TH:-TH);tx(PR.ay,w?[['m0','y'+d],['m1','yfr0'],['m2','yfr1'],['wd','y'+d+'w'],['fr','yfr']]:[['m0','y'+d],['m1','y'+d+'0'],['m2','y'+d+'1'],['wd','y'+d],['fr','y'+d]]);gl.uniform1f(PR.ay.u('deep'),w?1:0);go(front?G.f:G.b)}
+      if(cur.aye){var d=front?'f':'b',w=cur.deep;use(PR.ay,front?1:-1,front?TH:-TH);tx(PR.ay,w?[['m0','y'+d],['m1','yfr0'],['m2','yfr1'],['wd','y'+d+'w'],['fr','yfr'],['hm','yp']]:[['m0','y'+d],['m1','y'+d+'0'],['m2','y'+d+'1'],['wd','y'+d],['fr','y'+d],['hm','y'+d]]);gl.uniform1f(PR.ay.u('deep'),w?1:0);gl.uniform1f(PR.ay.u('who'),front?1:0);go(front?G.f:G.b)}
       else if(front&&has){use(PR.base,1,TH);tx(PR.base,[['bc','bc'],['bm','bm'],['fc','fc'],['fm','fm'],['pc','pc']]);gl.uniform4fv(PR.base.u('pr'),prect);gl.uniform1f(PR.base.u('dep'),.11);go(G.f);
         use(PR.pl,1,TH+.05);tx(PR.pl,[['pc','pc']]);gl.uniform4fv(PR.pl.u('pr'),prect);go(plq);
         use(PR.tx,1,TH+.085);tx(PR.tx,[['fc','tc'],['fm','tm']]);go(G.f)}
@@ -4875,7 +4876,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     [].forEach.call($('c3l').children,function(b,i){b.setAttribute('aria-pressed',ED[i]===sel)});
     $('c3').style.setProperty('--c3g',look(sel).g);$('c3dl').hidden=!!sel.wait;$('c3k').hidden=!!(sel.wait||sel.aye);$('cdd').classList.toggle('aye',!!sel.aye);$('c3ed').hidden=!sel.fan;$('c3flip').hidden=!!sel.fan;finUI();facts()}
   function finUI(){[].forEach.call(document.querySelectorAll('[data-fin] button,[data-deck] button'),function(b){var on=b.getAttribute('data-v')===(b.parentNode.hasAttribute('data-deck')?deck(sel):fin(sel)).k,r=b.parentNode;b.setAttribute('aria-pressed',on);if(on&&r.scrollWidth>r.clientWidth)r.scrollLeft=b.offsetLeft-r.offsetLeft-(r.clientWidth-b.offsetWidth)/2})}
-  function thumb(i){var e=ED[i],o=isOpen(e);(e.aye?img('img/aye-'+e.k+'-t.webp').then(function(p){return {f:p||BLANK,fw:BLANK,fr:BLANK}}):o?put(e):fonts.then(function(){return [null,null,null]})).then(function(A){var c=$('c3l').children[i].firstChild,f=flat(Math.min(200,Math.round(110*Math.min(2,window.devicePixelRatio||1))),look(e),A,!o);c.width=f.width;c.height=f.height;c.getContext('2d').drawImage(f,0,0)})}
+  function thumb(i){var e=ED[i],o=isOpen(e);(e.aye?img('img/aye2-'+e.k+'-t.webp').then(function(p){return {f:p||BLANK,fw:BLANK,fr:BLANK,p:BLANK}}):o?put(e):fonts.then(function(){return [null,null,null]})).then(function(A){var c=$('c3l').children[i].firstChild,f=flat(Math.min(200,Math.round(110*Math.min(2,window.devicePixelRatio||1))),look(e),A,!o);c.width=f.width;c.height=f.height;c.getContext('2d').drawImage(f,0,0)})}
   function show(e,quiet){var first=!e.wait&&!seen[e.k],my=++tok;sel=e;
     if(first){seen[e.k]=1;store('db-c3',Object.keys(seen).join(','))}if(!e.wait&&!e.fan)store('db-c3s',e.k);paintUI();
     put(e).then(function(A){if(my!==tok||!R3)return;
@@ -4887,7 +4888,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
   function redraw(){var my=tok;put(sel).then(function(A){if(R3&&my===tok&&!swap){safeLoad(sel,A);wake()}});ED.forEach(function(e,i){thumb(i)});facts()}
 
   $('c3t').innerHTML=ED.map(function(e){return '<div class="c3p"><div class="w">'+A(e.w[0],e.w[1])+'</div><h2>'+A(e.t[0],e.t[1])+'</h2>'+(e.n?'<div class="c3n">'+e.n.map(function(x){return '<span><b>'+x[0]+'</b>'+A(x[1][0],x[1][1])+'</span>'}).join('')+'</div>':'')+
-    '<p>'+(e.p?A(e.p[0],e.p[1]):HINFO[e.h][1])+'</p>'+(e.own?'<div class="cr">'+A('Ảnh: Thang Nguyen','Photo: Thang Nguyen')+'</div>':'')+'<div class="c3a">'+(e.fan?'<button type="button" class="c3go" data-cardopen="fan">'+A('Chỉnh ảnh, tên và số','Edit photo, name and number')+'</button>':e.aye?'':'<a class="c3go" href="#'+e.go+'">'+A('Xem thêm →','See more →')+'</a>'+(e.wait?'':'<button type="button" class="c3go" data-ps="'+(e.k==='base'?'s:club-goals':'e:'+e.k)+'">'+A('Tạo poster','Make a poster')+'</button>')+'')+'</div></div>'}).join('');
+    '<p>'+(e.p?A(e.p[0],e.p[1]):HINFO[e.h][1])+'</p>'+(e.own?'<div class="cr">'+A('Ảnh: Thang Nguyen','Photo: Thang Nguyen')+'</div>':e.aye?'<div class="cr">'+A('Ảnh: Đình Bắc đăng','Photo: posted by Đình Bắc')+'</div>':'')+'<div class="c3a">'+(e.fan?'<button type="button" class="c3go" data-cardopen="fan">'+A('Chỉnh ảnh, tên và số','Edit photo, name and number')+'</button>':e.aye?'':'<a class="c3go" href="#'+e.go+'">'+A('Xem thêm →','See more →')+'</a>'+(e.wait?'':'<button type="button" class="c3go" data-ps="'+(e.k==='base'?'s:club-goals':'e:'+e.k)+'">'+A('Tạo poster','Make a poster')+'</button>')+'')+'</div></div>'}).join('');
   $('c3l').innerHTML=ED.map(function(e){return '<button type="button"><canvas width="100" height="140" aria-hidden="true"></canvas><span>'+A(e.s[0],e.s[1])+'</span></button>'}).join('');
   [].forEach.call($('c3l').children,function(b,i){b.addEventListener('click',function(){if(ED[i].fan){if(FAN.im&&sel!==ED[i])show(ED[i]);else C3X.fan();return}if(ED[i]===sel){flip();return}show(ED[i]);if(innerWidth<=900){var r=host.getBoundingClientRect();if(r.top<20||r.bottom>innerHeight)$('c3').scrollIntoView({behavior:MONO?'auto':'smooth',block:'start'})}})});
   $('c3flip').addEventListener('click',function(){flip()});
