@@ -4261,6 +4261,19 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
    {k:'sky',aye:1,deep:1,c:['#9a6bff','#4a1f8c','#0b0526'],g:'rgba(190,140,255,.42)',r:[[.20,.17,.32],[.60,.56,.80],[.96,.95,1]],
     t:['AYE · Trời sao','AYE · Starry sky'],s:['AYE Trời sao','AYE Starry sky'],w:['Thẻ đặc biệt','Special card'],
     p:['Đình Bắc dưới ánh trăng, giữa trái tim ghép từ những vì sao. Nghiêng thẻ để thấy bầu trời sâu phía sau, chạm để xem mặt hồ.','Đình Bắc in the moonlight, inside a heart of stars. Tilt the card to look deep into the sky. Tap to see the lake.']},
+   // CANDY CARDS "Ca làm kẹo": pictures in layers, see CANDY CARDS below. The texts on them are jokes, not facts.
+   {k:'nv',aye:1,cdy:['f','k','p','o','g','b'],mv:[0,.012,.024],z:1,coat:[.26,.03],c:['#ff8fb4','#8fc2ee','#b6d8f7'],g:'rgba(255,150,190,.40)',r:[[.42,.50,.60],[.74,.82,.92],[1,1,1]],
+    t:['Nhân viên của tháng','Employee of the month'],s:['Nhân viên','Employee'],w:['Ca làm kẹo · 1/4','Candy shift · 1/4'],
+    p:['Thẻ nhân viên số 112 của Xưởng kẹo ĐB7, nằm trong bao nhựa trong. Mặt sau là thẻ chấm công, đóng dấu "Quá ngọt".','Staff badge no. 112 from the ĐB7 candy factory, in a clear plastic sleeve. The back is the time card, stamped "Too sweet".']},
+   {k:'nt',aye:1,cdy:['f','k','p','o','g','b','bo'],mv:[-.055,.012,.026],z:.94,coat:[.10,.10],c:['#ffd93d','#ff7fae','#1c1530'],g:'rgba(255,200,60,.40)',r:[[.55,.50,.55],[.90,.88,.90],[1,1,1]],
+    t:['Giờ nghỉ trưa','Lunch break'],s:['Nghỉ trưa','Lunch break'],w:['Ca làm kẹo · 2/4','Candy shift · 2/4'],
+    p:['Một trang truyện tranh: Đình Bắc suy nghĩ rất nghiêm túc, về kẹo. Mặt sau: hết kẹo rồi!','A page from a comic: Đình Bắc thinking very hard, about candy. On the back: no candy left!']},
+   {k:'vk',aye:1,cdy:['f','f0','f1','k','p','o','g','b','b0','b1','bo'],foil:1,mv:[-.05,.012,.026],z:.94,coat:[.12,.12],c:['#ff5fa2','#a02a7a','#3a0a2a'],g:'rgba(255,110,180,.46)',r:[[.42,.10,.26],[.95,.45,.68],[1,.86,.94]],
+    t:['Viên kẹo ngọt nhất','The sweetest candy'],s:['Kẹo ngọt','Sweetest'],w:['Ca làm kẹo · 3/4','Candy shift · 3/4'],
+    p:['Tấm thẻ là giấy gói kẹo, viên kẹo là anh ấy. Nghiêng thẻ để giấy bạc hồng lấp lánh, chạm để xem giấy bạc tím.','The card is the wrapper and he is the candy. Tilt it and the pink foil sparkles. Tap to see the purple foil.']},
+   {k:'gt',aye:1,cdy:['f','k','p','o','g','b','bo'],mv:[-.055,0,.03],z:.94,bz:1,coat:[.07,.06],c:['#ff7fae','#b98247','#5a3a1c'],g:'rgba(255,140,170,.40)',r:[[.40,.27,.15],[.76,.56,.35],[.94,.80,.60]],
+    t:['Giao tận tim','Straight to your heart'],s:['Giao tận tim','To your heart'],w:['Ca làm kẹo · 4/4','Candy shift · 4/4'],
+    p:['Đình Bắc xé thùng bước ra, ôm theo hộp kẹo có trái tim. Mặt sau là phiếu giao hàng gửi đến trái tim bạn.','Đình Bắc bursts out of the box with candy for you. The back is a delivery label addressed to your heart.']},
    {k:'sea',art:'drum',no:'7',c:['#f04a2c','#a3141a','#3a0608'],g:'rgba(255,120,60,.34)',src:'img/card-sea.webp',pl:[62,330,850],nat:1,
     t:['Vàng SEA Games 33','SEA Games 33 gold'],s:['Huy chương vàng','Gold medal'],w:['03–18/12/2025 · Bangkok, Thái Lan','3–18 Dec 2025 · Bangkok, Thailand'],
     n:[['4',['trận','apps']],['3',['bàn','goals']],['8.00',['điểm TB','avg rating']]],h:6,go:'international',
@@ -4560,7 +4573,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
 
   var REAL=ED.filter(function(e){return !e.wait&&!e.fan&&!e.aye}),seen={};
   try{(store('db-c3')||'').split(',').forEach(function(k){if(k)seen[k]=1})}catch(e){}
-  seen.base=seen.fan=seen.dia=seen.heart=seen.sky=1;
+  seen.base=seen.fan=1;ED.forEach(function(e){if(e.aye)seen[e.k]=1});
   // what the fan chose: photo (canvas), zoom, offset from the middle in card units, name, number
   var FAN={im:null,z:1,x:0,y:0,name:'',no:'12'},FH=1180,FZ=.93;
   function isOpen(e){return !e.wait&&!!seen[e.k]}
@@ -4570,9 +4583,16 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
   /* AYE CARDS (24/12/2026). Each side is one picture, plus the same picture with the light further left (0) and right (1): the card blends them as it turns.
      deep:1 = the frame, the shining letters and his photo (p) are their own layers (letters = light on black, the others see-through), so the sky lies behind them.
      aye2-<key>-t.webp is the small card in the list. */
-  function ayeSet(e){var n={},b='img/aye2-'+e.k+'-';(e.deep?['f','b','fw','bw','p','fr','fr0','fr1']:['f','f0','f1','b','b0','b1']).forEach(function(k){n[k]=b+k+'.webp'});return n}
+  /* CANDY CARDS (25/12/2026). img/keo-<key>-*.webp, layers from back to front: f background (f0/f1 = foil lit from the left/right), k candies behind him, p his photo, o words and candies in front;
+     b/b0/b1 and bo = the back. g = where the candies shine (red: in k, green: in o, blue: in bo). In ED: mv = how far f, k and p move when the card tilts, z = part of f that shows, coat = shine of the front and the back, bz = the back's background shows whole and stays still. */
+  function ayePre(e){return 'img/'+(e.cdy?'keo-':'aye2-')+e.k+'-'}
+  function ayeKeys(e){return e.cdy?CDK:e.deep?['f','b','fw','bw','p','fr','fr0','fr1']:['f','f0','f1','b','b0','b1']}
+  var CDK=['f','f0','f1','k','p','o','g','b','b0','b1','bo'];
+  function ayeSet(e){var n={},b=ayePre(e);(e.cdy||ayeKeys(e)).forEach(function(k){n[k]=b+k+'.webp'});return n}
   function ayeLoad(e){var n=ayeSet(e),k=Object.keys(n);return Promise.all(k.map(function(x){return img(n[x])})).then(function(l){var o={};k.forEach(function(x,i){o[x]=l[i]||BLANK});return o})}
-  function dAye(c,e,A,side){var i=A[side];c.fillStyle=e.c[2];c.fillRect(0,0,W,H);c.imageSmoothingQuality='high';if(!i)return;c.drawImage(i,0,0,W,H);
+  function dAye(c,e,A,side){var i=A[side];c.fillStyle=e.c[2];c.fillRect(0,0,W,H);c.imageSmoothingQuality='high';if(!i)return;
+    if(e.cdy&&!A.small){var z=side==='f'||!e.bz&&A.bo?e.z:1,w=i.width,h=i.height;c.drawImage(i,w*(1-z)/2,h*(1-z)/2,w*z,h*z,0,0,W,H);(side==='f'?['k','p','o']:['bo']).forEach(function(n){if(A[n])c.drawImage(A[n],0,0,W,H)});return}
+    c.drawImage(i,0,0,W,H);
     if(e.deep){c.globalCompositeOperation='screen';c.drawImage(A[side+'w'],0,0,W,H);c.globalCompositeOperation='source-over';if(side==='f')c.drawImage(A.p,0,0,W,H);c.drawImage(A.fr,0,0,W,H)}}
   function assets(e){if(e.aye)return ayeLoad(e);if(e.fan)return Promise.resolve([BLANK,null,null]);return Promise.all([e.src?img(e.src):null,e.bg?img(e.bg):null,img('img/crest-cahn.jpg')])}
 
@@ -4789,6 +4809,22 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
       'vec4 f=texture(fr,uv);vec4 b=textureLod(fr,uv,.7);vec4 y=f+(texture(m1,uv)-b)*w0+(texture(m2,uv)-b)*w1;c=mix(c,max(y.rgb,0.)/max(f.a,.01),f.a);c+=spk(fr,uv,ph,vec2(17.,24.),.5,.7)*f.a;}'+
     // a thin clear coat over everything
     'vec3 R=reflect(-V,N);float s=R.x*.9+R.y*.55+(uv.x-.5)*.5-(uv.y-.5)*.28;c+=vec3(1.,.97,1.)*(.10*(1.-smoothstep(0.,.13,abs(s-lg.x*.8-.42)))+.05*(1.-smoothstep(0.,.04,abs(s-lg.x*.8-.64))));o=vec4(min(c,1.)*a,a);}';
+  // candy cards. m0: background, m1/m2: its foil lit from the left/right, k/p/o: the layers above it, g: where candies shine
+  var FCY=LIB+'uniform sampler2D m0,m1,m2,k,p,o1,g;uniform vec3 mv;uniform float zm,foil,coat,who;'+
+    'vec3 star(sampler2D M,vec3 ch,vec2 q,float ph,vec2 n,float th,float sz){vec2 u=q*n;vec2 id=floor(u);vec3 s=vec3(0.);for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 c=id+vec2(float(i),float(j));float h=hs(c+3.7);vec2 z=c+.5+(vec2(hs(c+1.3),hs(c+5.1))-.5)*.8;float l=dot(textureLod(M,z/n,1.).rgb,ch);float on=smoothstep(th,th+.2,l)*pow(.5+.5*cos(ph*(9.+8.*h)+t*(.5+.9*hs(c+8.))+h*40.),18.);if(on<.004)continue;'+
+      'vec2 d=abs(u-z)*vec2(1.,1.4*n.x/n.y);float r=length(d);float ray=exp(-d.x*46./sz)*exp(-d.y*5./sz)+exp(-d.y*46./sz)*exp(-d.x*5./sz);s+=on*(ray*1.1+exp(-r*r*90./sz)*.9)*smoothstep(1.,.45,r);}return s;}'+
+    'vec3 over(vec3 c,vec4 l){return c*(1.-l.a)+l.rgb;}'+
+    // a soft light that runs over the candies as the card turns
+    'float run(vec2 q,float ph){float s=fract((q.x+q.y*.6)*1.1+ph*.8)-.5;return exp(-s*s*60.);}'+
+    'void main(){float a=cardA(uv);if(a<.002)discard;vec3 V=normalize(cam-wp);vec3 N=normalize(rot*vec3(0.,0.,sd));vec3 lv=transpose(rot)*V;lv.x*=sd;lv.z*=sd;float ph=N.x*1.9+N.y*1.3+lg.x*.75+lg.y*.35;'+
+    'vec2 px=lv.xy/max(abs(lv.z),.35);px.y/=-1.4;vec2 q=(uv-.5)*zm+.5+px*mv.x;vec3 c=texture(m0,q).rgb;'+
+    'if(foil>.5){float w=sin((ph+(uv.x-uv.y)*.30)*2.3);vec3 b=textureLod(m0,q,.7).rgb;c+=((texture(m1,q).rgb-b)*max(-w,0.)+(texture(m2,q).rgb-b)*max(w,0.))*.9;c=max(c,0.);float l=dot(c,vec3(.3,.5,.2));c=mix(c,c*(.55+.9*rb(l*.9+ph*1.1+uv.x*.5+uv.y*.3)),.34);'+
+      'float cl=who>.5?smoothstep(.8,1.3,length((uv-vec2(.5,.45))/vec2(.32,.34))):1.;c+=star(m0,vec3(.3,.5,.2),q,ph,vec2(15.,21.),.55,.9)*cl;}'+
+    'if(who>.5){vec2 z=uv+px*mv.y;vec4 l=texture(k,z);float m=texture(g,z).r;c=over(c,l)+m*run(z,ph)*.38*l.a;c+=star(g,vec3(1.,0.,0.),z,ph,vec2(16.,22.4),.5,.9);c=over(c,texture(p,uv+px*mv.z));'+
+      'l=texture(o1,uv);m=texture(g,uv).g;c=over(c,l)+m*run(uv,ph+.3)*.38*l.a;c+=star(g,vec3(0.,1.,0.),uv,ph,vec2(16.,22.4),.5,.9);}'+
+    'else{vec2 z=uv+px*mv.y;vec4 l=texture(o1,z);float m=texture(g,z).b;c=over(c,l)+m*run(z,ph)*.34*l.a;c+=star(g,vec3(0.,0.,1.),z,ph,vec2(16.,22.4),.5,.9);}'+
+    // the clear coat: strong on the plastic sleeve, faint on cardboard and paper
+    'vec3 R=reflect(-V,N);float s=R.x*.9+R.y*.55+(uv.x-.5)*.5-(uv.y-.5)*.28;c+=coat*(1.-smoothstep(0.,.13,abs(s-lg.x*.8-.42)))+coat*.6*(1.-smoothstep(0.,.04,abs(s-lg.x*.8-.64)));o=vec4(min(c,1.)*a,a);}';
   var FED=LIB+'void main(){vec3 V=normalize(cam-wp);vec3 N=normalize(rot*vec3(uv,0.));if(dot(N,V)<0.)discard;float e=env(reflect(-V,N));o=vec4(gold(e*.9+.08),1.);}';
   var VP='#version 300 es\nin vec4 s;uniform mat4 vp;uniform float bt,t,px;out float al;out float w;void main(){vec3 p;float sz;w=s.w;if(s.w<.72){float k=bt*(.75+s.x*.5);vec3 d=normalize(vec3(s.x*2.-1.,s.y*2.-.7,s.z*2.-1.));float v=.5+1.3*s.w;p=d*(.25+v*(1.-exp(-2.6*k))*.95);p.y-=.32*k*k;al=bt>4.?0.:smoothstep(2.6,.4,k)*(.55+.45*sin(t*14.+s.x*40.));sz=4.+9.*s.z;}'+
     'else{float k=fract(t*.035*(.6+s.x)+s.y);p=vec3((s.x-.5)*1.9+sin(t*.4+s.z*20.)*.08,k*2.1-1.05,(s.z-.5)*1.);al=.5*sin(k*3.1416)*(.6+.4*sin(t*2.+s.x*50.));sz=2.5+4.*s.z;}gl_Position=vp*vec4(p,1.);gl_PointSize=sz*px/gl_Position.w;}';
@@ -4809,7 +4845,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
       var an=gl.getExtension('EXT_texture_filter_anisotropic');if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,8)}
     var TH=.012;
     function init(){TX={};AY={};
-      PR={base:prog(VS,FBASE),pl:prog(VS,FPL),tx:prog(VS,FTX),bk:prog(VS,FBK),ay:prog(VS,FAY),ed:prog(VS,FED),pt:prog(VP,FP)};
+      PR={base:prog(VS,FBASE),pl:prog(VS,FPL),tx:prog(VS,FTX),bk:prog(VS,FBK),ay:prog(VS,FAY),cy:prog(VS,FCY),ed:prog(VS,FED),pt:prog(VP,FP)};
       var q=function(s){return [-.5,-.7,0,s?1:0,1,.5,-.7,0,s?0:1,1,-.5,.7,0,s?1:0,0,.5,.7,0,s?0:1,0]};
       G={f:buf(q(0),3,2),b:buf(q(1),3,2)};
       var ed=[],r=.056,pts=[],i,j;[[.5-r,.7-r,0],[-.5+r,.7-r,1],[-.5+r,-.7+r,2],[.5-r,-.7+r,3]].forEach(function(k){for(i=0;i<=8;i++){var a=(k[2]+i/8)*TAU/4;pts.push([k[0]+Math.cos(a)*r,k[1]+Math.sin(a)*r,Math.cos(a),Math.sin(a)])}});
@@ -4820,7 +4856,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     init();host.appendChild(cv);
     var cur=null,prect=[0,0,1,1],plq=null,has=false;
     function load(e,A,sealed){cur=e;has=!sealed&&!e.wait&&!!A[0];
-      if(e.aye){(e.deep?['f','b','fw','bw','p','fr','fr0','fr1']:['f','f0','f1','b','b0','b1']).forEach(function(k){if(AY[k]!==A[k]){tex('y'+k,A[k]);AY[k]=A[k]}});return}
+      if(e.aye){ayeKeys(e).forEach(function(k){var a=A[k]||BLANK;if(AY[k]!==a){tex('y'+k,a);AY[k]=a}});return}
       if(has){tex('bc',lay(TW,dBg,e,A,0));tex('bm',lay(TW,dBg,e,A,1));tex('fc',lay(TW,dBorder,e,A,0));tex('fm',lay(TW,dBorder,e,A,1));tex('tc',lay(TW,dText,e,A,0));tex('tm',lay(TW,dText,e,A,1));tex('pc',A[0]);
         var h=e.pl[2]*A[0].height/A[0].width;prect=[e.pl[0]/W,e.pl[1]/H,e.pl[2]/W,h/H];var x0=prect[0]-.5,x1=x0+prect[2],y0=.7-prect[1]*1.4,y1=y0-h/W;
         if(plq)gl.deleteVertexArray(plq.a);plq=buf([x0,y1,0,0,1,x1,y1,0,1,1,x0,y0,0,0,0,x1,y0,0,1,0],3,2)}
@@ -4839,7 +4875,9 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
       function tx(p,l){l.forEach(function(z,i){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,TX[z[1]]);gl.uniform1i(p.u(z[0]),i)})}
       function go(g,m){gl.bindVertexArray(g.a);gl.drawArrays(m==null?gl.TRIANGLE_STRIP:m,0,g.n)}
       use(PR.ed,1,0);go(G.e,gl.TRIANGLES);
-      if(cur.aye){var d=front?'f':'b',w=cur.deep;use(PR.ay,front?1:-1,front?TH:-TH);tx(PR.ay,w?[['m0','y'+d],['m1','yfr0'],['m2','yfr1'],['wd','y'+d+'w'],['fr','yfr'],['hm','yp']]:[['m0','y'+d],['m1','y'+d+'0'],['m2','y'+d+'1'],['wd','y'+d],['fr','y'+d],['hm','y'+d]]);gl.uniform1f(PR.ay.u('deep'),w?1:0);gl.uniform1f(PR.ay.u('who'),front?1:0);go(front?G.f:G.b)}
+      if(cur.cdy){var cf=front?1:0,cp=PR.cy;use(cp,front?1:-1,front?TH:-TH);tx(cp,front?[['m0','yf'],['m1','yf0'],['m2','yf1'],['k','yk'],['p','yp'],['o1','yo'],['g','yg']]:[['m0','yb'],['m1','yb0'],['m2','yb1'],['k','yk'],['p','yp'],['o1','ybo'],['g','yg']]);
+        var dp=front||(cur.cdy.indexOf('bo')>0&&!cur.bz);gl.uniform3f(cp.u('mv'),dp?cur.mv[0]:0,front?cur.mv[1]:.012,cur.mv[2]);gl.uniform1f(cp.u('zm'),dp?cur.z:1);gl.uniform1f(cp.u('foil'),cur.foil?1:0);gl.uniform1f(cp.u('coat'),cur.coat[front?0:1]);gl.uniform1f(cp.u('who'),cf);go(front?G.f:G.b)}
+      else if(cur.aye){var d=front?'f':'b',w=cur.deep;use(PR.ay,front?1:-1,front?TH:-TH);tx(PR.ay,w?[['m0','y'+d],['m1','yfr0'],['m2','yfr1'],['wd','y'+d+'w'],['fr','yfr'],['hm','yp']]:[['m0','y'+d],['m1','y'+d+'0'],['m2','y'+d+'1'],['wd','y'+d],['fr','y'+d],['hm','y'+d]]);gl.uniform1f(PR.ay.u('deep'),w?1:0);gl.uniform1f(PR.ay.u('who'),front?1:0);go(front?G.f:G.b)}
       else if(front&&has){use(PR.base,1,TH);tx(PR.base,[['bc','bc'],['bm','bm'],['fc','fc'],['fm','fm'],['pc','pc']]);gl.uniform4fv(PR.base.u('pr'),prect);gl.uniform1f(PR.base.u('dep'),.11);go(G.f);
         use(PR.pl,1,TH+.05);tx(PR.pl,[['pc','pc']]);gl.uniform4fv(PR.pl.u('pr'),prect);go(plq);
         use(PR.tx,1,TH+.085);tx(PR.tx,[['fc','tc'],['fm','tm']]);go(G.f)}
@@ -4876,7 +4914,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     [].forEach.call($('c3l').children,function(b,i){b.setAttribute('aria-pressed',ED[i]===sel)});
     $('c3').style.setProperty('--c3g',look(sel).g);$('c3dl').hidden=!!sel.wait;$('c3k').hidden=!!(sel.wait||sel.aye);$('cdd').classList.toggle('aye',!!sel.aye);$('c3ed').hidden=!sel.fan;$('c3flip').hidden=!!sel.fan;finUI();facts()}
   function finUI(){[].forEach.call(document.querySelectorAll('[data-fin] button,[data-deck] button'),function(b){var on=b.getAttribute('data-v')===(b.parentNode.hasAttribute('data-deck')?deck(sel):fin(sel)).k,r=b.parentNode;b.setAttribute('aria-pressed',on);if(on&&r.scrollWidth>r.clientWidth)r.scrollLeft=b.offsetLeft-r.offsetLeft-(r.clientWidth-b.offsetWidth)/2})}
-  function thumb(i){var e=ED[i],o=isOpen(e);(e.aye?img('img/aye2-'+e.k+'-t.webp').then(function(p){return {f:p||BLANK,fw:BLANK,fr:BLANK,p:BLANK}}):o?put(e):fonts.then(function(){return [null,null,null]})).then(function(A){var c=$('c3l').children[i].firstChild,f=flat(Math.min(200,Math.round(110*Math.min(2,window.devicePixelRatio||1))),look(e),A,!o);c.width=f.width;c.height=f.height;c.getContext('2d').drawImage(f,0,0)})}
+  function thumb(i){var e=ED[i],o=isOpen(e);(e.aye?img(ayePre(e)+'t.webp').then(function(p){return {f:p||BLANK,small:1,fw:BLANK,fr:BLANK,p:BLANK}}):o?put(e):fonts.then(function(){return [null,null,null]})).then(function(A){var c=$('c3l').children[i].firstChild,f=flat(Math.min(200,Math.round(110*Math.min(2,window.devicePixelRatio||1))),look(e),A,!o);c.width=f.width;c.height=f.height;c.getContext('2d').drawImage(f,0,0)})}
   function show(e,quiet){var first=!e.wait&&!seen[e.k],my=++tok;sel=e;
     if(first){seen[e.k]=1;store('db-c3',Object.keys(seen).join(','))}if(!e.wait&&!e.fan)store('db-c3s',e.k);paintUI();
     put(e).then(function(A){if(my!==tok||!R3)return;
@@ -4888,7 +4926,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
   function redraw(){var my=tok;put(sel).then(function(A){if(R3&&my===tok&&!swap){safeLoad(sel,A);wake()}});ED.forEach(function(e,i){thumb(i)});facts()}
 
   $('c3t').innerHTML=ED.map(function(e){return '<div class="c3p"><div class="w">'+A(e.w[0],e.w[1])+'</div><h2>'+A(e.t[0],e.t[1])+'</h2>'+(e.n?'<div class="c3n">'+e.n.map(function(x){return '<span><b>'+x[0]+'</b>'+A(x[1][0],x[1][1])+'</span>'}).join('')+'</div>':'')+
-    '<p>'+(e.p?A(e.p[0],e.p[1]):HINFO[e.h][1])+'</p>'+(e.own?'<div class="cr">'+A('Ảnh: Thang Nguyen','Photo: Thang Nguyen')+'</div>':e.aye?'<div class="cr">'+A('Ảnh: Đình Bắc đăng','Photo: posted by Đình Bắc')+'</div>':'')+'<div class="c3a">'+(e.fan?'<button type="button" class="c3go" data-cardopen="fan">'+A('Chỉnh ảnh, tên và số','Edit photo, name and number')+'</button>':e.aye?'':'<a class="c3go" href="#'+e.go+'">'+A('Xem thêm →','See more →')+'</a>'+(e.wait?'':'<button type="button" class="c3go" data-ps="'+(e.k==='base'?'s:club-goals':'e:'+e.k)+'">'+A('Tạo poster','Make a poster')+'</button>')+'')+'</div></div>'}).join('');
+    '<p>'+(e.p?A(e.p[0],e.p[1]):HINFO[e.h][1])+'</p>'+(e.own?'<div class="cr">'+A('Ảnh: Thang Nguyen','Photo: Thang Nguyen')+'</div>':e.cdy?'<div class="cr">'+A('Ảnh: Đình Bắc trong quảng cáo kẹo','Photo: Đình Bắc in a candy ad')+'</div>':e.aye?'<div class="cr">'+A('Ảnh: Đình Bắc đăng','Photo: posted by Đình Bắc')+'</div>':'')+'<div class="c3a">'+(e.fan?'<button type="button" class="c3go" data-cardopen="fan">'+A('Chỉnh ảnh, tên và số','Edit photo, name and number')+'</button>':e.aye?'':'<a class="c3go" href="#'+e.go+'">'+A('Xem thêm →','See more →')+'</a>'+(e.wait?'':'<button type="button" class="c3go" data-ps="'+(e.k==='base'?'s:club-goals':'e:'+e.k)+'">'+A('Tạo poster','Make a poster')+'</button>')+'')+'</div></div>'}).join('');
   $('c3l').innerHTML=ED.map(function(e){return '<button type="button"><canvas width="100" height="140" aria-hidden="true"></canvas><span>'+A(e.s[0],e.s[1])+'</span></button>'}).join('');
   [].forEach.call($('c3l').children,function(b,i){b.addEventListener('click',function(){if(ED[i].fan){if(FAN.im&&sel!==ED[i])show(ED[i]);else C3X.fan();return}if(ED[i]===sel){flip();return}show(ED[i]);if(innerWidth<=900){var r=host.getBoundingClientRect();if(r.top<20||r.bottom>innerHeight)$('c3').scrollIntoView({behavior:MONO?'auto':'smooth',block:'start'})}})});
   $('c3flip').addEventListener('click',function(){flip()});
@@ -5029,7 +5067,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
       if(R3.css)src=side==='b'?lay(w,function(q){rr(q,0,0,W,H,56);q.clip();dBack(q,e,A)},e,A):flat(w,e,A);
       else{R3.draw({x:0,y:side==='b'?Math.PI:0,lx:side==='b'?.12:-.2,ly:.1,t:4,b:9,ex:[w,h],fill:1});src=R3.cv}
       // a slightly larger copy underneath fills the round corners and gives the bleed
-      var bx=px(1.4),by=px(1.4);if(e.aye)c.drawImage(src,4,Math.round(h/2),1,1,x-bx,y-by,w+2*bx,h+2*by);else c.drawImage(src,x-bx,y-by,w+2*bx,h+2*by);c.drawImage(src,x,y,w,h);
+      var bx=px(1.4),by=px(1.4);if(e.aye&&!e.cdy)c.drawImage(src,4,Math.round(h/2),1,1,x-bx,y-by,w+2*bx,h+2*by);else c.drawImage(src,x-bx,y-by,w+2*bx,h+2*by);c.drawImage(src,x,y,w,h);
       c.fillStyle='#555';[[x,-1],[x+w,1]].forEach(function(p){[[y,-1],[y+h,1]].forEach(function(q){
         c.fillRect(p[0]-1,q[1]<0?q[0]-bx-g-l+px(.9):q[0]+bx+g-px(.9),3,l-px(.6));c.fillRect(p[1]<0?p[0]-bx-g-l+px(.6):p[0]+bx+g-px(.6),q[0]-1,l,3)})})});
     c.textAlign='right';c.textBaseline='alphabetic';F(c,700,px(2.6));c.fillStyle='#444';c.fillText('ndb7.space',SW-gap-px(6),SH-px(1.6));
@@ -5095,7 +5133,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
           if(my===job){note('');say('Trình duyệt này chưa tạo được video. Bạn vẫn tải được ảnh mặt trước và mặt sau.',"This browser can't make the video. You can still get the front and back photos.")}
           return 0})})
       .then(function(b){if(my!==job||b===0||b===undefined)return;if(!b)throw new Error('empty');
-        var n=(sel.fan?'the-fan-db7':sel.aye?'the-aye-'+sel.k:'the-dinh-bac-'+sel.k)+(e.dk?'-'+e.dk.k:'')+(e.fx?'-'+e.fx.k:'')+(m==='v'?'.mp4':m==='b'?'-mat-sau.jpg':m==='p'?'-ban-in-15x10cm.jpg':'.jpg');
+        var n=(sel.fan?'the-fan-db7':sel.cdy?'the-keo-'+sel.k:sel.aye?'the-aye-'+sel.k:'the-dinh-bac-'+sel.k)+(e.dk?'-'+e.dk.k:'')+(e.fx?'-'+e.fx.k:'')+(m==='v'?'.mp4':m==='b'?'-mat-sau.jpg':m==='p'?'-ban-in-15x10cm.jpg':'.jpg');
         file=new File([b],n,{type:b.type});url=URL.createObjectURL(b);note('');
         if(m==='v'){vd.src=url;vd.hidden=false;var q=vd.play();if(q)q.catch(function(){vd.controls=true})}else{im.src=url;im.alt=T2(sel.t);im.hidden=false}
         var sh=canShare(file);bs.hidden=!sh;bd.classList.toggle('m',!sh);bs.disabled=bd.disabled=false;
@@ -5132,7 +5170,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
   function boot(){if(R3)return;try{R3=start()}catch(e){host.innerHTML='';R3=null}
     if(!R3)R3=plain();else R3.again=function(){redraw()};
     show(sel,true);ED.forEach(function(e,i){thumb(i)});fonts.then(deckPics)}
-  C3X.aye=function(){var e=ED.filter(function(x){return x.aye})[0];if(sel.aye||sel===e)return;if(R3)show(e);else{sel=e;paintUI()}};
+  C3X.aye=function(cy){var e=ED.filter(function(x){return x.aye&&!x.cdy===!cy})[0];if(sel.aye&&!sel.cdy===!cy)return;if(R3)show(e);else{sel=e;paintUI()}};
   paintUI();
   [].forEach.call(document.querySelectorAll('button[data-lang]'),function(b){b.addEventListener('click',function(){if(R3&&!busy)redraw();else facts()})});
   if('IntersectionObserver' in window)new IntersectionObserver(function(z){vis=z[z.length-1].isIntersecting;last=0;if(vis){boot();wake()}},{rootMargin:'120px'}).observe($('c3'));else{vis=true;boot()}
@@ -5339,8 +5377,8 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     if(location.hash===hash)setTimeout(show,0);
     return open}
 
-  (function(){var want=location.hash==='#fan',aye=location.hash==='#aye';if(want||aye)history.replaceState(null,'','#card'); // direct links: ndb7.space/#fan and ndb7.space/#aye
-    var open=screen($('c3d'),$('c3x'),'#card');if(want&&C3X.fan)setTimeout(C3X.fan,0);if(aye&&C3X.aye)setTimeout(C3X.aye,0);
+  (function(){var want=location.hash==='#fan',keo=location.hash==='#keo',aye=keo||location.hash==='#aye';if(want||aye)history.replaceState(null,'','#card'); // direct links: ndb7.space/#fan, ndb7.space/#aye and ndb7.space/#keo (candy cards)
+    var open=screen($('c3d'),$('c3x'),'#card');if(want&&C3X.fan)setTimeout(C3X.fan,0);if(aye&&C3X.aye)setTimeout(function(){C3X.aye(keo)},0);
     document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cardopen]');if(!b)return;open();if(b.getAttribute('data-cardopen')==='fan'&&C3X.fan)C3X.fan()})})();
 
   /* GOAL VIDEOS. One entry per clip; "game" clips play one after the other in this order.
