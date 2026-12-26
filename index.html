@@ -1397,6 +1397,30 @@ html:root[data-look="light"] .bdwm{opacity:.16}
 .evpe .cpt{color:#8fd0f2}
 .cevs{position:absolute;top:4px;left:6px;font-size:11px;color:#3FA2D6;text-shadow:0 0 6px rgba(63,162,214,.8)}
 .cd0 .cevs{left:auto;right:18px;top:3px}
+/* lunar dates and Tết in the fixtures calendar */
+.cln{position:absolute;right:5px;bottom:4px;font:600 10px/1 var(--body,inherit);color:var(--muted);letter-spacing:0;white-space:nowrap;z-index:2;pointer-events:none}
+.cln .s{display:none}
+.cln.m1{color:var(--gold);font-weight:800}
+.cln.rm::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:3px;vertical-align:.5px}
+.cd0.past .cln{opacity:.65}
+.cplus{right:auto;left:6px}
+.cd0.tet{background:linear-gradient(160deg,rgba(222,41,33,.5),rgba(140,12,20,.42));border:1px solid rgba(255,120,100,.5)}
+.cd0.tet.next{border:2px solid var(--gold)}
+.cd0.tet .cln{color:#ffe3a0;font-weight:700}
+.cd0.tet .cn{color:#fff}
+.tetf{position:absolute;right:3px;top:3px;width:19px;height:19px;pointer-events:none}
+.cd0.hasb .tetf{right:auto;left:4px;top:auto;bottom:3px;width:15px;height:15px}
+.cd0.hasb .tetf~.cplus{left:22px}
+html:root[data-look="light"] .cd0.tet{background:linear-gradient(160deg,#e2473d,#b3161f)}
+html:root[data-look="light"] .cd0.tet .ctm,html:root[data-look="light"] .cd0.tet .csc{color:#fff}
+.cmon b{text-align:center;text-wrap:balance}
+.cd0.bday .bdc{right:auto;left:6px}
+.cmon b small{display:block;font:600 11.5px/1.3 var(--body,inherit);color:var(--muted);letter-spacing:.02em;text-transform:none;margin-top:2px}
+.tettag{background:#c8202a!important;color:#fff!important}
+.fxd .fxl{display:block;text-transform:none;letter-spacing:0;margin-top:3px;font-size:10.5px;white-space:nowrap}
+.clg .lnk{font:600 10px/1 var(--body,inherit);color:var(--muted);margin-right:5px}
+.clg i.rmk{background:var(--gold);border-radius:50%;width:7px;height:7px}
+@media (max-width:520px){.cln{right:3px;bottom:3px;font-size:9px}.cln .l{display:none}.cln .s{display:inline}.cln.rm::before{width:5px;height:5px;margin-right:2px}.tetf{width:14px;height:14px}.cmon b small{font-size:10.5px;letter-spacing:0}.cd0.hasb .cln{color:var(--ink,#fff);text-shadow:0 0 3px var(--card),0 0 3px var(--card),0 0 2px var(--card)}.cd0.tet.hasb .cln{color:#ffe3a0;text-shadow:0 0 3px #7a0c14,0 0 2px #7a0c14}.cd0.hasb .tetf{left:2px;bottom:2px;width:11px;height:11px}.cplus{left:4px;bottom:3px}.cd0.hasb .tetf~.cplus{left:14px}}
 /* kgz pitch views */
 .kgv .kq{display:none}
 .kgv[data-v="0"] .q0,.kgv[data-v="1"] .q1,.kgv[data-v="2"] .q2,.kgv[data-v="3"] .q3,.kgv[data-v="4"] .q4{display:inline}
@@ -3177,18 +3201,33 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
   function daysTo(f){var d=fxDate(f);return d?Math.round((d-today())/864e5):null}
   function upcoming(){return FIX.filter(function(f){var n=daysTo(f);return n==null||n>=0})}
   function cdown(n){return n===0?L("Hôm nay","Today"):n===1?L("Ngày mai","Tomorrow"):L("còn "+n+" ngày","in "+n+" days")}
+  // ---- lunar calendar (Vietnam, UTC+7): first day of each lunar month, starting with month 11 of Ất Tỵ; add new months at the end ----
+  var LN0=11,LN1=2025,LNS=['2025-12-20','2026-01-19','2026-02-17','2026-03-19','2026-04-17','2026-05-17','2026-06-15','2026-07-14','2026-08-13','2026-09-11','2026-10-10','2026-11-09','2026-12-09','2027-01-08','2027-02-06','2027-03-08','2027-04-07','2027-05-06','2027-06-05'];
+  var LNM=['Giêng','Hai','Ba','Tư','Năm','Sáu','Bảy','Tám','Chín','Mười','Mười một','Chạp'],LNC={2025:'Ất Tỵ',2026:'Bính Ngọ',2027:'Đinh Mùi'};
+  function dayNo(k){var p=k.split('-');return Date.UTC(+p[0],p[1]-1,+p[2])/864e5}
+  // 'YYYY-MM-DD' -> {d,m,y, tet: 0 = Tết eve, 1-5 = day of Tết, null = other days}
+  function lunar(k){var n=dayNo(k),i=LNS.length-1;if(n>=dayNo(LNS[i]))return null;while(i>=0&&dayNo(LNS[i])>n)i--;if(i<0)return null;
+    var q=LN0-1+i,m=q%12+1,d=n-dayNo(LNS[i])+1,last=dayNo(LNS[i+1])-dayNo(LNS[i]);
+    return {d:d,m:m,y:LN1+Math.floor(q/12),tet:m===12&&d===last?0:m===1&&d<=5?d:null}}
+  function lnTet(l){return l.tet===0?L('Giao thừa','Tết eve'):L('Mùng '+l.tet+' Tết','Tết, day '+l.tet)}
+  function lnFull(l){return L('Âm lịch: '+(l.d<11?'mùng ':'')+l.d+' tháng '+LNM[l.m-1]+' '+LNC[l.y],'Lunar date: '+l.d+'/'+l.m+' '+LNC[l.y])}
+  var TETF='<svg class="tetf" viewBox="0 0 24 24" aria-hidden="true"><g fill="#ffb3c4" stroke="#e8688a" stroke-width=".6">'+[0,72,144,216,288].map(function(a){return '<path d="M12 12c-4-2-4.4-7.6-1.3-9.6L12 3.8l1.3-1.4c3.1 2 2.7 7.6-1.3 9.6z" transform="rotate('+a+' 12 12)"/>'}).join('')+'</g><circle cx="12" cy="12" r="2" fill="#ffd84a"/></svg>';
+  function lnCell(l){if(!l)return '';var s=l.d+(l.d===1||l.tet!=null?'/'+l.m:'');
+    return (l.tet!=null?TETF:'')+'<span class="cln'+(l.d===1?' m1':l.d===15?' rm':'')+'"><span class="l">'+(l.tet===0?L('Giao thừa','Tết eve'):l.tet?L('Mùng '+l.tet,'Tết '+l.tet):s)+'</span><span class="s">'+s+'</span></span>'}
+  function lnHead(y,m){var a=lunar(ymd(y,m,1)),b=lunar(ymd(y,m,new Date(y,m+1,0).getDate()));if(!a||!b)return '';
+    return '<small>'+L('Âm lịch: tháng '+LNM[a.m-1]+(a.y!==b.y?' '+LNC[a.y]:'')+(a.m!==b.m?' – '+LNM[b.m-1]:'')+' '+LNC[b.y],'Lunar month '+a.m+(a.y!==b.y?' '+LNC[a.y]:'')+(a.m!==b.m?' – '+b.m:'')+' '+LNC[b.y])+'</small>'}
   var fxFilter='all',fxAll=false;
   function renderFx(){if(fxFilter==='EV'){$('fx-more').hidden=true;var up=EVS.filter(function(v){return new Date(v.d+'T'+v.t+':00+07:00').getTime()>Date.now()});
       $('fx').innerHTML=up.length?up.map(function(v){var p=v.d.split('-'),d=new Date(+p[0],p[1]-1,+p[2]);return '<div class="fxr"><div class="fxd"><b class="num">'+p[2]+'</b><span>'+L(DV[d.getDay()],DE[d.getDay()])+'</span></div><div class="fxt"><div class="teams">'+v.ttl+'</div><div class="comp"><span class="tag" style="background:'+EVCOL+'">★ '+L('Sự kiện','Event')+'</span> · '+v.place+' · <a class="det" href="'+v.url+'" target="_blank" rel="noopener">'+L('Xem bài đăng ↗','View post ↗')+'</a></div></div><div class="fxk"><b class="num">'+v.t+'</b></div></div>'}).join(''):'<p class="note">'+L('Không có sự kiện sắp tới.','No upcoming events.')+'</p>';return}
     var full=upcoming().filter(function(f){return fxFilter==='all'||f[2]===fxFilter}),list=fxAll?full:full.slice(0,10),h='',lastM='';
     $('fx-more').hidden=full.length<=10;$('fx-more').innerHTML=fxAll?L('Thu gọn','Show fewer'):L('Xem tất cả '+full.length+' trận','Show all '+full.length+' matches');
     if(!list.length){$('fx').innerHTML='<p class="note">'+L("Không còn trận nào trong danh sách.","No fixtures left in this list.")+'</p>';return}
-    list.forEach(function(f,i){var p=f[0].split('-'),mk=p[0]+'-'+p[1],d=fxDate(f),n=daysTo(f);
+    list.forEach(function(f,i){var p=f[0].split('-'),mk=p[0]+'-'+p[1],d=fxDate(f),n=daysTo(f),ln=d&&lunar(f[0]);
       if(mk!==lastM){h+='<div class="fxm">'+L(MV[p[1]-1]+' '+p[0],ME[p[1]-1]+' '+p[0])+'</div>';lastM=mk}
       var home=f[3]===CA||f[3]===VN;
-      h+='<div class="fxr'+(i===0?' next':'')+'"><div class="fxd">'+(d?'<b class="num">'+p[2]+'</b><span>'+L(DV[d.getDay()],DE[d.getDay()])+'</span>':'<b>–</b><span>'+L("Chưa xếp ngày","Date TBC")+'</span>')+'</div>'+
+      h+='<div class="fxr'+(i===0?' next':'')+'"><div class="fxd">'+(d?'<b class="num">'+p[2]+'</b><span>'+L(DV[d.getDay()],DE[d.getDay()])+'</span>'+(ln?'<span class="fxl">'+L('ÂL ','Lunar ')+ln.d+'/'+ln.m+'</span>':''):'<b>–</b><span>'+L("Chưa xếp ngày","Date TBC")+'</span>')+'</div>'+
         '<div class="fxt"><div class="teams"><span'+(home?' class="me"':'')+'>'+f[3]+'</span> <span class="vs">v</span> <span'+(!home?' class="me"':'')+'>'+f[4]+'</span></div>'+
-        '<div class="comp"><span class="tag t-'+f[2]+'">'+FXC[f[2]]+'</span>'+(f[6]?' · '+f[6]:'')+(f[5]?' · '+f[5]:'')+'</div></div>'+
+        '<div class="comp"><span class="tag t-'+f[2]+'">'+FXC[f[2]]+'</span>'+(ln&&ln.tet!=null?' <span class="tag tettag">'+lnTet(ln)+'</span>':'')+(f[6]?' · '+f[6]:'')+(f[5]?' · '+f[5]:'')+'</div></div>'+
         '<div class="fxk">'+(f[1]?'<b class="num">'+f[1]+'</b>':'')+(n!=null?'<span>'+cdown(n)+'</span>':'')+'</div></div>'});
     $('fx').innerHTML=h}
   $('fx-pick').innerHTML=[["all",L("Tất cả","All")],["VL1","V.League 1"],["ACLE","AFC Champions League Elite"],["ACC","Shopee Cup"],["NT",L("Đội tuyển","Vietnam")],["EV",L("Sự kiện","Events")]].map(function(c){return '<button class="chip" data-fx="'+c[0]+'" aria-pressed="'+(c[0]==='all')+'">'+c[1]+'</button>'}).join('');
@@ -3231,8 +3270,8 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
       '<div class="cd num" data-ko="'+ko.getTime()+'" data-hastime="'+(f[1]?1:0)+'"></div></div>'}
   function tickPop(){[].forEach.call(document.querySelectorAll('#fxcal-pop .cd'),function(b){var s=Math.max(0,Math.floor((+b.getAttribute('data-ko')-Date.now())/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),mi=Math.floor(s%3600/60);
     b.innerHTML=[[d,'ngày','days'],[h,'giờ','hrs'],[mi,'phút','min']].map(function(x){return '<span>'+(x[0]<10?'0':'')+x[0]+'<small>'+L(x[1],x[2])+'</small></span>'}).join('')})}
-  function showPop(k){csel=k;var evs=(CAL[k]||[]).filter(cpass),p=k.split('-'),d=new Date(+p[0],p[1]-1,+p[2]);
-    $('fxcal-pop').innerHTML=evs.length?'<div class="note cph">'+L(DV[d.getDay()]+' '+p[2]+'/'+p[1]+'/'+p[0],d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}))+(k===nextKey?' · <b style="color:var(--gold)">'+L('Trận tiếp theo','Next match')+'</b>':'')+'</div>'+evs.map(evHtml).join(''):'';
+  function showPop(k){csel=k;var evs=(CAL[k]||[]).filter(cpass),p=k.split('-'),d=new Date(+p[0],p[1]-1,+p[2]),ln=lunar(k);
+    $('fxcal-pop').innerHTML=evs.length?'<div class="note cph">'+L(DV[d.getDay()]+' '+p[2]+'/'+p[1]+'/'+p[0],d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}))+(k===nextKey?' · <b style="color:var(--gold)">'+L('Trận tiếp theo','Next match')+'</b>':'')+'</div>'+(ln?'<div class="note">'+(ln.tet!=null?'<span class="tag tettag">'+lnTet(ln)+'</span> ':'')+lnFull(ln)+'</div>':'')+evs.map(evHtml).join(''):'';
     $('fxcal-pop').hidden=!evs.length;tickPop();
     [].forEach.call(document.querySelectorAll('.cdet'),function(b){b.addEventListener('click',function(){showMatch(b.getAttribute('data-cm'))})});
     [].forEach.call(document.querySelectorAll('#fxcal .cday'),function(c){c.classList.toggle('sel',c.getAttribute('data-k')===k)})}
@@ -3291,11 +3330,11 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
     for(var j=0;j<CRST.length;j++)if(CRST[j][0].test(t))return '<span class="cbdg cimg" title="'+nm.replace(/"/g,'&quot;')+'"><img src="'+CRST[j][1]+'" alt="'+nm.replace(/"/g,'&quot;')+'"></span>';
     return '<span class="cbdg'+(b[1].length>2?' l3':'')+'" style="background:'+b[2]+';color:'+b[3]+'" title="'+nm.replace(/"/g,'&quot;')+'" aria-label="'+nm.replace(/"/g,'&quot;')+'">'+b[1]+'</span>'}
   function renderCal(){var first=new Date(cy,cm,1),lead=(first.getDay()+6)%7,dim=new Date(cy,cm+1,0).getDate(),tk=ymd(tdy.getFullYear(),tdy.getMonth(),tdy.getDate()),h='';
-    h+='<div class="cmon"><button class="carr" id="cprev" aria-label="Previous month">‹</button><b>'+L(MV[cm]+' · '+cy,ME[cm]+' '+cy)+'</b><button class="carr" id="cnext" aria-label="Next month">›</button></div>';
+    h+='<div class="cmon"><button class="carr" id="cprev" aria-label="Previous month">‹</button><b>'+L(MV[cm]+' · '+cy,ME[cm]+' '+cy)+lnHead(cy,cm)+'</b><button class="carr" id="cnext" aria-label="Next month">›</button></div>';
     h+='<!--TBC-->';h+='<div class="cgrid">'+['T2','T3','T4','T5','T6','T7','CN'].map(function(x,i){return '<div class="cdw">'+L(x,['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i])+'</div>'}).join('');
     var pd=new Date(cy,cm,0).getDate();for(var i=0;i<lead;i++)h+='<div class="cd0 out"><span class="cn">'+(pd-lead+1+i)+'</span></div>';
-    for(var d=1;d<=dim;d++){var k=ymd(cy,cm,d),evs=(CAL[k]||[]).filter(cpass),e=evs[0],past=k<tk,cls='cd0'+(past?' past':'')+(k===tk?' today':'')+(e?' cday':'')+(e&&!e.ev?' hasb':'')+(e&&e.r&&e.m[15]?' cdnp':'')+(k===nextKey&&e?' next':'');
-      h+='<div class="'+cls+'"'+(e?' data-k="'+k+'" tabindex="0" role="button"':'')+'><span class="cn">'+d+'</span>'+(k===nextKey&&e?'<span class="cnx">'+L('TIẾP','NEXT')+'</span>':'');
+    for(var d=1;d<=dim;d++){var k=ymd(cy,cm,d),evs=(CAL[k]||[]).filter(cpass),e=evs[0],ln=lunar(k),past=k<tk,cls='cd0'+(ln&&ln.tet!=null?' tet':'')+(past?' past':'')+(k===tk?' today':'')+(e?' cday':'')+(e&&!e.ev?' hasb':'')+(e&&e.r&&e.m[15]?' cdnp':'')+(k===nextKey&&e?' next':'');
+      h+='<div class="'+cls+'"'+(e?' data-k="'+k+'" tabindex="0" role="button"':'')+'><span class="cn">'+d+'</span>'+lnCell(ln)+(k===nextKey&&e?'<span class="cnx">'+L('TIẾP','NEXT')+'</span>':'');
       if(e){h+='<span class="cdot" style="background:'+(e.r&&e.m[15]?'var(--muted)':ccol(e.c))+'"></span>'+(e.ev?'':bdg(e.opp));
         if(e.r){var m=e.m;h+='<span class="csc num">'+(m[4]==null?'–':m[4]+'–'+m[5])+'</span><span class="cres res '+m[6]+'">'+L(RES[m[6]][0],RES[m[6]][1])+'</span>'}
         else if(e.ev)h+='<span class="ctm num">'+e.ev.t+'</span><span class="cevs" aria-hidden="true">★</span>';
@@ -3307,7 +3346,7 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
     var mk=cy+'-'+('0'+(cm+1)).slice(-2),tbc=FIX.filter(function(f){return f[0]===mk&&(fxFilter==='all'||f[2]===fxFilter)});
     var tbcH=tbc.length?'<details class="ctbc2"'+(window.innerWidth>640?' open':'')+'><summary><span class="bdg">'+tbc.length+'</span><span>'+L(tbc.length+' trận chưa xếp ngày cụ thể trong tháng này',tbc.length+(tbc.length>1?' matches':' match')+' without a fixed date this month')+'</span><span class="chev">▾</span></summary>'+tbc.map(function(f){return '<div class="ctbr"><span class="cdot s" style="background:'+ccol(f[2])+'"></span><b>'+f[3]+' <span class="vs">v</span> '+f[4]+'</b><span class="note">'+[f[6],f[1]].filter(Boolean).join(' · ')+'</span></div>'}).join('')+'<div class="ctbr note">'+L('Lịch dự kiến theo VPF, 12/11/2026.','Provisional VPF schedule, 12 Nov 2026.')+'</div></details>':'';h=h.replace('<!--TBC-->',tbcH);
     h+='<div class="cpop" id="fxcal-pop" hidden></div>';
-    h+='<div class="legend clg"><span><i style="background:var(--red)"></i>V.League 1</span><span><i style="background:var(--pur)"></i>'+L('Cúp châu lục','Continental cups')+'</span><span><i style="background:var(--teal)"></i>Shopee Cup</span><span><i style="background:var(--green)"></i>'+L('Đội tuyển','Vietnam')+'</span><span><i style="background:#3FA2D6"></i>★ '+L('Sự kiện','Events')+'</span><span><i class="ring"></i>'+L('Hôm nay','Today')+'</span><span class="lgr">'+L('Kết quả:','Result:')+' <span class="res W">'+L('T','W')+'</span> <span class="res D">'+L('H','D')+'</span> <span class="res L">'+L('B','L')+'</span></span></div>';
+    h+='<div class="legend clg"><span><i style="background:var(--red)"></i>V.League 1</span><span><i style="background:var(--pur)"></i>'+L('Cúp châu lục','Continental cups')+'</span><span><i style="background:var(--teal)"></i>Shopee Cup</span><span><i style="background:var(--green)"></i>'+L('Đội tuyển','Vietnam')+'</span><span><i style="background:#3FA2D6"></i>★ '+L('Sự kiện','Events')+'</span><span><i class="ring"></i>'+L('Hôm nay','Today')+'</span><span><span class="lnk">8</span>'+L('Âm lịch','Lunar date')+'</span><span><i class="rmk"></i>'+L('Rằm','Full moon (15th)')+'</span>'+(h.indexOf('cd0 tet')>0?'<span><i style="background:#c8202a"></i>Tết</span>':'')+'<span class="lgr">'+L('Kết quả:','Result:')+' <span class="res W">'+L('T','W')+'</span> <span class="res D">'+L('H','D')+'</span> <span class="res L">'+L('B','L')+'</span></span></div>';
     $('fxcal').innerHTML=h;mythAdd();
     var nd=new Date();if(cy!==nd.getFullYear()||cm!==nd.getMonth()){var w=document.createElement('div');w.className='calnoww';w.innerHTML='<button class="calnow" id="calnow" title="'+('0'+nd.getDate()).slice(-2)+'/'+('0'+(nd.getMonth()+1)).slice(-2)+'"><b></b>'+L('Hôm nay','Today')+'</button>';$('fxcal').querySelector('.cmon').after(w);
       $('calnow').addEventListener('click',function(){var t=new Date();cy=t.getFullYear();cm=t.getMonth();csel=null;renderCal();var f=$('fxcal');f.classList.remove('flick');void f.offsetWidth;f.classList.add('flick')})}
