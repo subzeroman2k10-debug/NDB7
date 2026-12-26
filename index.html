@@ -86,7 +86,7 @@ html[data-look="light"] #attr .rg.out{stroke:rgba(60,28,20,.26);fill:rgba(60,28,
   .c3{grid-template-columns:minmax(0,1fr);background:radial-gradient(90% 44% at 50% 26%,#5a1015 0%,#2a0a0c 55%,#120607 100%)}
   .c3::before{background:radial-gradient(70% 32% at 50% 26%,var(--c3g,rgba(255,196,80,.3)),transparent 70%)}
   .c3s{height:510px}
-  .c3h{order:-2}.c3l{order:-1}
+  .c3h{order:-6}.c3l{order:-5}
   .c3i{padding:4px 16px 20px;gap:16px}
   .c3l{display:flex;overflow-x:auto;margin:0 -16px;padding:6px 16px 8px;scrollbar-width:none;scroll-snap-type:x proximity}
   .c3l button{flex:0 0 74px;scroll-snap-align:center}
@@ -132,7 +132,23 @@ html[data-look="light"] #attr .rg.out{stroke:rgba(60,28,20,.26);fill:rgba(60,28,
 /* the fan's own card */
 .c3l{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 14px;max-width:470px}
 @media(max-width:900px){.c3l{max-width:none;gap:8px}}
-#cdd.aye fieldset{display:none}
+#cdd.aye fieldset:not(.cdz){display:none}
+/* music for the saved video */
+.cdz[hidden],.cdn[hidden]{display:none}
+.cdz .sg{display:flex;flex-wrap:wrap;gap:6px}
+.cdz .sg button{appearance:none;border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;min-height:40px;padding:8px 13px;font:600 13px var(--body);cursor:pointer}
+.cdz .sg button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#2a0a0c}
+.cdz .sg button.on::before{content:"♪ "}
+.cdz p{margin:0 0 8px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.cdn{position:absolute;z-index:2;right:12px;bottom:12px;appearance:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;min-height:44px;padding:9px 15px;background:rgba(20,8,8,.82);color:#fff;font:600 13px var(--body);cursor:pointer}
+/* card tabs */
+.c3g{display:flex;flex-wrap:wrap;gap:6px}
+.c3g button{appearance:none;flex:none;border:1px solid rgba(255,255,255,.28);background:none;color:rgba(255,255,255,.86);border-radius:999px;min-height:40px;padding:8px 13px;font:600 13px/1.2 var(--body);cursor:pointer;white-space:nowrap}
+.c3g button i{font-style:normal;opacity:.65;margin-left:5px}
+.c3g button[aria-pressed="true"]{background:#f4c443;border-color:#f4c443;color:#2a0a0c}
+.c3g button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.c3l button[hidden]{display:none}
+@media(max-width:900px){.c3g{order:-5;flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:2px 16px;scrollbar-width:none}}
 .fcd .psv canvas{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:calc(100% - 44px);max-height:calc(100% - 44px);filter:drop-shadow(0 16px 30px rgba(0,0,0,.55));cursor:pointer;border-radius:5%/3.6%}
 .fcd .psv canvas.has{cursor:move;touch-action:none}
 .fcd .psv canvas:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -1760,6 +1776,7 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
     <div class="c3i">
       <div class="c3h"><b><span class="v">Thẻ sưu tập ĐB9</span><span class="e">ĐB9 collectible card</span></b><span id="c3cnt" aria-live="polite"></span></div>
       <div class="c3t" id="c3t"></div>
+      <div class="c3g" id="c3g" role="group" aria-label="Loại thẻ / Card types"></div>
       <div class="c3l" id="c3l" role="group" aria-label="Phiên bản / Editions"></div>
       <div class="c3k" id="c3k"><div class="kt"><span class="v">Bộ thẻ</span><span class="e">Deck</span></div><div class="dkr" data-deck role="group" aria-label="Bộ thẻ / Deck"></div><div class="kt"><span class="v">Chất liệu thẻ</span><span class="e">Card finish</span></div><div class="fnr" data-fin role="group" aria-label="Chất liệu thẻ / Card finish"></div></div>
     </div>
@@ -1784,12 +1801,13 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
 
 <!-- Card download: photo of the front or back, a 5-second video or a print sheet, all made in the browser -->
 <div class="psd cdd" id="cdd" hidden role="dialog" aria-modal="true" aria-labelledby="cdh"><div class="psb">
-  <div class="psv"><img id="cdi" alt="" hidden><video id="cdv" muted loop playsinline hidden></video><span class="psw" id="cdw" role="status"></span></div>
+  <div class="psv"><img id="cdi" alt="" hidden><video id="cdv" muted loop playsinline hidden></video><span class="psw" id="cdw" role="status"></span><button type="button" class="cdn" id="cdn" hidden></button></div>
   <div class="psc">
     <div class="pst"><h2 id="cdh"><span class="v">Tải thẻ</span><span class="e">Get the card</span></h2><button class="psx" id="cdx" type="button" aria-label="Đóng / Close">✕</button></div>
     <div class="pso">
       <div class="pstabs" id="cdt" role="group" aria-label="Kiểu tải / Format"><button type="button" data-v="f"><span class="v">Mặt trước</span><span class="e">Front</span></button><button type="button" data-v="b"><span class="v">Mặt sau</span><span class="e">Back</span></button><button type="button" data-v="v"><span class="v">Video 5 giây</span><span class="e">5 s video</span></button><button type="button" data-v="p"><span class="v">Bản in</span><span class="e">Print</span></button></div>
       <div class="cda" id="cda" hidden><span class="v">Bạn đang mở trang trong ứng dụng khác, nơi việc tải về thường bị chặn. Hãy mở menu của ứng dụng (⋯ hoặc ⋮) và chọn mở bằng trình duyệt, hoặc chép liên kết rồi dán vào Safari hay Chrome.</span><span class="e">You opened this page inside another app, where downloads are often blocked. Open the app's menu (⋯ or ⋮) and choose to open in your browser, or copy the link and paste it into Safari or Chrome.</span><button type="button" id="cdc"><span class="v">Chép liên kết</span><span class="e">Copy link</span></button></div>
+      <fieldset class="psg cdz" id="cdz" hidden><legend><span class="v">Nhạc cho video</span><span class="e">Music for the video</span></legend><p><span class="v">Chạm vào một bài để nghe. Video tải về sẽ có bài bạn chọn.</span><span class="e">Tap a song to hear it. The saved video will have the one you choose.</span></p><div class="sg" id="cdg"></div></fieldset>
       <fieldset class="psg"><legend><span class="v">Bộ thẻ</span><span class="e">Deck</span></legend><div class="dkr" data-deck></div></fieldset>
       <fieldset class="psg"><legend><span class="v">Chất liệu thẻ</span><span class="e">Card finish</span></legend><div class="fnr" data-fin></div></fieldset>
     </div>
@@ -5048,6 +5066,12 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
 
   // ---------- behaviour ----------
   var R3=null,sel=ED.filter(function(e){return e.k===store('db-c3s')&&isOpen(e)})[0]||ED[0],S={x:0,y:0,lx:0,ly:0,t:0,b:9},V={x:0,y:0},base=0,dragX=0,hov=null,tilt=null,drag=null,raf=0,last=0,vis=false,swap=null,tok=0,busy=false;
+  // CARD TABS: every card belongs to one; the tab always follows the card on screen
+  var GRP=[['v','Chuyển động','Moving'],['a','AYE','AYE'],['c','Ngọt','Sweet'],['j','Hành trình','Journey'],['f','Của bạn','Yours']],LG={};
+  function grp(e){return e.vid?'v':e.cdy?'c':e.aye?'a':e.fan?'f':'j'}
+  function inGrp(g){return ED.filter(function(e){return grp(e)===g})}
+  // the first visit since the tabs came starts on the moving cards, later visits on the card seen last
+  if(store('db-c3g')!=='1'){store('db-c3g','1');sel=inGrp('v')[0]||sel}
   // the film of a moving card: plays without sound while its card is on screen
   var mv=null,mvk='',mvn=true;
   function mvSync(){var on=!!sel.vid&&vis&&!busy&&!document.hidden&&!MONO&&!!R3;
@@ -5072,7 +5096,9 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
   function facts(){var o=!isOpen(sel)&&!sel.wait;host.setAttribute('aria-label',(lang==='en'?'3D card: ':'Thẻ 3D: ')+T2(sel.t)+(lang==='en'?'. Press Enter to flip.':'. Nhấn Enter để lật.'))}
   function put(e){return Promise.all([assets(e),fonts]).then(function(r){return r[0]})}
   function safeLoad(e,A,s){e=look(e);try{R3.load(e,A,s)}catch(x){if(R3.css)throw x;/* e.g. page opened from disk: the browser won't share images with WebGL */R3.kill();R3=plain();R3.load(e,A,s)}}
-  function paintUI(){var n=REAL.filter(isOpen).length;$('c3cnt').innerHTML=A('Đã mở '+n+'/'+REAL.length,n+' of '+REAL.length+' opened');
+  function paintUI(){var n=REAL.filter(isOpen).length,g=grp(sel),gl=$('c3l'),nw=gl.getAttribute('data-g')!==g;LG[g]=sel;$('c3cnt').hidden=g!=='j';
+    [].forEach.call($('c3g').children,function(b){var on=b.getAttribute('data-v')===g,r=b.parentNode;b.setAttribute('aria-pressed',on);if(on&&nw&&r.scrollWidth>r.clientWidth)r.scrollLeft=b.offsetLeft-r.offsetLeft-(r.clientWidth-b.offsetWidth)/2});
+    if(nw){gl.setAttribute('data-g',g);[].forEach.call(gl.children,function(b,i){b.hidden=grp(ED[i])!==g});gl.scrollLeft=0}$('c3cnt').innerHTML=A('Đã mở '+n+'/'+REAL.length,n+' of '+REAL.length+' opened');
     [].forEach.call(document.querySelectorAll('.c3p'),function(p,i){p.classList.toggle('on',ED[i]===sel)});
     [].forEach.call($('c3l').children,function(b,i){b.setAttribute('aria-pressed',ED[i]===sel)});
     $('c3').style.setProperty('--c3g',look(sel).g);$('c3dl').hidden=!!sel.wait;$('c3k').hidden=!!(sel.wait||sel.aye||sel.vid);$('cdd').classList.toggle('aye',!!(sel.aye||sel.vid));$('c3ed').hidden=!sel.fan;$('c3flip').hidden=!!sel.fan;finUI();facts()}
@@ -5090,6 +5116,8 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
 
   $('c3t').innerHTML=ED.map(function(e){return '<div class="c3p"><div class="w">'+A(e.w[0],e.w[1])+'</div><h2>'+A(e.t[0],e.t[1])+'</h2>'+(e.n?'<div class="c3n">'+e.n.map(function(x){return '<span><b>'+x[0]+'</b>'+A(x[1][0],x[1][1])+'</span>'}).join('')+'</div>':'')+
     '<p>'+(e.p?A(e.p[0],e.p[1]):HINFO[e.h][1])+'</p>'+(e.vid?'<div class="cr">Video: Thang Nguyen</div>':e.own?'<div class="cr">'+A('Ảnh: Thang Nguyen','Photo: Thang Nguyen')+'</div>':e.cdy?'<div class="cr">'+A('Ảnh: Đình Bắc trong quảng cáo kẹo','Photo: Đình Bắc in a candy ad')+'</div>':e.aye?'<div class="cr">'+A('Ảnh: Đình Bắc đăng','Photo: posted by Đình Bắc')+'</div>':'')+'<div class="c3a">'+(e.fan?'<button type="button" class="c3go" data-cardopen="fan">'+A('Chỉnh ảnh, tên và số','Edit photo, name and number')+'</button>':e.aye||e.vid?'':'<a class="c3go" href="#'+e.go+'">'+A('Xem thêm →','See more →')+'</a>'+(e.wait?'':'<button type="button" class="c3go" data-ps="'+(e.k==='base'?'s:club-goals':'e:'+e.k)+'">'+A('Tạo poster','Make a poster')+'</button>')+'')+'</div></div>'}).join('');
+  $('c3g').innerHTML=GRP.map(function(g){return '<button type="button" data-v="'+g[0]+'">'+A(g[1],g[2])+'<i>'+inGrp(g[0]).length+'</i></button>'}).join('');
+  $('c3g').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var g=b.getAttribute('data-v'),e=LG[g]||inGrp(g)[0];if(e.fan&&!FAN.im){C3X.fan();return}if(e!==sel)show(e)});
   $('c3l').innerHTML=ED.map(function(e){return '<button type="button"'+(e.vid?' class="mv"':'')+'><canvas width="100" height="140" aria-hidden="true"></canvas><span>'+A(e.s[0],e.s[1])+'</span></button>'}).join('');
   [].forEach.call($('c3l').children,function(b,i){b.addEventListener('click',function(){if(ED[i].fan){if(FAN.im&&sel!==ED[i])show(ED[i]);else C3X.fan();return}if(ED[i]===sel){flip();return}show(ED[i]);if(innerWidth<=900){var r=host.getBoundingClientRect();if(r.top<20||r.bottom>innerHeight)$('c3').scrollIntoView({behavior:MONO?'auto':'smooth',block:'start'})}})});
   $('c3flip').addEventListener('click',function(){flip()});
@@ -5241,7 +5269,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     return new Blob([u.slice(0,2),new Uint8Array([255,0xe0,0,16,0x4a,0x46,0x49,0x46,0,1,1].concat(d,[0,0])),u.slice(2)],{type:'image/jpeg'})})}
 
   // a plain MP4 around the H.264 frames
-  function mp4(w,h,fr,cfg,desc){var enc=new TextEncoder(),TS=90000,i;
+  function mp4(T,au){var w=T.w,h=T.h,fr=T.fr,cfg=T.info,desc=T.u,NF=T.nf,enc=new TextEncoder(),TS=90000,i;
     function cat(l){var n=0;l.forEach(function(x){n+=x.length});var o=new Uint8Array(n),p=0;l.forEach(function(x){o.set(x,p);p+=x.length});return o}
     function u32(v){return new Uint8Array([v>>>24,v>>>16&255,v>>>8&255,v&255])}
     function u16(v){return new Uint8Array([v>>>8&255,v&255])}
@@ -5252,18 +5280,62 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     var cs=cfg&&cfg.colorSpace,P={bt709:1,bt470bg:5,smpte170m:6,'iec61966-2-1':13},colr=cs&&cs.matrix?box('colr','nclx',u16(P[cs.primaries]||1),u16(P[cs.transfer]||1),u16(P[cs.matrix]||1),new Uint8Array([cs.fullRange?128:0])):z(0);
     var avc=box('avc1',z(6),u16(1),z(16),u16(w),u16(h),u32(0x480000),u32(0x480000),u32(0),u16(1),z(32),u16(24),u16(65535),box('avcC',desc),colr);
     var ftyp=box('ftyp','isom',u32(512),'isomiso2avc1mp41');
-    function moov(off){return box('moov',box('mvhd',z(12),u32(TS),u32(D),u32(65536),u16(256),z(10),mat,z(24),u32(2)),
+    // one second of pictures, then one second of sound, and so on
+    var tr=[{d:fr.map(function(f){return f.d}),n:function(j){return Math.min(fr.length,(j+1)*FPS)}}],S=Math.ceil(fr.length/FPS),out=[],pos=0;
+    if(au)tr.push({d:au.fr,n:function(j){return j===S-1?au.fr.length:Math.min(au.fr.length,Math.ceil((j+1)*au.hz/1024))}});
+    tr.forEach(function(t){t.p=0;t.off=[];t.cnt=[]});
+    for(i=0;i<S;i++)tr.forEach(function(t){var e=t.n(i);t.off.push(pos);t.cnt.push(e-t.p);for(;t.p<e;t.p++){out.push(t.d[t.p]);pos+=t.d[t.p].length}});
+    function table(t,off){var c=[];t.cnt.forEach(function(n,j){if(!j||n!==t.cnt[j-1])c.push(cat([u32(j+1),u32(n),u32(1)]))});
+      return cat([box('stsc',z(4),u32(c.length),cat(c)),box('stsz',z(8),u32(t.d.length),cat(t.d.map(function(x){return u32(x.length)}))),box('stco',z(4),u32(t.off.length),cat(t.off.map(function(o){return u32(o+off)})))])}
+    function b8(){return new Uint8Array([].slice.call(arguments))}
+    var dinf=box('dinf',box('dref',z(4),u32(1),box('url ',u32(1))));
+    function snd(off){var es=cat([b8(3,25,0,2,0,4,17,0x40,0x15,0,0,0),u32(192000),u32(160000),b8(5,2),au.cfg,b8(6,1,2)]),n=au.fr.length;
+      return box('trak',box('tkhd',u32(3),z(8),u32(2),z(4),u32(D),z(8),z(4),u16(256),z(2),mat,z(8)),
+        box('edts',box('elst',z(4),u32(1),u32(D),u32(1024),u32(65536))), // skip the encoder's first, empty frame
+        box('mdia',box('mdhd',z(12),u32(au.hz),u32(n*1024),u16(0x55c4),z(2)),box('hdlr',z(8),'soun',z(12),'SoundHandler\0'),
+          box('minf',box('smhd',z(8)),dinf,box('stbl',box('stsd',z(4),u32(1),box('mp4a',z(6),u16(1),z(8),u16(2),u16(16),z(4),u32(au.hz*65536),box('esds',z(4),es))),
+            box('stts',z(4),u32(1),u32(n),u32(1024)),table(tr[1],off)))))}
+    function moov(off){return box('moov',box('mvhd',z(12),u32(TS),u32(D),u32(65536),u16(256),z(10),mat,z(24),u32(au?3:2)),
       box('trak',box('tkhd',u32(3),z(8),u32(1),z(4),u32(D),z(8),z(8),mat,u32(w*65536),u32(h*65536)),
         box('mdia',box('mdhd',z(12),u32(TS),u32(D),u16(0x55c4),z(2)),box('hdlr',z(8),'vide',z(12),'VideoHandler\0'),
-          box('minf',box('vmhd',u32(1),z(8)),box('dinf',box('dref',z(4),u32(1),box('url ',u32(1)))),
+          box('minf',box('vmhd',u32(1),z(8)),dinf,
             box('stbl',box('stsd',z(4),u32(1),avc),
               box('stts',z(4),u32(stts.length),cat(stts.map(function(s){return cat([u32(s[0]),u32(s[1])])}))),
-              box('stss',z(4),u32(key.length),cat(key.map(u32))),
-              box('stsc',z(4),u32(1),u32(1),u32(fr.length),u32(1)),
-              box('stsz',z(8),u32(fr.length),cat(fr.map(function(f){return u32(f.d.length)}))),
-              box('stco',z(4),u32(1),u32(off)))))))}
-    var n=moov(0).length,data=cat(fr.map(function(f){return f.d}));
+              box('stss',z(4),u32(key.length),cat(key.map(u32))),table(tr[0],off))))),au?snd(off):z(0))}
+    var n=moov(0).length,data=cat(out);
     return new Blob([ftyp,moov(ftyp.length+n+8),u32(data.length+8),enc.encode('mdat'),data],{type:'video/mp4'})}
+
+  // ---------- VIDEO MUSIC: 20 fast songs, all public domain (CC0). The files are audio/<name>-<length>.aac,
+  // cut so that the beat lands on the spin at 4.0 s (5-second videos) and the last chord rings out. The first song is used when the fan doesn't choose.
+  var SONGS=[["mo-mang","Mơ màng","Daydream"],["mua-he","Mùa hè","Summer"],["vao-hoi","Vào hội","Join in"],["tim-dap-nhanh","Tim đập nhanh","Heart racing"],["chay-trong-dem","Chạy trong đêm","Night run"],["quay-mot-chut","Quẩy một chút","Dance a little"],["den-neon","Đèn neon","Neon"],["phong-xe","Phóng xe","Full speed"],["nang-len","Nắng lên","Sunrise"],["lac-lu","Lắc lư","Sway"],["nhay-chan-sao","Nhảy chân sáo","Skipping"],["diep-khuc","Điệp khúc","Chorus"],["buoc-nhanh","Bước nhanh","Quick step"],["tang-ga","Tăng ga","Rev up"],["pho-ve-khuya","Phố về khuya","Late-night city"],["doi-nhip","Đổi nhịp","Switch up"],["bong-bong","Bong bóng","Bubbles"],["bat-tung","Bật tung","Burst"],["gio-vang","Giờ vàng","Golden hour"],["say-nang","Say nắng","Love-struck"]];
+  var mz=store('db-c3m'),AU={},TK=null,ear=null,loud=false,sb=$('cdn');if(mz!=='0'&&!SONGS.some(function(x){return x[0]===mz}))mz=SONGS[0][0];
+  function sfile(nf){return 'audio/'+mz+'-'+Math.round(nf/3)+'.aac'} // 150 pictures = 5.0 s = 50
+  // the sound pieces of a raw AAC file
+  function sound(nf){if(mz==='0')return Promise.resolve(null);var f=sfile(nf);
+    return AU[f]||(AU[f]=fetch(f).then(function(r){if(!r.ok)throw new Error('song');return r.arrayBuffer()}).then(function(a){var u=new Uint8Array(a),p=0,o=[],l,q=u[2],y=[96000,88200,64000,48000,44100,32000][q>>2&15];
+      while(p+7<u.length&&u[p]===255&&(u[p+1]&0xf6)===0xf0){l=(u[p+3]&3)<<11|u[p+4]<<3|u[p+5]>>5;if(l<8||p+l>u.length)break;o.push(u.slice(p+(u[p+1]&1?7:9),p+l));p+=l}
+      if(o.length<50||!y)throw new Error('song');var t=(q>>6)+1,i=q>>2&15,c=(q&1)<<2|u[3]>>6;
+      return {fr:o,hz:y,cfg:new Uint8Array([t<<3|i>>1,(i&1)<<7|c<<3])}}).catch(function(x){delete AU[f];throw x}))}
+  function pack(T){return sound(T.nf).catch(function(){return 0}).then(function(a){T.mute=a===0;return mp4(T,a)})}
+  function hush(){if(ear){ear.pause()}}
+  function songUI(){[].forEach.call($('cdg').children,function(b){var on=b.getAttribute('data-v')===mz;b.setAttribute('aria-pressed',on);b.classList.toggle('on',on&&loud&&mz!=='0')});
+    sb.hidden=!(mode==='v'&&file&&TK&&!TK.mute&&mz!=='0');sb.innerHTML=vd.muted?'🔊 '+A('Bật tiếng','Sound on'):'🔇 '+A('Tắt tiếng','Sound off')}
+  function roll(){vd.muted=!loud||mz==='0';var q=vd.play();if(q)q.catch(function(x){if(x&&x.name==='AbortError')return; // another song came in between
+    if(!vd.muted){vd.muted=true;loud=false;songUI();q=vd.play();if(q)q.catch(function(){})}else vd.controls=true})}
+  function noSong(){say('Không tải được nhạc nên video này chưa có tiếng. Chạm lại vào bài hát để thử lại.',"The song didn't load, so this video has no sound yet. Tap the song again to retry.")}
+  function song(k){var same=k===mz;mz=k;store('db-c3m',k);loud=k!=='0';
+    if(mode!=='v')return songUI();
+    if(!TK||!file){ // the video is still being made: play the song by itself
+      if(!loud)hush();else{if(!ear){ear=new Audio();ear.onended=function(){songUI()}}ear.src=sfile(sel.vid?sel.nf:150);[ear,vd].forEach(function(m){var q=m.play();if(q)q.catch(function(){})})}
+      return songUI()}
+    if(same&&!TK.mute){vd.currentTime=0;roll();return songUI()}
+    // the pictures stay, only the sound changes. Playing right away keeps the sound allowed on iPhones
+    var my=++job,T=TK;vd.muted=true;var w=vd.play();if(w)w.catch(function(){});vd.muted=!loud;if(loud)vd.volume=0;bs.disabled=bd.disabled=true;songUI();
+    pack(T).then(function(b){if(my!==job)return;var old=url;file=new File([b],T.name,{type:b.type});url=URL.createObjectURL(b);vd.volume=1;vd.src=url;roll();if(old)URL.revokeObjectURL(old);bs.disabled=bd.disabled=false;say('');if(T.mute)noSong();songUI()})
+      .catch(function(){if(my!==job)return;vd.volume=1;bs.disabled=bd.disabled=false;noSong()})}
+  $('cdg').innerHTML=SONGS.concat([['0','Không nhạc','No music']]).map(function(x){return '<button type="button" data-v="'+x[0]+'">'+A(x[1],x[2])+'</button>'}).join('');
+  $('cdg').addEventListener('click',function(ev){var b=ev.target.closest('button');if(b)song(b.getAttribute('data-v'))});
+  sb.addEventListener('click',function(){loud=vd.muted;roll();songUI()});
 
   // first H.264 setting this device can encode
   function codec(){if(typeof VideoEncoder==='undefined'||typeof VideoFrame==='undefined'||!R3||R3.css)return Promise.resolve(null);
@@ -5291,7 +5363,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     function more(){var pc=Math.round(i/NF*100);note('Đang tạo video… '+pc+'%','Making the video… '+pc+'%');
       if(i<NF)return rest().then(next);
       return en.flush().then(function(){if(bad)throw bad;stop();if(!info||!info.description)throw new Error('no stream header');
-        var ds=info.description,u=ds.buffer?new Uint8Array(ds.buffer,ds.byteOffset,ds.byteLength):new Uint8Array(ds);return mp4(w,h,fr,info,u)})}
+        var ds=info.description,u=ds.buffer?new Uint8Array(ds.buffer,ds.byteOffset,ds.byteLength):new Uint8Array(ds);return {w:w,h:h,fr:fr,info:info,u:u,nf:NF}})}
     return rest().then(next).catch(function(x){stop();throw x})}
 
   function make(){var my=++job,e=look(sel),m=mode;drop();say('');note(m==='v'?'Đang tạo video…':m==='p'?'Đang tạo bản in…':'Đang tạo ảnh…',m==='v'?'Making the video…':m==='p'?'Making the print file…':'Making the photo…');marks();
@@ -5301,21 +5373,23 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
         if(R3.sharp)R3.sharp(m==='p'?1536:1);if(!R3.css)R3.load(e,A);
         if(m==='p')return new Promise(function(ok){sheet(e,A).toBlob(ok,'image/jpeg',.95)}).then(function(b){return b&&sized(b)});
         if(m!=='v')return new Promise(function(ok){photo(e,A,m).toBlob(ok,'image/jpeg',.94)});
-        return codec().then(function(cf){if(cf)return film(e,cf,my);
+        var id=[e.k,e.dk?e.dk.k:'',e.fx?e.fx.k:''].join();
+        if(TK&&TK.id===id)return pack(TK);TK=null;
+        return codec().then(function(cf){$('cdz').hidden=!cf;if(cf)return film(e,cf,my).then(function(T){if(!T||my!==job)return;T.id=id;TK=T;return pack(T)});
           if(my===job){note('');say('Trình duyệt này chưa tạo được video. Bạn vẫn tải được ảnh mặt trước và mặt sau.',"This browser can't make the video. You can still get the front and back photos.")}
           return 0})})
       .then(function(b){if(my!==job||b===0||b===undefined)return;if(!b)throw new Error('empty');
         var n=(sel.fan?'the-fan-db7':sel.cdy?'the-keo-'+sel.k:sel.aye?'the-aye-'+sel.k:'the-dinh-bac-'+sel.k)+(e.dk?'-'+e.dk.k:'')+(e.fx?'-'+e.fx.k:'')+(m==='v'?'.mp4':m==='b'?'-mat-sau.jpg':m==='p'?'-ban-in-15x10cm.jpg':'.jpg');
-        file=new File([b],n,{type:b.type});url=URL.createObjectURL(b);note('');
-        if(m==='v'){vd.src=url;vd.hidden=false;var q=vd.play();if(q)q.catch(function(){vd.controls=true})}else{im.src=url;im.alt=T2(sel.t);im.hidden=false}
+        file=new File([b],n,{type:b.type});if(m==='v')TK.name=n;url=URL.createObjectURL(b);note('');
+        if(m==='v'){hush();vd.src=url;vd.hidden=false;roll();songUI();if(TK.mute)noSong()}else{im.src=url;im.alt=T2(sel.t);im.hidden=false}
         var sh=canShare(file);bs.hidden=!sh;bd.classList.toggle('m',!sh);bs.disabled=bd.disabled=false;
         if(m==='p')say('Mặt trước và mặt sau đúng cỡ thẻ 6,3 × 8,8 cm. In trên giấy ảnh 10 × 15 cm, tỉ lệ 100%, rồi cắt theo vạch.','Front and back at real card size, 6.3 × 8.8 cm. Print on 10 × 15 cm photo paper at 100%, then cut along the marks.');
         else if(touch&&m!=='v')say('Nếu không lưu được, nhấn giữ vào ảnh để lưu.',"If saving doesn't work, press and hold the picture.")})
       .catch(function(){if(my!==job)return;note('');say(m==='v'?'Chưa tạo được video. Hãy thử lại, hoặc tải ảnh.':'Chưa tạo được ảnh. Hãy thử lại.',m==='v'?"The video couldn't be made. Try again, or get the photo.":"The photo couldn't be made. Please try again.")})})}
-  function marks(){[].forEach.call($('cdt').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===mode)});finUI()}
+  function marks(){[].forEach.call($('cdt').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===mode);if(b.getAttribute('data-v')==='v')b.innerHTML=sel.vid?A('Video 8 giây','8 s video'):A('Video 5 giây','5 s video')});$('cdz').hidden=mode!=='v'||typeof VideoEncoder==='undefined';if(mode!=='v')hush();finUI();songUI()}
   function open(){if(sel.wait||!R3)return;if(sel.fan&&!FAN.im){C3X.fan();return}swap=null;tok++;back=document.activeElement;busy=true;mvSync();if(raf){cancelAnimationFrame(raf);raf=0}
     mode=Math.cos(S.y)<0?'b':sel.vid?'v':'f';$('cda').hidden=!inApp;bs.hidden=true;dlg.hidden=false;$('cdx').focus({preventScroll:true});make()}
-  function close(){if(dlg.hidden)return;dlg.hidden=true;job++;drop();
+  function close(){if(dlg.hidden)return;dlg.hidden=true;job++;drop();hush();TK=null;loud=false;
     // give the card on screen its own size and state back
     run=run.then(function(){if(!dlg.hidden)return;if(R3.sharp)R3.sharp(false);return put(sel).then(function(A){if(!dlg.hidden)return;safeLoad(sel,A);thumb(ED.indexOf(sel));busy=false;last=0;wake();mvSync()})});
     if(back&&back.focus)try{back.focus({preventScroll:true})}catch(e){}}
