@@ -253,7 +253,7 @@ html[data-look="light"] #attr .rg.out{stroke:rgba(60,28,20,.26);fill:rgba(60,28,
 .ivs small{font:500 12.5px/1.3 var(--body);color:rgba(255,255,255,.76)}
 .c3d .ivs~.c3s{height:min(calc(100vh - 100px),760px);align-self:start}.c3d .ivs~.c3i{padding-top:16px}
 .ivd{position:fixed;inset:0;z-index:85;background:#0c0405;color:#fff;font-family:var(--body);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
-.ivd[hidden]{display:none}
+.ivd[hidden],.ivd .cr[hidden]{display:none}
 .ivd h2{margin:0;min-height:68px;padding:10px 72px 10px 20px;display:flex;align-items:center;font-size:24px;line-height:1.05;color:#fff;text-shadow:none!important}
 .ivv{position:relative;min-height:0;min-width:0;display:grid;place-items:center;container-type:size}
 .ivv video{display:block;width:min(100cqw,56.25cqh);aspect-ratio:9/16;background:#000 center/cover no-repeat;border-radius:8px}
@@ -261,6 +261,7 @@ html[data-look="light"] #attr .rg.out{stroke:rgba(60,28,20,.26);fill:rgba(60,28,
 @media (max-width:900px){
   .c3d .ivs{padding:calc(10px + env(safe-area-inset-top,0px)) 68px 0 14px;gap:8px}.ivs button{flex:1 1 0;gap:9px;padding:6px 8px 6px 6px}
   .ivs i{width:36px;height:64px}.ivs i:after{transform:scale(.8)}.ivs b{font-size:14.5px}.ivs small{font-size:11.5px}
+  .c3d .ivs{padding-right:0;margin-right:68px}.ivs{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.ivs::-webkit-scrollbar{display:none}.ivs button{flex:0 0 152px;scroll-snap-align:start;scroll-margin-left:14px}
   .c3d .ivs~.c3s{height:500px}.c3d .ivs~.c3i{padding-top:4px}
 }
 @media (max-height:520px) and (orientation:landscape){.ivd{grid-template-rows:minmax(0,1fr) auto}.ivd h2{min-height:0;padding:0;position:absolute;width:1px;height:1px;overflow:hidden}.ivd .cr{padding:4px 70px 6px;font-size:11px}}
@@ -1398,12 +1399,29 @@ html:root[data-look="light"] .bdwm{opacity:.16}
 .cevs{position:absolute;top:4px;left:6px;font-size:11px;color:#3FA2D6;text-shadow:0 0 6px rgba(63,162,214,.8)}
 .cd0 .cevs{left:auto;right:18px;top:3px}
 /* lunar dates and Tết in the fixtures calendar */
+/* a match day has two columns. Left: date, then the competition dot at the bottom. Right: club logo, score or time, result, lunar date. */
 #fxcal .cd0 .cn{font-size:18px;line-height:1.1;font-weight:800;color:var(--ink)}
 #fxcal .cd0.past .cn{opacity:.72}
 #fxcal .cd0.tet .cn{color:#fff}
-#fxcal .cd0.hasb .cbdg{margin-top:16px}
 #fxcal .cd0.today .cn{color:#fff;font-size:16px;opacity:1}
-@media (max-width:520px){#fxcal .cd0{min-height:56px}#fxcal .cd0 .cn{font-size:16px}#fxcal .cd0.today .cn{font-size:14px}#fxcal .cd0.hasb .cbdg{margin-top:17px}}
+#fxcal .cd0 .cdot{top:auto;right:auto;bottom:6px;left:7px}
+#fxcal .cd0 .cevs{right:6px;top:5px}
+#fxcal .cd0.cday .cplus,#fxcal .cd0.cday .bdc{left:19px}
+#fxcal .cd0.hasb{padding:6px 5px 19px}
+#fxcal .cd0.hasb .cbdg{margin:0 0 0 auto}
+#fxcal .cd0.hasb .csc,#fxcal .cd0.hasb .ctm{width:40px;margin:5px -4px 0 auto;text-align:center;white-space:nowrap}
+#fxcal .cd0.hasb .cres{display:grid;margin:4px 8px 0 auto}
+#fxcal .cd0.hasb .tetf{display:none}
+@media (max-width:520px){
+  #fxcal .cd0{min-height:58px}#fxcal .cd0 .cn{font-size:16px}#fxcal .cd0.today .cn{font-size:14px}
+  #fxcal .cd0 .cdot{left:5px;bottom:4px}
+  #fxcal .cd0.cday .cplus,#fxcal .cd0.cday .bdc{left:14px}
+  #fxcal .cd0 .cevs{right:5px;top:23px}
+  #fxcal .cd0.hasb{padding:19px 2px 0}
+  #fxcal .cd0.hasb .cres{position:absolute;left:3px;right:auto;top:23px;margin:0}
+}
+@media (max-width:520px){#fxcal .cd0.hasb{padding-right:0}#fxcal .cd0.hasb .cres{left:2px}}
+@media (max-width:385px){#fxcal .cd0.hasb .cres{left:1px;width:11px;height:11px;font-size:6.5px}}
 .cln{position:absolute;right:5px;bottom:4px;font:600 10px/1 var(--body,inherit);color:var(--muted);letter-spacing:0;white-space:nowrap;z-index:2;pointer-events:none}
 .cln .s{display:none}
 .cln.m1{color:var(--gold);font-weight:800}
@@ -1486,7 +1504,7 @@ html:root[data-look="light"] .cd0.tet .ctm,html:root[data-look="light"] .cd0.tet
 .cd0.hasb .cn{position:absolute;top:5px;left:6px}
 .cd0.hasb.cdnp .cbdg{filter:grayscale(1)}
 .cd0.hasb .cres{position:static;display:inline-grid;margin-left:4px;vertical-align:3px}
-@media (max-width:520px){.cd0.hasb .cres{position:absolute;left:auto;right:3px;top:3px;bottom:auto;margin:0;width:13px;height:13px;font-size:7px}.cd0.hasb:has(.cres) .cdot{display:none}.cbdg{width:22px;height:22px;font-size:7.5px;margin-top:12px}.cbdg.l3{font-size:6.5px}.cd0.hasb .cn{top:3px;left:4px}}
+@media (max-width:520px){.cd0.hasb .cres{position:absolute;left:auto;right:3px;top:3px;bottom:auto;margin:0;width:13px;height:13px;font-size:7px}.cbdg{width:22px;height:22px;font-size:7.5px;margin-top:12px}.cbdg.l3{font-size:6.5px}.cd0.hasb .cn{top:3px;left:4px}}
 .cbdg.cimg{background:none;box-shadow:none;width:32px;height:32px}.cbdg.cimg img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
 @media (max-width:520px){.cbdg.cimg{width:24px;height:24px}}
 /* ===== Glass menu and matchday pill (23/12/2026) ===== */
@@ -1850,7 +1868,7 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
   <h2 id="ivt"></h2>
   <button class="xx" id="ivx" type="button" aria-label="Đóng / Close">✕</button>
   <div class="ivv"><video id="ivm" controls playsinline preload="none"></video><p class="vde" id="ive" role="alert" hidden><span class="v">Không tải được video. Kiểm tra mạng rồi bấm phát lại.</span><span class="e">The video didn't load. Check your connection and press play again.</span></p></div>
-  <p class="cr"><span class="v">Các cô gái trong video là hình tạo bằng AI, không phải người thật.</span><span class="e">The girls in the videos are AI-made pictures, not real people.</span></p>
+  <p class="cr" id="ivc"><span class="v">Các cô gái trong video là hình tạo bằng AI, không phải người thật.</span><span class="e">The girls in the videos are AI-made pictures, not real people.</span></p>
 </div>
 
 <!-- Goal videos: opened by any element with data-vid or ndb7.space/#goal. The clips are listed in the script, search "GOAL VIDEOS" -->
@@ -5674,16 +5692,17 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     var open=screen($('c3d'),$('c3x'),'#card');if(want&&C3X.fan)setTimeout(C3X.fan,0);if(aye&&C3X.aye)setTimeout(function(){C3X.aye(keo)},0);if(clip&&C3X.clip)setTimeout(C3X.clip,0);
     document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cardopen]');if(!b)return;open();if(b.getAttribute('data-cardopen')==='fan'&&C3X.fan)C3X.fan()})})();
 
-  /* INTRO VIDEOS, above the card. Nothing loads before a fan taps; then it plays with sound. */
+  /* INTRO VIDEOS, above the card, newest first. real = no AI-made people in it, so no AI line. Nothing loads before a fan taps; then it plays with sound. */
   (function(){
-  var IV=[{f:'video/the-dinh-bac-1.mp4',i:'img/intro-the-dinh-bac',d:'0:48',t:['Cẩn thận, xem là đổ',"Careful, you'll fall"]},
+  var IV=[{f:'video/khoanh-khac-1.mp4',i:'img/intro-khoanh-khac',d:'0:27',real:1,t:['Khoảnh khắc','Worth keeping']},
+    {f:'video/the-dinh-bac-1.mp4',i:'img/intro-the-dinh-bac',d:'0:48',t:['Cẩn thận, xem là đổ',"Careful, you'll fall"]},
     {f:'video/mot-tam-nua-thoi-1.mp4',i:'img/intro-mot-tam-nua-thoi',d:'0:40',t:['Một tấm nữa thôi','Just one more card']}];
   var bar=$('ivs'),dlg=$('ivd'),v=$('ivm'),err=$('ive'),back=null;if(!bar||!dlg)return;
   bar.innerHTML=IV.map(function(x,i){return '<button type="button" data-v="'+i+'"><i style="background-image:url('+x.i+'-s.webp)" aria-hidden="true"></i><span class="x"><b>'+A(x.t[0],x.t[1])+'</b><small>Video '+x.d+'</small></span></button>'}).join('');
   function stop(){v.pause();if(v.hasAttribute('src')){v.removeAttribute('src');v.load()}}
   function close(){if(dlg.hidden)return;dlg.hidden=true;stop();if(C3X.hold)C3X.hold(false);if(back&&back.focus)back.focus({preventScroll:true})}
   bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var x=IV[+b.getAttribute('data-v')];back=b;
-    $('ivt').innerHTML=A(x.t[0],x.t[1]);err.hidden=true;dlg.hidden=false;if(C3X.hold)C3X.hold(true);
+    $('ivt').innerHTML=A(x.t[0],x.t[1]);$('ivc').hidden=!!x.real;err.hidden=true;dlg.hidden=false;if(C3X.hold)C3X.hold(true);
     v.poster=x.i+'.webp';v.src=x.f;v.muted=false;var q=v.play();if(q)q.catch(function(){});$('ivx').focus({preventScroll:true})});
   $('ivx').addEventListener('click',close);
   v.addEventListener('error',function(){if(v.hasAttribute('src'))err.hidden=false});v.addEventListener('playing',function(){err.hidden=true});
