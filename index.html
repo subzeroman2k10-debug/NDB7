@@ -223,6 +223,29 @@ html[data-look="light"] #attr .rg.out{stroke:rgba(60,28,20,.26);fill:rgba(60,28,
 .xx{appearance:none;position:absolute;z-index:4;top:calc(12px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(20,8,8,.72);color:#fff;font-size:18px;cursor:pointer}
 .xx:focus-visible,.vd button:focus-visible{outline:3px solid #f4c443;outline-offset:2px}
 @media (max-width:900px){.c3d .c3{align-items:start;align-content:start}.c3d .c3s{height:510px}.c3d .c3i{padding:4px 16px calc(24px + env(safe-area-inset-bottom,0px))}}
+/* ===== Card intro videos (26/12/2026): a strip above the card, and a tall player ===== */
+.ivs{grid-column:1/-1;display:flex;gap:10px;min-width:0;padding:calc(12px + env(safe-area-inset-top,0px)) 74px 4px max(28px,calc((100vw - 1240px)/2))}
+.ivs button{appearance:none;display:flex;align-items:center;gap:14px;flex:0 1 330px;min-width:0;padding:8px 16px 8px 8px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(20,8,8,.5);color:#fff;text-align:left;cursor:pointer}
+.ivs button:hover{border-color:#f4c443}
+.ivs button:focus-visible,.ivd button:focus-visible{outline:3px solid #f4c443;outline-offset:2px}
+.ivs i{position:relative;flex:none;width:45px;height:80px;border-radius:6px;background:#2a0a0c center/cover no-repeat}
+.ivs i:after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#f4c443 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M10.5 8v10l8-5z' fill='%232a0a0c'/%3E%3C/svg%3E")}
+.ivs span.x{display:grid;gap:4px;min-width:0}
+.ivs b{font:700 18px/1.15 var(--display);text-wrap:balance}
+.ivs small{font:500 12.5px/1.3 var(--body);color:rgba(255,255,255,.76)}
+.c3d .ivs~.c3s{height:min(calc(100vh - 100px),760px);align-self:start}.c3d .ivs~.c3i{padding-top:16px}
+.ivd{position:fixed;inset:0;z-index:85;background:#0c0405;color:#fff;font-family:var(--body);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.ivd[hidden]{display:none}
+.ivd h2{margin:0;min-height:68px;padding:10px 72px 10px 20px;display:flex;align-items:center;font-size:24px;line-height:1.05;color:#fff;text-shadow:none!important}
+.ivv{position:relative;min-height:0;min-width:0;display:grid;place-items:center;container-type:size}
+.ivv video{display:block;width:min(100cqw,56.25cqh);aspect-ratio:9/16;background:#000 center/cover no-repeat;border-radius:8px}
+.ivd .cr{margin:0;padding:10px 20px 14px;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.72);text-align:center}
+@media (max-width:900px){
+  .c3d .ivs{padding:calc(10px + env(safe-area-inset-top,0px)) 68px 0 14px;gap:8px}.ivs button{flex:1 1 0;gap:9px;padding:6px 8px 6px 6px}
+  .ivs i{width:36px;height:64px}.ivs i:after{transform:scale(.8)}.ivs b{font-size:14.5px}.ivs small{font-size:11.5px}
+  .c3d .ivs~.c3s{height:500px}.c3d .ivs~.c3i{padding-top:4px}
+}
+@media (max-height:520px) and (orientation:landscape){.ivd{grid-template-rows:minmax(0,1fr) auto}.ivd h2{min-height:0;padding:0;position:absolute;width:1px;height:1px;overflow:hidden}.ivd .cr{padding:4px 70px 6px;font-size:11px}}
 /* ===== Goal videos (23/12/2026) ===== */
 .vd{position:fixed;inset:0;z-index:85;background:#0c0405;color:#fff;font-family:var(--body);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 .vdh{display:flex;align-items:center;gap:12px 20px;min-height:68px;padding:10px 72px 10px 20px}
@@ -1726,6 +1749,7 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
 <div class="c3d" id="c3d" hidden role="dialog" aria-modal="true" aria-label="Thẻ 3D / 3D card"><button class="xx" id="c3x" type="button" aria-label="Đóng / Close">✕</button><div class="c3o">
   <!-- living 3D card: editions are listed in the script, search "3D CARD EDITIONS" -->
   <div class="c3" id="c3">
+    <div class="ivs" id="ivs" role="group" aria-label="Video giới thiệu thẻ / Card videos"></div>
     <div class="c3s">
       <div class="c3sh" aria-hidden="true"></div>
       <div class="c3c" id="c3c" role="button" tabindex="0"></div>
@@ -1770,6 +1794,14 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
     <div class="psa"><div><button type="button" class="m" id="cds"><span class="v">Chia sẻ / Lưu</span><span class="e">Share / Save</span></button><button type="button" id="cdb"><span class="v">Tải về</span><span class="e">Download</span></button></div><p id="cdm" aria-live="polite"></p></div>
   </div>
 </div></div>
+
+<!-- Card intro videos: tall player, opened from the strip above the card. Listed in the script, search "INTRO VIDEOS" -->
+<div class="ivd" id="ivd" hidden role="dialog" aria-modal="true" aria-labelledby="ivt">
+  <h2 id="ivt"></h2>
+  <button class="xx" id="ivx" type="button" aria-label="Đóng / Close">✕</button>
+  <div class="ivv"><video id="ivm" controls playsinline preload="none"></video><p class="vde" id="ive" role="alert" hidden><span class="v">Không tải được video. Kiểm tra mạng rồi bấm phát lại.</span><span class="e">The video didn't load. Check your connection and press play again.</span></p></div>
+  <p class="cr"><span class="v">Các cô gái trong video là hình tạo bằng AI, không phải người thật.</span><span class="e">The girls in the videos are AI-made pictures, not real people.</span></p>
+</div>
 
 <!-- Goal videos: opened by any element with data-vid or ndb7.space/#goal. The clips are listed in the script, search "GOAL VIDEOS" -->
 <div class="vd" id="vd" hidden role="dialog" aria-modal="true" aria-labelledby="vdth">
@@ -5232,6 +5264,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     // give the card on screen its own size and state back
     run=run.then(function(){if(!dlg.hidden)return;if(R3.sharp)R3.sharp(false);return put(sel).then(function(A){if(!dlg.hidden)return;safeLoad(sel,A);thumb(ED.indexOf(sel));busy=false;last=0;wake()})});
     if(back&&back.focus)try{back.focus({preventScroll:true})}catch(e){}}
+  C3X.hold=function(on){busy=on;if(on){if(raf){cancelAnimationFrame(raf);raf=0}}else{last=0;wake()}}; // rests the card while an intro video plays
   C3X.dl=open;$('c3dl').addEventListener('click',open);$('cdx').addEventListener('click',close);
   dlg.addEventListener('click',function(e){if(e.target===dlg)close()});
   window.addEventListener('hashchange',close);
@@ -5456,7 +5489,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
       if(from!==null&&location.hash===from&&(leaving||!dlg.hidden))STAY=true;
       leaving=false;from=null;if(!dlg.hidden)hide()});
     // on window, so it runs before the poster maker's own handler and leaves the keys to it when it is on top
-    window.addEventListener('keydown',function(e){if(dlg.hidden||!$('psd').hidden||!$('cdd').hidden||!$('fcd').hidden)return;
+    window.addEventListener('keydown',function(e){if(dlg.hidden||!$('psd').hidden||!$('cdd').hidden||!$('fcd').hidden||!$('ivd').hidden)return;
       if(e.key==='Escape'){e.stopPropagation();close()}
       else if(e.key==='Tab'){var f=[].filter.call(dlg.querySelectorAll('button,a[href],video,[tabindex="0"]'),function(b){return b.offsetParent}),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}},true);
     if(location.hash===hash)setTimeout(show,0);
@@ -5465,6 +5498,24 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
   (function(){var want=location.hash==='#fan',keo=location.hash==='#keo',aye=keo||location.hash==='#aye';if(want||aye)history.replaceState(null,'','#card'); // direct links: ndb7.space/#fan, ndb7.space/#aye and ndb7.space/#keo (candy cards)
     var open=screen($('c3d'),$('c3x'),'#card');if(want&&C3X.fan)setTimeout(C3X.fan,0);if(aye&&C3X.aye)setTimeout(function(){C3X.aye(keo)},0);
     document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cardopen]');if(!b)return;open();if(b.getAttribute('data-cardopen')==='fan'&&C3X.fan)C3X.fan()})})();
+
+  /* INTRO VIDEOS, above the card. Nothing loads before a fan taps; then it plays with sound. */
+  (function(){
+  var IV=[{f:'video/the-dinh-bac-1.mp4',i:'img/intro-the-dinh-bac',d:'0:48',t:['Cẩn thận, xem là đổ',"Careful, you'll fall"]},
+    {f:'video/mot-tam-nua-thoi-1.mp4',i:'img/intro-mot-tam-nua-thoi',d:'0:40',t:['Một tấm nữa thôi','Just one more card']}];
+  var bar=$('ivs'),dlg=$('ivd'),v=$('ivm'),err=$('ive'),back=null;if(!bar||!dlg)return;
+  bar.innerHTML=IV.map(function(x,i){return '<button type="button" data-v="'+i+'"><i style="background-image:url('+x.i+'-s.webp)" aria-hidden="true"></i><span class="x"><b>'+A(x.t[0],x.t[1])+'</b><small>Video '+x.d+'</small></span></button>'}).join('');
+  function stop(){v.pause();if(v.hasAttribute('src')){v.removeAttribute('src');v.load()}}
+  function close(){if(dlg.hidden)return;dlg.hidden=true;stop();if(C3X.hold)C3X.hold(false);if(back&&back.focus)back.focus({preventScroll:true})}
+  bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var x=IV[+b.getAttribute('data-v')];back=b;
+    $('ivt').innerHTML=A(x.t[0],x.t[1]);err.hidden=true;dlg.hidden=false;if(C3X.hold)C3X.hold(true);
+    v.poster=x.i+'.webp';v.src=x.f;v.muted=false;var q=v.play();if(q)q.catch(function(){});$('ivx').focus({preventScroll:true})});
+  $('ivx').addEventListener('click',close);
+  v.addEventListener('error',function(){if(v.hasAttribute('src'))err.hidden=false});v.addEventListener('playing',function(){err.hidden=true});
+  window.addEventListener('hashchange',close);
+  window.addEventListener('keydown',function(e){if(dlg.hidden)return;if(e.key==='Escape'){e.stopPropagation();close()}
+    else if(e.key==='Tab'){e.preventDefault();(document.activeElement===v?$('ivx'):v).focus()}},true);
+  })();
 
   /* GOAL VIDEOS. One entry per clip; "game" clips play one after the other in this order.
      Every file stays under 25 MB (GitHub's upload limit). mb = size shown before anything is loaded. */
