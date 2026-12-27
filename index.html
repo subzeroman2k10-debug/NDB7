@@ -1013,6 +1013,7 @@ html:root[data-look="night"]{--pur:#8b6cf0}
 /* ===== batch Nov 2026 ===== */
 :root{--teal:#14a89a}html:root[data-look="night"]{--teal:#2cc4b4}
 .tag.t-ACC{background:var(--teal)}
+:root{--cup:#b8570a}.tag.t-CUP{background:var(--cup)}
 /* calendar: today = gold dot, next = glowing frame + tag, selected = plain outline */
 .cd0.today{box-shadow:none}
 .cd0.today .cn{background:var(--gold);color:#241500;border-radius:50%;width:1.75em;height:1.75em;display:inline-grid;place-items:center;opacity:1;font-weight:800}
@@ -1271,6 +1272,17 @@ html:root[data-look="light"] .bdwm{opacity:.16}
 .cpop .cph{display:flex;align-items:center;gap:8px}
 .cmulti{margin-left:auto;border:1px solid var(--gold);background:rgba(233,175,78,.12);color:var(--gold);border-radius:999px;padding:2px 9px;font:700 11px var(--body);cursor:pointer}
 .cpe[hidden]{display:none}
+/* last match | next match, side by side; one above the other on phones */
+#fxcal .cpops{position:relative;z-index:1;display:grid;gap:10px;margin-top:12px}
+#fxcal .cpops .cpop{margin-top:0;justify-content:flex-start;min-width:0}
+#fxcal .cpops .eyebrow{color:var(--gold);font-weight:700}
+#fxcal .cnxb{border-color:var(--line);background:var(--sunk)}
+.nextm:empty{display:none}
+.cnxd{color:var(--gold);font-weight:700}
+@media (min-width:521px){#fxcal .cpops.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #fxcal .cpops.two .cpt{font-size:19px}#fxcal .cpops.two .cpt .res{width:18px;height:18px;font-size:9px;vertical-align:2px;margin-left:1px}
+  #fxcal .cpops.two .cpe:has(.cd){grid-template-columns:minmax(0,1fr)}#fxcal .cpops.two .cpe:has(.cd)>.cd{grid-column:1;grid-row:auto;justify-self:start;margin-top:4px}}
+@media (min-width:521px) and (max-width:640px){#fxcal .cpops.two .cpop{padding:12px 11px}#fxcal .cpops.two .cpt{font-size:18px}}
 .cpe:has(.cd){grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
 .cpe:has(.cd)>*:not(.cd){grid-column:1}
 .cpe:has(.cd)>.cd{grid-column:2;grid-row:1 / span 3;align-self:center;margin:0}
@@ -1722,7 +1734,7 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
       <div id="lt-view" role="tabpanel"><div class="eyebrow" id="lt-name"></div>
         <div class="tbl"><table><thead><tr id="lt-head"></tr></thead><tbody id="lt-body"></tbody></table></div>
         <div class="note" style="margin-top:8px" id="lt-note"></div></div>
-      <div class="ltc"><span class="v"><b>Cúp Quốc gia:</b> vòng 1/8 gặp TP. Đồng Nai, dự kiến 12–14/02/2027. Đá loại trực tiếp nên không có BXH.</span><span class="e"><b>National Cup:</b> last 16 v TP. Đồng Nai, expected 12–14 Feb 2027. It's a knockout, so there's no table.</span></div>
+      <div class="ltc"><span class="v"><b>Cúp Quốc gia:</b> vòng 1/8 gặp TP. Đồng Nai, 19:15 thứ Ba 19/01/2027, SVĐ Hàng Đẫy. Đá loại trực tiếp nên không có BXH.</span><span class="e"><b>National Cup:</b> last 16 v TP. Đồng Nai, Tue 19 Jan 2027, 19:15, Hàng Đẫy Stadium. It's a knockout, so there's no table.</span></div>
     </div>
     <div class="pick" id="s-pick"></div>
     <div class="panel" id="s-view"></div>
@@ -2241,7 +2253,7 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
     pan.addEventListener('touchstart',function(){hold=true;clearTimeout(pan.__ht);pan.__ht=setTimeout(function(){hold=false},8000)},{passive:true});
   })();
   // ---------- matches ----------
-  var C={SC:L("Siêu cúp Quốc gia – Thaco","Super Cup – Thaco"),VL1:"V.League 1",ACLE:"AFC Champions League Elite",ACC:L("Shopee Cup (ASEAN Club Championship)","Shopee Cup (ASEAN Club Championship)"),FAC:L("FIFA ASEAN Cup 2026","2026 FIFA ASEAN Cup"),FR:L("Giao hữu quốc tế","International friendly"),CC:"Casper Cup 2026",ACL2:"AFC Champions League Two",AC:L("Giải vô địch Đông Nam Á 2026","2026 ASEAN Championship"),U23:L("VCK U23 châu Á 2026","2026 AFC U-23 Asian Cup")};
+  var C={CUP:L("Cúp Quốc gia","National Cup"),SC:L("Siêu cúp Quốc gia – Thaco","Super Cup – Thaco"),VL1:"V.League 1",ACLE:"AFC Champions League Elite",ACC:L("Shopee Cup (ASEAN Club Championship)","Shopee Cup (ASEAN Club Championship)"),FAC:L("FIFA ASEAN Cup 2026","2026 FIFA ASEAN Cup"),FR:L("Giao hữu quốc tế","International friendly"),CC:"Casper Cup 2026",ACL2:"AFC Champions League Two",AC:L("Giải vô địch Đông Nam Á 2026","2026 ASEAN Championship"),U23:L("VCK U23 châu Á 2026","2026 AFC U-23 Asian Cup")};
   var VN=L("Việt Nam","Vietnam"),CA="Công An Hà Nội";
   var MT=[["25/12/26","VL1",CA,"Bắc Ninh",5,2,"W",null,60,2,1,1,"bn",0,L("Đá chính","Started")],
     ["21/12/26","VL1","SHB Đà Nẵng",CA,2,3,"W",null,90,0,1,0,"dn",0,L("Đá chính","Started")],
@@ -2781,7 +2793,7 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
       '<div class="grid2"><div>'+H4(L("Thay người · CAHN","Substitutes · CAHN"))+subs(SC)+'<div class="note" style="margin:8px 0 2px">'+L("Dự bị không vào sân","Unused")+'</div>'+bench(BC)+'</div>'+
         '<div>'+H4(L("Thay người · Ninh Bình","Substitutes · Ninh Bình"))+subs(SN)+'<div class="note" style="margin:8px 0 2px">'+L("Dự bị không vào sân","Unused")+'</div>'+bench(BN)+'</div></div>'+
       '<div class="grid2"><div>'+H4(L("BXH V.League 1 sau vòng 10 · nhóm đầu","V.League 1 after round 10 · top 7"))+gt+'<p class="note">'+L("CAHN đá ít hơn một trận. Trước trận: Ninh Bình hạng 3 (16 điểm), CAHN hạng 4 (15 điểm).","CAHN have a game in hand. Before the game: Ninh Bình 3rd (16 pts), CAHN 4th (15 pts).")+'</p></div>'+
-        '<div>'+H4(L("Đối đầu","Head-to-head"))+kv([[L("7 trận gần nhất","Last 7 games"),L("Ninh Bình thắng 1 · CAHN thắng 6","Ninh Bình 1 win · CAHN 6 wins")],[L("Lượt về · khung 09–11/04/2027","Return game · 9–11 Apr 2027"),"CAHN – Ninh Bình"]])+
+        '<div>'+H4(L("Đối đầu","Head-to-head"))+kv([[L("7 trận gần nhất","Last 7 games"),L("Ninh Bình thắng 1 · CAHN thắng 6","Ninh Bình 1 win · CAHN 6 wins")],[L("Lượt về · tháng 5/2027 · chờ xác nhận ngày","Return game · May 2027 · date to be confirmed"),"CAHN – Ninh Bình"]])+
         '<div class="note" style="margin:10px 0 2px">'+L("Lịch tiếp theo của CAHN","CAHN's next fixtures")+'</div>'+kv([[L("10/12/2026 · 19:30 · Shopee Cup","10 Dec 2026 · 19:30 · Shopee Cup"),"CAHN – PKR Svay Rieng"],[L("13/12/2026 · 19:15 · V.League 1","13 Dec 2026 · 19:15 · V.League 1"),"CAHN – Hoàng Anh Gia Lai"]])+'</div></div>'+
       '<div class="note">'+L("Nguồn: Sofascore.","Source: Sofascore.")+'</div>'},
     kwr:function(){
@@ -3204,26 +3216,34 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
     ["2027-01-10","19:15","VL1","Hà Nội",CA,HD,L("Vòng 14 · derby Thủ đô","Round 14 · Hanoi derby")],
     ["2027-01-15","19:15","VL1",CA,"Thành Phố Đồng Nai",HD,L("Vòng 15","Round 15")],
     ["2027-01-24","18:00","VL1","Hải Phòng",CA,L("SVĐ Lạch Tray, Hải Phòng","Lạch Tray Stadium"),L("Vòng 16","Round 16")],
-    ["2027-01-29","19:15","VL1",CA,"Thép Xanh Nam Định",HD,L("Vòng 18 · đá sớm","Round 18 · brought forward")],
+    ["2027-01-19","19:15","CUP",CA,"Thành Phố Đồng Nai",HD,L("Vòng 1/8","Last 16")],
     ["2027-02-21","19:15","VL1",CA,"SHB Đà Nẵng",HD,L("Vòng 17","Round 17")],
+    ["2027-02-28","19:15","VL1",CA,"Thép Xanh Nam Định",HD,L("Vòng 18","Round 18")],
     ["2027-03-08","18:00","VL1","Bắc Ninh",CA,L("SVĐ Việt Yên, Bắc Ninh","Việt Yên Stadium"),L("Vòng 19 · chuyển sang 27/04 nếu CAHN vào vòng 1/8 ACLE","Round 19 · moves to 27 Apr if CAHN reach the ACLE last 16")],
-    ["2027-03-14","18:00","VL1","Công An TP.HCM",CA,L("SVĐ Bình Dương","Bình Dương Stadium"),L("Vòng 20","Round 20")],
+    ["2027-03-14","19:15","VL1","Công An TP.HCM",CA,L("SVĐ Thống Nhất, TP.HCM","Thống Nhất Stadium, HCMC"),L("Vòng 20","Round 20")],
     ["2027-03-20","19:15","VL1",CA,"Sông Lam Nghệ An",HD,L("Vòng 21","Round 21")],
-    ["2027-04","17:00","VL1","Thanh Hoá",CA,L("SVĐ Thanh Hoá","Thanh Hoá Stadium"),L("Vòng 22 · khung 02–04/04","Round 22 · window 2–4 Apr")],
-    ["2027-04","19:15","VL1",CA,"Ninh Bình",HD,L("Vòng 23 · khung 09–11/04","Round 23 · window 9–11 Apr")],
-    ["2027-04","17:00","VL1","Hoàng Anh Gia Lai",CA,L("SVĐ Pleiku, Gia Lai","Pleiku Stadium"),L("Vòng 24 · khung 23–25/04","Round 24 · window 23–25 Apr")],
-    ["2027-05-02","18:00","VL1",CA,"Thể Công – Viettel",HD,L("Vòng 25","Round 25")],
-    ["2027-05-09","18:00","VL1","Hồng Lĩnh Hà Tĩnh",CA,L("SVĐ Hà Tĩnh","Hà Tĩnh Stadium"),L("Vòng 26 · vòng cuối","Round 26 · final round")]];
+    ["2027-04","17:00","VL1","Thanh Hoá",CA,L("SVĐ Thanh Hoá","Thanh Hoá Stadium"),L("Vòng 22","Round 22")],
+    ["2027-05","19:15","VL1",CA,"Ninh Bình",HD,L("Vòng 23","Round 23")],
+    ["2027-05","17:00","VL1","Hoàng Anh Gia Lai",CA,L("SVĐ Pleiku, Gia Lai","Pleiku Stadium"),L("Vòng 24","Round 24")],
+    ["2027-05","19:15","VL1",CA,"Thể Công – Viettel",HD,L("Vòng 25","Round 25")],
+    ["2027-05","18:00","VL1","Hồng Lĩnh Hà Tĩnh",CA,L("SVĐ Hà Tĩnh","Hà Tĩnh Stadium"),L("Vòng 26 · vòng cuối","Round 26 · final round")]];
   // soonest first; games without a set date close their month, postponed games come after the others that day
   function fxKey(f){return (f[0].length===7?f[0]+'-99':f[0])+(/hoãn/.test(String(f[6]))?'z':'')}
   FIX.sort(function(a,b){return fxKey(a)<fxKey(b)?-1:fxKey(a)>fxKey(b)?1:0});
-  var FXC={VL1:"V.League 1",ACLE:"AFC Champions League Elite",ACC:"Shopee Cup",NT:L("Đội tuyển Việt Nam","Vietnam")};
+  var FXC={VL1:"V.League 1",ACLE:"AFC Champions League Elite",ACC:"Shopee Cup",NT:L("Đội tuyển Việt Nam","Vietnam"),CUP:L("Cúp Quốc gia","National Cup")};
+  var TBCD=L("Chờ xác nhận ngày","Date to be confirmed");
   var MV=["Tháng 1","Tháng 2","Tháng 3","Tháng 4","Tháng 5","Tháng 6","Tháng 7","Tháng 8","Tháng 9","Tháng 10","Tháng 11","Tháng 12"],ME=["January","February","March","April","May","June","July","August","September","October","November","December"];
   var DV=["CN","T2","T3","T4","T5","T6","T7"],DE=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   function today(){var d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
   function fxDate(f){var p=f[0].split('-');return p.length===3?new Date(+p[0],p[1]-1,+p[2]):null}
   function daysTo(f){var d=fxDate(f);return d?Math.round((d-today())/864e5):null}
   function upcoming(){return FIX.filter(function(f){var n=daysTo(f);return n==null||n>=0})}
+  // the next match to be played: skips postponed games, games with a result, and games that kicked off over 2h15 ago (Vietnam time)
+  function nextFx(ok){var now=Date.now(),t=today();return FIX.filter(function(f){var p=f[0].split('-');
+    if(/hoãn/.test(String(f[6]))||(ok&&!ok(f)))return false;
+    if(p.length<3)return new Date(+p[0],+p[1],1)>t;
+    if(MT.some(function(m){return m[1]===f[2]&&m[0]===p[2]+'/'+p[1]+'/'+p[0].slice(2)}))return false;
+    return f[1]?Date.parse(f[0]+'T'+f[1]+':00+07:00')+81e5>now:Date.parse(f[0]+'T00:00:00+07:00')+864e5>now})[0]||null}
   function cdown(n){return n===0?L("Hôm nay","Today"):n===1?L("Ngày mai","Tomorrow"):L("còn "+n+" ngày","in "+n+" days")}
   // ---- lunar calendar (Vietnam, UTC+7): first day of each lunar month, starting with month 11 of Ất Tỵ; add new months at the end ----
   var LN0=11,LN1=2025,LNS=['2025-12-20','2026-01-19','2026-02-17','2026-03-19','2026-04-17','2026-05-17','2026-06-15','2026-07-14','2026-08-13','2026-09-11','2026-10-10','2026-11-09','2026-12-09','2027-01-08','2027-02-06','2027-03-08','2027-04-07','2027-05-06','2027-06-05'];
@@ -3249,12 +3269,12 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
     list.forEach(function(f,i){var p=f[0].split('-'),mk=p[0]+'-'+p[1],d=fxDate(f),n=daysTo(f),ln=d&&lunar(f[0]);
       if(mk!==lastM){h+='<div class="fxm">'+L(MV[p[1]-1]+' '+p[0],ME[p[1]-1]+' '+p[0])+'</div>';lastM=mk}
       var home=f[3]===CA||f[3]===VN;
-      h+='<div class="fxr'+(i===0?' next':'')+'"><div class="fxd">'+(d?'<b class="num">'+p[2]+'</b><span>'+L(DV[d.getDay()],DE[d.getDay()])+'</span>'+(ln?'<span class="fxl">'+L('ÂL ','Lunar ')+ln.d+'/'+ln.m+'</span>':''):'<b>–</b><span>'+L("Chưa xếp ngày","Date TBC")+'</span>')+'</div>'+
+      h+='<div class="fxr'+(i===0?' next':'')+'"><div class="fxd">'+(d?'<b class="num">'+p[2]+'</b><span>'+L(DV[d.getDay()],DE[d.getDay()])+'</span>'+(ln?'<span class="fxl">'+L('ÂL ','Lunar ')+ln.d+'/'+ln.m+'</span>':''):'<b>–</b>')+'</div>'+
         '<div class="fxt"><div class="teams"><span'+(home?' class="me"':'')+'>'+f[3]+'</span> <span class="vs">v</span> <span'+(!home?' class="me"':'')+'>'+f[4]+'</span></div>'+
-        '<div class="comp"><span class="tag t-'+f[2]+'">'+FXC[f[2]]+'</span>'+(ln&&ln.tet!=null?' <span class="tag tettag">'+lnTet(ln)+'</span>':'')+(f[6]?' · '+f[6]:'')+(f[5]?' · '+f[5]:'')+'</div></div>'+
+        '<div class="comp"><span class="tag t-'+f[2]+'">'+FXC[f[2]]+'</span>'+(ln&&ln.tet!=null?' <span class="tag tettag">'+lnTet(ln)+'</span>':'')+(f[6]?' · '+f[6]:'')+(d?'':' · <b>'+TBCD+'</b>')+(f[5]?' · '+f[5]:'')+'</div></div>'+
         '<div class="fxk">'+(f[1]?'<b class="num">'+f[1]+'</b>':'')+(n!=null?'<span>'+cdown(n)+'</span>':'')+'</div></div>'});
     $('fx').innerHTML=h}
-  $('fx-pick').innerHTML=[["all",L("Tất cả","All")],["VL1","V.League 1"],["ACLE","AFC Champions League Elite"],["ACC","Shopee Cup"],["NT",L("Đội tuyển","Vietnam")],["EV",L("Sự kiện","Events")]].map(function(c){return '<button class="chip" data-fx="'+c[0]+'" aria-pressed="'+(c[0]==='all')+'">'+c[1]+'</button>'}).join('');
+  $('fx-pick').innerHTML=[["all",L("Tất cả","All")],["VL1","V.League 1"],["ACLE","AFC Champions League Elite"],["ACC","Shopee Cup"],["CUP",L("Cúp Quốc gia","National Cup")],["NT",L("Đội tuyển","Vietnam")],["EV",L("Sự kiện","Events")]].map(function(c){return '<button class="chip" data-fx="'+c[0]+'" aria-pressed="'+(c[0]==='all')+'">'+c[1]+'</button>'}).join('');
   [].forEach.call(document.querySelectorAll('[data-fx]'),function(b){b.addEventListener('click',function(){fxFilter=b.getAttribute('data-fx');
     [].forEach.call(document.querySelectorAll('[data-fx]'),function(o){o.setAttribute('aria-pressed',o===b)});renderFx()})});
   $('fx-more').addEventListener('click',function(){fxAll=!fxAll;renderFx()});
@@ -3268,7 +3288,7 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
     o.innerHTML='<div class="hmzb"><div class="bar"><b></b><button class="lbb" id="hmz-x" aria-label="Close">✕</button></div><img src="'+v.img+'" alt="" style="max-height:82vh;width:auto;margin:auto;border-radius:10px"><div class="note">'+v.cr+'</div></div>';o.hidden=false;$('hmz-x').addEventListener('click',function(){o.hidden=true});o.onclick=function(ev){if(ev.target===o)o.hidden=true}},true);
   function ccat(c){return NTC[c]?'NT':c==='SC'?'VL1':c}
   var EVCOL='#3FA2D6';
-  function ccol(c){return c==='EV'?EVCOL:NTC[c]?'var(--green)':c==='VL1'||c==='SC'?'var(--red)':c==='ACC'?'var(--teal)':'var(--pur)'}
+  function ccol(c){return c==='EV'?EVCOL:NTC[c]?'var(--green)':c==='VL1'||c==='SC'?'var(--red)':c==='ACC'?'var(--teal)':c==='CUP'?'var(--cup)':'var(--pur)'}
   function cname(c){return c==='EV'?L('Sự kiện','Event'):C[c]||FXC[c]||c}
   var CAL={};  // 'YYYY-MM-DD' -> [events]
   MT.forEach(function(m){var p=m[0].split('/'),k='20'+p[2]+'-'+p[1]+'-'+p[0];(CAL[k]=CAL[k]||[]).push({r:1,m:m,c:m[1],opp:m[11]?m[3]:m[2]})});
@@ -3278,7 +3298,15 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
   function cpass(e){return fxFilter==='all'||ccat(e.c)===fxFilter}
   var tdy=today(),cy=tdy.getFullYear(),cm=tdy.getMonth(),csel=null,fxView=store('db-fxv')==='list'?'list':'cal',popT=0;
   function ymd(y,m,d){return y+'-'+('0'+(m+1)).slice(-2)+'-'+('0'+d).slice(-2)}
-  var nextKey=(function(){var n=upcoming().filter(function(f){return f[0].split('-').length===3})[0];return n?n[0]:null})();
+  var nextKey=(function(){var n=nextFx(function(f){return f[0].length===10});return n?n[0]:null})();
+  // the last match with a result, and the box beside it with the next one (both follow the competition filter)
+  function lastKey(){return Object.keys(CAL).filter(function(k){return CAL[k].some(function(e){return e.r&&e.m[4]!=null&&cpass(e)})}).sort().pop()||null}
+  function nextBox(){var f=nextFx(function(f){return fxFilter==='all'||f[2]===fxFilter});if(!f)return '';
+    var d=fxDate(f),p=f[0].split('-'),n=daysTo(f),ln=d&&lunar(f[0]);
+    return '<div class="cpop cnxb"><div class="eyebrow">'+L('Trận tiếp theo','Next match')+'</div><div class="note cph">'+(d?dayLb(f[0])+'<span class="cnxd">'+cdown(n)+'</span>':'<span>'+L(MV[p[1]-1]+'/'+p[0],ME[p[1]-1]+' '+p[0])+' · '+TBCD+'</span>')+'</div>'+lnLine(ln)+
+      '<div class="cpe"><div><span class="tag" style="background:'+ccol(f[2])+'">'+cname(f[2])+'</span>'+(f[6]?' <span class="note">· '+f[6]+'</span>':'')+'</div><div class="cpt">'+f[3]+' <span class="vs">v</span> '+f[4]+'</div><div class="note">'+[f[1],f[5]].filter(Boolean).join(' · ')+'</div></div></div>'}
+  function dayLb(k){var p=k.split('-'),d=new Date(+p[0],p[1]-1,+p[2]);return L(DV[d.getDay()]+' '+p[2]+'/'+p[1]+'/'+p[0],d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}
+  function lnLine(ln){return ln?'<div class="note">'+(ln.tet!=null?'<span class="tag tettag">'+lnTet(ln)+'</span> ':'')+lnFull(ln)+'</div>':''}
   function evHtml(e){if(e.ev){var v=e.ev,ko=new Date(v.d+'T'+v.t+':00+07:00'),up=ko.getTime()>Date.now();
       return '<div class="cpe evpe"><button class="evimg" data-evz="'+EVS.indexOf(v)+'" aria-label="Poster"><img src="'+v.img+'" alt="" loading="lazy" decoding="async"></button><div class="evtx"><div><span class="tag" style="background:'+EVCOL+'">★ '+cname('EV')+'</span></div>'+
         '<div class="cpt">'+v.ttl+'</div><div class="note">'+v.sub+' · '+v.t+' · '+v.place+'</div><div class="note"><a class="det" href="'+v.url+'" target="_blank" rel="noopener">'+L('Xem bài đăng ↗','View post ↗')+'</a><span class="evcr"> · '+v.cr+'</span></div></div>'+
@@ -3294,8 +3322,8 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
       '<div class="cd num" data-ko="'+ko.getTime()+'" data-hastime="'+(f[1]?1:0)+'"></div></div>'}
   function tickPop(){[].forEach.call(document.querySelectorAll('#fxcal-pop .cd'),function(b){var s=Math.max(0,Math.floor((+b.getAttribute('data-ko')-Date.now())/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),mi=Math.floor(s%3600/60);
     b.innerHTML=[[d,'ngày','days'],[h,'giờ','hrs'],[mi,'phút','min']].map(function(x){return '<span>'+(x[0]<10?'0':'')+x[0]+'<small>'+L(x[1],x[2])+'</small></span>'}).join('')})}
-  function showPop(k){csel=k;var evs=(CAL[k]||[]).filter(cpass),p=k.split('-'),d=new Date(+p[0],p[1]-1,+p[2]),ln=lunar(k);
-    $('fxcal-pop').innerHTML=evs.length?'<div class="note cph">'+L(DV[d.getDay()]+' '+p[2]+'/'+p[1]+'/'+p[0],d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}))+(k===nextKey?' · <b style="color:var(--gold)">'+L('Trận tiếp theo','Next match')+'</b>':'')+'</div>'+(ln?'<div class="note">'+(ln.tet!=null?'<span class="tag tettag">'+lnTet(ln)+'</span> ':'')+lnFull(ln)+'</div>':'')+evs.map(evHtml).join(''):'';
+  function showPop(k){csel=k;var evs=(CAL[k]||[]).filter(cpass),ln=lunar(k);
+    $('fxcal-pop').innerHTML=evs.length?(k===lastKey()?'<div class="eyebrow">'+L('Trận gần nhất','Latest match')+'</div>':k===nextKey?'<div class="eyebrow">'+L('Trận tiếp theo','Next match')+'</div>':'')+'<div class="note cph">'+dayLb(k)+'</div>'+lnLine(ln)+evs.map(evHtml).join(''):'';
     $('fxcal-pop').hidden=!evs.length;tickPop();
     [].forEach.call(document.querySelectorAll('.cdet'),function(b){b.addEventListener('click',function(){showMatch(b.getAttribute('data-cm'))})});
     [].forEach.call(document.querySelectorAll('#fxcal .cday'),function(c){c.classList.toggle('sel',c.getAttribute('data-k')===k)})}
@@ -3331,8 +3359,8 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
    '2027-01':['boar','Ares',L('Thần chiến tranh · tháng có derby Thủ đô Hà Nội – CAHN (10/01)','God of war · the Hanoi derby (10 Jan)')],
    '2027-02':['owl','Athena',L('Trí tuệ và chiến thuật · hai trận cuối vòng phân hạng ACLE','Wisdom and tactics · the last two ACLE league-stage games')],
    '2027-03':['swan','Apollo',L('Thần ánh sáng · tái ngộ SLNA, đội bóng quê nhà (20/03)','God of light · SLNA, the home-province club, again (20 Mar)')],
-   '2027-04':['tortoise','Hermes',L('Lịch dày: vòng 22–24, Shopee Cup, có thể ACLE vòng 1/8','A packed month: rounds 22–24, Shopee Cup, possibly the ACLE last 16')],
-   '2027-05':['eagle','Zeus',L('Vua các vị thần · hai vòng cuối V.League, đua ngôi vô địch','King of the gods · the last two V.League rounds and the title race')]};
+   '2027-04':['tortoise','Hermes',L('Vòng 22 V.League, Shopee Cup, có thể ACLE vòng 1/8','V.League round 22, Shopee Cup, possibly the ACLE last 16')],
+   '2027-05':['eagle','Zeus',L('Vua các vị thần · bốn vòng cuối V.League, đua ngôi vô địch','King of the gods · the last four V.League rounds and the title race')]};
   function mythAdd(){var k=cy+'-'+('0'+(cm+1)).slice(-2),m=MYTH[k];if(!m)return;var fx=$('fxcal');
     var h=document.createElement('div');h.className='mythh';h.innerHTML='<div class="mrow"><span class="em">'+mkMyth(m[0])+'</span><span class="god">'+m[1]+'</span></div><div class="why">'+m[2]+'</div>';
     fx.querySelector('.cmon').after(h);var w=document.createElement('div');w.className='mythwm';w.setAttribute('aria-hidden','true');w.innerHTML=mkMyth(m[0]).replace(/id="m(g|f)"/g,'id="w$1"').replace(/url\(#m(g|f)\)/g,'url(#w$1)');fx.appendChild(w)}
@@ -3368,9 +3396,9 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
     var tot=lead+dim;for(var x=1;tot%7;x++,tot++)h+='<div class="cd0 out"><span class="cn">'+x+'</span></div>';
     h+='</div>';
     var mk=cy+'-'+('0'+(cm+1)).slice(-2),tbc=FIX.filter(function(f){return f[0]===mk&&(fxFilter==='all'||f[2]===fxFilter)});
-    var tbcH=tbc.length?'<details class="ctbc2"'+(window.innerWidth>640?' open':'')+'><summary><span class="bdg">'+tbc.length+'</span><span>'+L(tbc.length+' trận chưa xếp ngày cụ thể trong tháng này',tbc.length+(tbc.length>1?' matches':' match')+' without a fixed date this month')+'</span><span class="chev">▾</span></summary>'+tbc.map(function(f){return '<div class="ctbr"><span class="cdot s" style="background:'+ccol(f[2])+'"></span><b>'+f[3]+' <span class="vs">v</span> '+f[4]+'</b><span class="note">'+[f[6],f[1]].filter(Boolean).join(' · ')+'</span></div>'}).join('')+'<div class="ctbr note">'+L('Lịch dự kiến theo VPF, 12/11/2026.','Provisional VPF schedule, 12 Nov 2026.')+'</div></details>':'';h=h.replace('<!--TBC-->',tbcH);
-    h+='<div class="cpop" id="fxcal-pop" hidden></div>';
-    h+='<div class="legend clg"><span><i style="background:var(--red)"></i>V.League 1</span><span><i style="background:var(--pur)"></i>'+L('Cúp châu lục','Continental cups')+'</span><span><i style="background:var(--teal)"></i>Shopee Cup</span><span><i style="background:var(--green)"></i>'+L('Đội tuyển','Vietnam')+'</span><span><i style="background:#3FA2D6"></i>★ '+L('Sự kiện','Events')+'</span><span><i class="ring"></i>'+L('Hôm nay','Today')+'</span><span><span class="lnk">8</span>'+L('Âm lịch','Lunar date')+'</span><span><i class="rmk"></i>'+L('Rằm','Full moon (15th)')+'</span>'+(h.indexOf('cd0 tet')>0?'<span><i style="background:#c8202a"></i>Tết</span>':'')+'<span class="lgr">'+L('Kết quả:','Result:')+' <span class="res W">'+L('T','W')+'</span> <span class="res D">'+L('H','D')+'</span> <span class="res L">'+L('B','L')+'</span></span></div>';
+    var tbcH=tbc.length?'<details class="ctbc2"'+(window.innerWidth>640?' open':'')+'><summary><span class="bdg">'+tbc.length+'</span><span>'+L(tbc.length+' trận trong tháng này chờ xác nhận ngày',tbc.length+(tbc.length>1?' matches':' match')+' this month, date to be confirmed')+'</span><span class="chev">▾</span></summary>'+tbc.map(function(f){return '<div class="ctbr"><span class="cdot s" style="background:'+ccol(f[2])+'"></span><b>'+f[3]+' <span class="vs">v</span> '+f[4]+'</b><span class="note">'+[f[6],f[1],TBCD].filter(Boolean).join(' · ')+'</span></div>'}).join('')+'<div class="ctbr note">'+L('Lịch chính thức của VPF, 27/12/2026.','Official VPF schedule, 27 Dec 2026.')+'</div></details>':'';h=h.replace('<!--TBC-->',tbcH);
+    var nb=nextBox();h+='<div class="cpops'+(nb?' two':'')+'"><div class="cpop" id="fxcal-pop" hidden></div>'+nb+'</div>';
+    h+='<div class="legend clg"><span><i style="background:var(--red)"></i>V.League 1</span><span><i style="background:var(--pur)"></i>'+L('Cúp châu lục','Continental cups')+'</span><span><i style="background:var(--teal)"></i>Shopee Cup</span><span><i style="background:var(--cup)"></i>'+L('Cúp Quốc gia','National Cup')+'</span><span><i style="background:var(--green)"></i>'+L('Đội tuyển','Vietnam')+'</span><span><i style="background:#3FA2D6"></i>★ '+L('Sự kiện','Events')+'</span><span><i class="ring"></i>'+L('Hôm nay','Today')+'</span><span><span class="lnk">8</span>'+L('Âm lịch','Lunar date')+'</span><span><i class="rmk"></i>'+L('Rằm','Full moon (15th)')+'</span>'+(h.indexOf('cd0 tet')>0?'<span><i style="background:#c8202a"></i>Tết</span>':'')+'<span class="lgr">'+L('Kết quả:','Result:')+' <span class="res W">'+L('T','W')+'</span> <span class="res D">'+L('H','D')+'</span> <span class="res L">'+L('B','L')+'</span></span></div>';
     $('fxcal').innerHTML=h;mythAdd();
     var nd=new Date();if(cy!==nd.getFullYear()||cm!==nd.getMonth()){var w=document.createElement('div');w.className='calnoww';w.innerHTML='<button class="calnow" id="calnow" title="'+('0'+nd.getDate()).slice(-2)+'/'+('0'+(nd.getMonth()+1)).slice(-2)+'"><b></b>'+L('Hôm nay','Today')+'</button>';$('fxcal').querySelector('.cmon').after(w);
       $('calnow').addEventListener('click',function(){var t=new Date();cy=t.getFullYear();cm=t.getMonth();csel=null;renderCal();var f=$('fxcal');f.classList.remove('flick');void f.offsetWidth;f.classList.add('flick')})}
@@ -3380,6 +3408,7 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
     [].forEach.call(document.querySelectorAll('#fxcal .cday'),function(c){c.addEventListener('click',function(){showPop(c.getAttribute('data-k'))});c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();showPop(c.getAttribute('data-k'))}})});
     var pick=csel&&CAL[csel]&&csel.slice(0,7)===mk?csel:(nextKey&&nextKey.slice(0,7)===mk&&(CAL[nextKey]||[]).some(cpass)?nextKey:null);
     if(!pick){var ks=Object.keys(CAL).filter(function(k){return k.slice(0,7)===mk&&CAL[k].some(cpass)}).sort();pick=ks.filter(function(k){return k>=tk})[0]||ks[ks.length-1]||null}
+    if(!csel&&(!pick||pick===nextKey))pick=lastKey()||pick;  // the next match has its own box, so start with the last one
     if(pick)showPop(pick)}
   function setFxView(v){fxView=v;store('db-fxv',v);[].forEach.call(document.querySelectorAll('[data-fxv]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-fxv')===v)});
     $('fxcal').hidden=v!=='cal';$('fx').hidden=v==='cal';if(v==='cal'){$('fx-more').hidden=true;renderCal()}else renderFx()}
@@ -3420,8 +3449,8 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
     var bh=popBaseH();if(bh)p.style.minHeight=bh+'px'}
   window.addEventListener('resize',function(){popBase=0;fixPop()});
   setFxView(fxView);setInterval(tickPop,30000);
-  (function(){var nx=upcoming()[0];if(!nx)return;var d=fxDate(nx),n=daysTo(nx);
-    $('nextm').innerHTML='<span class="eyebrow">'+L("Trận tiếp theo","Next match")+'</span><b>'+nx[3]+' – '+nx[4]+'</b><span class="note">'+(d?L(nx[0].split('-').reverse().join('/'),d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})):'')+(nx[1]?' · '+nx[1]:'')+' · '+FXC[nx[2]]+(n!=null?' · '+cdown(n):'')+'</span>'})();
+  (function(){var nx=nextFx();if(!nx)return;var d=fxDate(nx),n=daysTo(nx);
+    $('nextm').innerHTML='<span class="eyebrow">'+L("Trận tiếp theo","Next match")+'</span><b>'+nx[3]+' – '+nx[4]+'</b><span class="note">'+(d?L(nx[0].split('-').reverse().join('/'),d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})):TBCD)+(nx[1]?' · '+nx[1]:'')+' · '+FXC[nx[2]]+(n!=null?' · '+cdown(n):'')+'</span>'})();
 
   // recent results list (paged like fixtures)
   var resN=10,curM=(MT.filter(function(m){return m[12]})[0]||[])[12]||'tw';
@@ -3983,7 +4012,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     tick();setInterval(tick,1000)})();
 
   // ---- live countdown to the next match, in the latest-match box ----
-  (function(){var nx=upcoming()[0];if(!nx||!nx[1]||!fxDate(nx)||!$('nextm'))return;
+  (function(){var nx=nextFx();if(!nx||!nx[1]||!fxDate(nx)||!$('nextm'))return;
     var ko=new Date(nx[0]+'T'+nx[1]+':00+07:00'),box=document.createElement('div');box.className='cd num';$('nextm').appendChild(box);
     function u(){var s=Math.floor((ko-new Date())/1000);box.hidden=s<=0;if(s<=0)return;
       box.innerHTML=[[Math.floor(s/86400),'ngày','days'],[Math.floor(s%86400/3600),'giờ','hrs'],[Math.floor(s%3600/60),'phút','min'],[s%60,'giây','sec']].map(function(x){return '<span>'+(x[0]<10?'0':'')+x[0]+'<small>'+L(x[1],x[2])+'</small></span>'}).join('')}
