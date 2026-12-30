@@ -1320,6 +1320,44 @@ html:root[data-look="light"] .bdwm{opacity:.16}
 @media (max-width:420px){.cpe .cd>span{min-width:36px;font-size:16px;padding:4px 4px}}
 .tag.bdtag{background:var(--gold);color:#241500}
 .hnom{display:inline-block;margin-left:8px;font:700 10px var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--gold);border:1px dashed var(--gold);border-radius:999px;padding:1px 7px;vertical-align:2px}
+/* ===== trophy shelf (Kệ cúp), honours page, Dec 2026 ===== */
+.shf{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(255,214,140,.2);border-top-color:rgba(255,214,140,.38);color:#f6ecea;background:radial-gradient(90% 70% at 50% 100%,rgba(179,18,28,.38),transparent 70%),linear-gradient(180deg,rgba(18,7,7,.94),rgba(40,11,12,.9) 72%,rgba(24,8,8,.96));box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.shf-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 22px 0;position:relative;z-index:3;pointer-events:none}
+.shf-h .note{color:#d9c9c4}
+.shf-w{position:relative;margin-top:-46px}
+.shf-w::before{content:"";position:absolute;left:0;right:0;top:318px;height:46px;background:linear-gradient(180deg,rgba(255,226,170,.17),rgba(255,226,170,.03));border-top:1px solid rgba(255,226,170,.55)}
+.shf-w::after{content:"";position:absolute;left:0;right:0;top:364px;height:7px;background:linear-gradient(180deg,#f8dc92,#a87420 60%,#4a2a08);box-shadow:0 10px 22px rgba(0,0,0,.6),0 0 24px rgba(242,191,58,.25);pointer-events:none}
+.shf-r{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:46px 12px 20px;margin:0;list-style:none;position:relative;z-index:1}
+.shf-r li{min-width:0}
+.sit{appearance:none;background:none;border:0;padding:22px 0 0;margin:0;width:100%;color:inherit;font:inherit;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sit:focus-visible{outline:2px solid var(--gold);outline-offset:-4px;border-radius:12px}
+.sit .bm{position:absolute;left:50%;top:-46px;width:170%;height:330px;margin-left:-85%;filter:blur(9px);pointer-events:none;opacity:.6;transition:opacity .3s}
+.sit .bm::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,234,186,.62),rgba(255,222,160,.18) 62%,transparent 96%);clip-path:polygon(43% 0,57% 0,84% 100%,16% 100%)}
+.sit .st{position:relative;height:250px;width:100%;display:flex;align-items:flex-end;justify-content:center;z-index:2}
+.sit .tw{position:relative;display:block;transition:transform .35s cubic-bezier(.2,.8,.3,1),filter .35s;transform-origin:50% 100%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
+.sit .tw img{display:block;width:auto;max-width:none}
+.sit .gl{position:absolute;inset:0;overflow:hidden;-webkit-mask:var(--i) center/100% 100% no-repeat;mask:var(--i) center/100% 100% no-repeat;pointer-events:none}
+.sit .gl::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:42%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:translateX(-160%) skewX(-18deg)}
+.sit .rf{height:44px;width:100%;overflow:hidden;display:flex;justify-content:center;-webkit-mask:linear-gradient(180deg,rgba(0,0,0,.34),transparent 90%);mask:linear-gradient(180deg,rgba(0,0,0,.34),transparent 90%)}
+.sit .rf img{display:block;width:auto;max-width:none;align-self:flex-start;transform:scaleY(-1);filter:blur(1.2px)}
+.sit .nm{padding:24px 4px 0;line-height:1.25;position:relative;z-index:2}
+.sit .nm b{font:700 18px/1.1 var(--display);display:block;color:#fff;transition:color .25s}
+.sit .nm small{display:block;margin-top:5px;font-size:12px;color:#b5a29e}
+.sit .x2{position:absolute;right:-22px;top:46px;font:800 20px/1.2 var(--display);color:#2a1503;background:linear-gradient(180deg,#ffe79a,#e0a52a);border-radius:999px;padding:3px 9px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.sit.on .bm,.sit:focus-visible .bm{opacity:1}
+.sit.on .tw,.sit:focus-visible .tw{transform:translateY(-12px) perspective(700px) rotateY(-13deg) scale(1.06);filter:drop-shadow(0 18px 16px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(255,205,96,.45))}
+.sit.on .nm b{color:var(--gold)}
+@media (hover:hover) and (pointer:fine){.sit:hover .bm{opacity:1}.sit:hover .tw{transform:translateY(-12px) perspective(700px) rotateY(-13deg) scale(1.06);filter:drop-shadow(0 18px 16px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(255,205,96,.45))}.sit:hover .nm b{color:var(--gold)}}
+.shf-d{display:none;gap:6px;justify-content:center;padding:0 0 14px}
+.shf-d i{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.28);transition:width .25s,background .25s}.shf-d i.a{width:20px;background:var(--gold)}
+.hico3.pic{background:radial-gradient(circle at 50% 35%,rgba(255,220,150,.24),rgba(20,8,8,.5) 72%)}
+.hico3.pic img{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;z-index:1}
+@media (max-width:1100px){.shf-r{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;padding-left:0;padding-right:0}.shf-r::-webkit-scrollbar{display:none}.shf-r li{flex:0 0 172px;scroll-snap-align:center}.shf-d{display:flex}}
+@media (max-width:640px){.shf-h{padding:14px 16px 0}}
+@media (prefers-reduced-motion:no-preference){.sit .gl::after{animation:shfg 9s ease-in-out infinite;animation-delay:calc(var(--n)*.55s + 1s)}.sit .tw img,.sit .x2{animation:shfu .6s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--n)*70ms)}}
+@media (prefers-reduced-motion:reduce){.sit .tw,.sit .bm{transition:none}}
+@keyframes shfg{0%,72%{transform:translateX(-160%) skewX(-18deg)}92%,100%{transform:translateX(320%) skewX(-18deg)}}
+@keyframes shfu{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
 /* honours popover (Nov 2026) */
 .hico3.hclk{cursor:pointer}
 .hico3.hclk:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -1819,6 +1857,7 @@ html[data-look="light"] .gsw,html[data-look="light"] .nav .in{--glass:rgba(96,8,
 <section data-page="honours" hidden>
   <div class="sec">
     <div class="head"><h2><span class="v">Danh hiệu</span><span class="e">Honours</span></h2><span class="note"><span class="v">10 danh hiệu tập thể · 7 giải cá nhân</span><span class="e">10 team honours · 7 individual awards</span></span></div>
+    <div class="shf" id="shf"></div>
     <div class="grid3 hon" id="hon"></div>
     <div class="note"><span class="v">Số danh hiệu (10) gồm các chức vô địch và hạng ba; ngôi á quân được liệt kê nhưng không tính.</span><span class="e">Trophy count (10) = titles and third places; the runner-up finish is listed but not counted.</span></div>
     <div class="head" style="margin-top:14px"><h2><span class="v">Hành trình</span><span class="e">Timeline</span></h2></div>
@@ -3910,8 +3949,11 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
   var HON=[[A("Câu lạc bộ","Club"),[["",A("Vô địch V.League 1","V.League 1"),CA+" · 2025–26"],["",A("Cúp Quốc gia","Vietnamese National Cup"),CA+" · 2024–25"],["",A("Siêu cúp Quốc gia – Thaco ×2","Super Cup – Thaco ×2"),CA+" · 2024/25, 2025/26"],["",A("Vô địch V.League 2","V.League 2"),"Quảng Nam · 2023"],["s",A("ASEAN Club Championship, á quân","ASEAN Club Championship, runner-up"),CA+" · 2024–25"]]],
     [A("Đội tuyển","International"),[["",A("Vô địch Đông Nam Á","ASEAN Championship"),A("Việt Nam · 2026","Vietnam · 2026")],["",A("HCV SEA Games","SEA Games gold"),A("U22 Việt Nam","Vietnam U22")+" · Bangkok 2025"],["",A("Vô địch U23 Đông Nam Á","ASEAN U-23 Championship"),U23+" · Indonesia 2025"],["b",A("Hạng ba U23 châu Á","AFC U-23 Asian Cup, third"),U23+" · "+A("Ả Rập Xê Út","Saudi Arabia")+" 2026"],["b",A("Hạng ba U19 Đông Nam Á","AFF U-19 Championship, third"),A("U19 Việt Nam","Vietnam U19")+" · Indonesia 2022"]]],
     [A("Cá nhân","Individual"),[["n",A("Đề cử Nam VĐV của năm","Nominated, Male Athlete of the Year")+'<span class="hnom">'+A("Đang chờ kết quả","Awaiting result")+'</span>',"Cúp Chiến Thắng 2026"],["n",A("Đề cử Quả bóng vàng Việt Nam","Nominated, Vietnam Golden Ball")+'<span class="hnom">'+A("Đang chờ kết quả","Awaiting result")+'</span>',A("2026 · kèm đề cử Cầu thủ trẻ xuất sắc","2026 · also nominated for Best Young Player")],["",A("Cầu thủ xuất sắc nhất giải Đông Nam Á","ASEAN Championship MVP"),"2026"],["",A("Vua phá lưới giải Đông Nam Á","ASEAN Championship top scorer"),A("2026 · đồng hạng với Nguyễn Xuân Son","2026 · shared with Nguyễn Xuân Son")],["",A("Vua phá lưới U23 châu Á","AFC U-23 Asian Cup top scorer"),"2026"],["",A("Cầu thủ trẻ xuất sắc nhất V.League 1","V.League 1 Best Young Player"),"2025–26"],["",A("Đội hình tiêu biểu V.League 1","V.League 1 Team of the Season"),"2025–26"],["",A("Cầu thủ xuất sắc nhất U23 Đông Nam Á","ASEAN U-23 Championship MVP"),"2025"],["",A("Cầu thủ xuất sắc nhất V.League 2","V.League 2 Player of the Year"),A("2023 · trẻ nhất từng đoạt giải","2023 · youngest winner")]]]];
+  // Trophy pictures: our own 3D models, img/cup-<name>.webp, keyed by HON order.
+  var CUP={0:'vl1',1:'nc',2:'sc',3:'v2',5:'aff',6:'sea',7:'u23',13:'wr',14:'wr'};
+  function cupIcon(k,c){return '<span class="hico3 pic" style="--gl:'+(HMET[c]||HMET['']).glow+'"><img src="img/cup-'+CUP[k]+'.webp" alt="" loading="lazy" decoding="async"></span>'}
   var hk=0,HPH=window.HPHOTO||{};
-  $('hon').innerHTML=HON.map(function(g){return '<div class="panel"><h3 style="margin-bottom:10px">'+g[0]+'</h3><ul>'+g[1].map(function(i){var k=hk++;return '<li>'+(HPH[k]?'<span class="hico3 hpi" style="--gl:'+(HMET[i[0]]||HMET['']).glow+';background-image:url('+HPH[k].src+')" data-hp="'+k+'" role="button" tabindex="0"></span>':mkIcon(HTYPE[k]||'star',i[0],k))+'<span>'+i[1]+'<small>'+i[2]+'</small></span></li>'}).join('')+'</ul></div>'}).join('');
+  $('hon').innerHTML=HON.map(function(g){return '<div class="panel"><h3 style="margin-bottom:10px">'+g[0]+'</h3><ul>'+g[1].map(function(i){var k=hk++;return '<li>'+(HPH[k]?'<span class="hico3 hpi" style="--gl:'+(HMET[i[0]]||HMET['']).glow+';background-image:url('+HPH[k].src+')" data-hp="'+k+'" role="button" tabindex="0"></span>':CUP[k]?cupIcon(k,i[0]):mkIcon(HTYPE[k]||'star',i[0],k))+'<span>'+i[1]+'<small>'+i[2]+'</small></span></li>'}).join('')+'</ul></div>'}).join('');
   // ---------- honours: tooltip + popover (Nov 2026) ----------
   function hpZoom(k){var p=HPH[k],o=$('hmz');if(!p)return;o.innerHTML='<div class="hmzb"><div class="bar"><b></b><button class="lbb" id="hmz-x" aria-label="Close">✕</button></div><img src="'+p.src+'" alt="" style="max-height:80vh;width:auto;margin:auto;border-radius:10px">'+(p.cr?'<div class="note">'+p.cr+'</div>':'')+'</div>';o.hidden=false;$('hmz-x').addEventListener('click',function(){o.hidden=true});o.onclick=function(ev){if(ev.target===o)o.hidden=true}}
   var HSITE={'vnexpress.net':'VnExpress','cand.vn':'Báo CAND','vpf.vn':'VPF','bongda24h.vn':'Bongda24h','vff.org.vn':'VFF','tdtt.gov.vn':'Cục TDTT','qdnd.vn':'QĐND','baodanang.vn':'Báo Đà Nẵng','hanoimoi.vn':'Hà Nội Mới','thanhnien.vn':'Thanh Niên','sggp.org.vn':'SGGP','laodong.vn':'Lao Động','baoquangtri.vn':'Báo Quảng Trị','tuoitre.vn':'Tuổi Trẻ','24h.com.vn':'24h','vov.vn':'VOV','vietnamnet.vn':'VietNamNet','vietnamplus.vn':'VietnamPlus','baolaocai.vn':'Báo Lào Cai','wikipedia.org':'Wikipedia','tienphong.vn':'Tiền Phong','baovanhoa.vn':'Báo Văn Hoá','znews.vn':'Znews','facebook.com':'Facebook','youtube.com':'YouTube','youtu.be':'YouTube'};
@@ -3981,12 +4023,12 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
   var hlis=document.querySelectorAll('#hon li');
   var htip=document.createElement('div');htip.className='htip';htip.setAttribute('role','tooltip');htip.hidden=true;document.body.appendChild(htip);
   var hpop=document.createElement('div');hpop.className='hpop';hpop.setAttribute('role','dialog');hpop.hidden=true;document.body.appendChild(hpop);
-  var hcur=-1,hlast=null,canHover=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var hcur=-1,hlast=null,hanc=null,canHover=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
   function hplace(el,ic,gap){var r=ic.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight,vw=document.documentElement.clientWidth,vh=window.innerHeight;
     var x=Math.min(Math.max(12,r.left+r.width/2-w/2),vw-w-12),y=r.bottom+gap;if(y+h>vh-10&&r.top-gap-h>10)y=r.top-gap-h;
     el.style.left=x+'px';el.style.top=y+'px';el.style.setProperty('--ax',Math.max(18,Math.min(w-18,r.left+r.width/2-x))+'px');el.classList.toggle('up',y<r.top)}
-  function hclose(){if(hpop.hidden)return;hpop.hidden=true;if(hcur>=0&&hlis[hcur])hlis[hcur].classList.remove('hon-on');hcur=-1;if(hlast){try{hlast.focus({preventScroll:true})}catch(e){}hlast=null}}
-  function hopen(k,ic){var inf=HINFO[k];if(!inf)return;htip.hidden=true;if(hcur===k){hclose();return}hclose();hcur=k;hlast=ic;
+  function hclose(){if(hpop.hidden)return;hpop.hidden=true;if(hcur>=0&&hlis[hcur])hlis[hcur].classList.remove('hon-on');[].forEach.call(document.querySelectorAll('.sit.on'),function(x){x.classList.remove('on')});hcur=-1;if(hlast){try{hlast.focus({preventScroll:true})}catch(e){}hlast=null}}
+  function hopen(k,ic,anc){var inf=HINFO[k];if(!inf)return;htip.hidden=true;if(hcur===k){hclose();return}hclose();hcur=k;hanc=anc||ic;hlast=anc?anc.closest('.sit'):ic;
     var li=hlis[k],t=li.querySelector('span:not(.hico3)'),nm=t.cloneNode(true),sm=nm.querySelector('small'),sub=sm?sm.innerHTML:'';if(sm)sm.remove();[].forEach.call(nm.querySelectorAll('.hnom'),function(x){x.remove()});
     var lk=inf[2].slice(0,4).map(function(u){return u.replace(/^http:\/\//,'https://')}),big=ic.cloneNode(true);big.removeAttribute('tabindex');big.removeAttribute('role');big.removeAttribute('data-hp');big.removeAttribute('aria-label');big.classList.add('hpbig');
     var ph=inf[3];hpop.innerHTML='<button class="hpx" aria-label="Close">✕</button><div class="hphd"></div>'+(ph&&ph.p?'<div class="hpgrid"><figure class="hpph pt" role="button" tabindex="0" aria-label="Zoom"><img src="'+ph.src+'" alt="" decoding="async"><figcaption>'+ph.cr+'</figcaption></figure><p class="hpsum">'+inf[1]+'</p></div>':(ph?'<figure class="hpph"><img src="'+ph.src+'" alt=""><figcaption>'+ph.cr+'</figcaption></figure>':'')+'<p class="hpsum">'+inf[1]+'</p>')+
@@ -3994,7 +4036,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
       (lk.length?'<div class="hplk"><a class="hpmain" href="'+lk[0]+'" target="_blank" rel="noopener">'+A("Đọc thêm","Read more")+' · '+hsite(lk[0])+' ↗</a>'+(lk.length>1?'<div class="hpmore">'+lk.slice(1).map(function(u){var s=hsite(u);return '<a href="'+u+'" target="_blank" rel="noopener">'+(s==='YouTube'?'▶ ':'')+s+(s==='YouTube'?'':' ↗')+'</a>'}).join('<i>·</i>')+'</div>':'')+'</div>':'');
     var hd=hpop.querySelector('.hphd');hd.appendChild(big);var tx=document.createElement('div');tx.innerHTML='<b>'+nm.innerHTML+'</b><small>'+sub+'</small>';hd.appendChild(tx);
     hpop.style.setProperty('--gl',ic.style.getPropertyValue('--gl'));hpop.setAttribute('aria-label',nm.textContent);
-    hpop.hidden=false;hplace(hpop,ic,12);li.classList.add('hon-on');var pr=hpop.getBoundingClientRect();if(pr.bottom>window.innerHeight-8)window.scrollBy({top:pr.bottom-window.innerHeight+16,behavior:'smooth'});
+    hpop.hidden=false;hplace(hpop,hanc,12);if(anc)hlast.classList.add('on');else li.classList.add('hon-on');var pr=hpop.getBoundingClientRect();if(pr.bottom>window.innerHeight-8)window.scrollBy({top:pr.bottom-window.innerHeight+16,behavior:'smooth'});
     hpop.querySelector('.hpx').addEventListener('click',function(e){e.stopPropagation();hclose()});
     var z=hpop.querySelector('.hpzoom');if(z)z.addEventListener('click',function(){hclose();hpZoom(k)});
     var pz=hpop.querySelector('.hpph.pt');if(pz){var zz=function(){var o=$('hmz');hclose();o.innerHTML='<div class="hmzb"><div class="bar"><b></b><button class="lbb" id="hmz-x" aria-label="Close">✕</button></div><img src="'+ph.src+'" alt="" style="max-height:82vh;width:auto;margin:auto;border-radius:10px"><div class="note">'+ph.cr+'</div></div>';o.hidden=false;$('hmz-x').addEventListener('click',function(){o.hidden=true});o.onclick=function(ev){if(ev.target===o)o.hidden=true}};pz.addEventListener('click',function(e){e.stopPropagation();zz()});pz.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();zz()}})}
@@ -4005,10 +4047,29 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     ic.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();hopen(k,ic)}});
     if(canHover){ic.addEventListener('mouseenter',function(){if(hcur===k)return;htip.innerHTML=HINFO[k][0]+'<em>'+A("Bấm để xem thêm","Click for more")+'</em>';htip.hidden=false;hplace(htip,ic,8)});
       ic.addEventListener('mouseleave',function(){htip.hidden=true})}});
+  // ---------- trophy shelf: [HON index, name, line below, width, height], oldest first. A new title = one more row. ----------
+  (function(){var box=$('shf');if(!box)return;
+    var SH=[[3,A("V.League 2","V.League 2"),"2023 · Quảng Nam",79,224],
+      [1,A("Cúp Quốc gia","National Cup"),"2024–25 · CAHN",95,223],
+      [7,A("U23 Đông Nam Á","ASEAN U-23"),A("2025 · U23 Việt Nam","2025 · Vietnam U23"),84,230],
+      [2,A("Siêu cúp Quốc gia","Super Cup"),"2024/25 &amp; 2025/26",70,224],
+      [6,A("Vàng SEA Games 33","SEA Games 33 gold"),A("2025 · U22 Việt Nam","2025 · Vietnam U22"),116,220],
+      [0,A("V.League 1","V.League 1"),"2025–26 · CAHN",104,228],
+      [5,A("Vô địch Đông Nam Á","ASEAN Championship"),A("2026 · Việt Nam","2026 · Vietnam"),155,230]];
+    box.innerHTML='<div class="shf-h"><h3>'+A("Kệ cúp","Trophy shelf")+'</h3><span class="note">2023 – 2026</span></div><div class="shf-w"><ul class="shf-r">'+SH.map(function(t,i){var src='img/cup-'+CUP[t[0]]+'.webp',im='<img src="'+src+'" alt="" width="'+t[3]+'" height="'+t[4]+'" style="height:'+t[4]+'px" loading="lazy" decoding="async">';
+      return '<li><button type="button" class="sit" data-k="'+t[0]+'" aria-haspopup="dialog" style="--n:'+i+'"><span class="bm"></span><span class="st"><span class="tw" style="--i:url('+src+')">'+im+'<span class="gl"></span>'+(t[0]===2?'<span class="x2">×2</span>':'')+'</span></span><span class="rf" aria-hidden="true">'+(t[0]===6?'':im)+'</span><span class="nm"><b>'+t[1]+'</b><small>'+t[2]+'</small></span></button></li>'}).join('')+'</ul></div><div class="shf-d" aria-hidden="true">'+SH.map(function(){return '<i></i>'}).join('')+'</div>';
+    var row=box.querySelector('.shf-r'),sits=box.querySelectorAll('.sit'),dots=box.querySelectorAll('.shf-d i');
+    function dot(){var m=row.scrollWidth-row.clientWidth,n=m>0?Math.round(row.scrollLeft/m*(dots.length-1)):0;[].forEach.call(dots,function(d,i){d.className=i===n?'a':''})}
+    row.addEventListener('scroll',function(){htip.hidden=true;if(!hpop.hidden&&hanc&&row.contains(hanc))hclose();dot()},{passive:true});dot();
+    [].forEach.call(sits,function(b){var k=+b.getAttribute('data-k'),st=b.querySelector('.st');
+      b.addEventListener('click',function(e){e.stopPropagation();hopen(k,hlis[k].querySelector('.hico3'),st)});
+      if(canHover){b.addEventListener('mouseenter',function(){if(hcur===k)return;htip.innerHTML=HINFO[k][0]+'<em>'+A("Bấm để xem thêm","Click for more")+'</em>';htip.hidden=false;hplace(htip,st,4)});
+        b.addEventListener('mouseleave',function(){htip.hidden=true})}});
+  })();
   document.addEventListener('click',function(e){if(!hpop.hidden&&!hpop.contains(e.target))hclose()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){htip.hidden=true;hclose()}});
   window.addEventListener('resize',function(){htip.hidden=true;hclose()});
-  window.addEventListener('scroll',function(){htip.hidden=true;if(!hpop.hidden&&hcur>=0)hplace(hpop,hlis[hcur].querySelector('.hico3'),12)},{passive:true});
+  window.addEventListener('scroll',function(){htip.hidden=true;if(!hpop.hidden&&hcur>=0)hplace(hpop,hanc,12)},{passive:true});
   window.addEventListener('hashchange',function(){htip.hidden=true;hclose()});
   var TL=[["2014–18",0,A("Học viện Sông Lam Nghệ An","Sông Lam Nghệ An academy"),A("Rời học viện năm 2018.","Released in 2018.")],["2019",0,A("Gia nhập học viện Quảng Nam","Joins Quảng Nam academy"),""],["2022",0,A("Quảng Nam B · Giải hạng Nhì","Quảng Nam B · Second Division"),A("9 trận, 6 bàn. Hạng ba U19 Đông Nam Á.","9 apps, 6 goals. AFF U-19 third place.")],[A("4/2023","Apr 2023"),0,A("Ra mắt đội một Quảng Nam","First-team debut for Quảng Nam"),A("Cúp Quốc gia gặp SLNA, 01/04/2023.","Vietnamese Cup v SLNA, 1 Apr 2023.")],["2023",0,A("Vô địch V.League 2","V.League 2 champion"),A("Cầu thủ xuất sắc nhất mùa, người trẻ nhất từng đoạt giải.","Player of the Season, the youngest winner.")],[A("10/2023","Oct 2023"),0,A("Ra mắt đội tuyển Việt Nam","Vietnam senior debut"),A("Gặp Trung Quốc 10/10/2023; bàn đầu tiên vào lưới Philippines 16/11/2023.","v China, 10 Oct 2023; first goal v Philippines, 16 Nov 2023.")],[A("1/2024","Jan 2024"),0,A("Ghi bàn vào lưới Nhật Bản tại Asian Cup","Scores v Japan at the Asian Cup"),A("Cầu thủ trẻ nhất đội hình.","Youngest player in the squad.")+' <a class="det" href="https://tuoitre.vn/nld/sot-voi-man-trinh-dien-cua-nguyen-dinh-bac-196240116213452666.htm" target="_blank" rel="noopener">Tuổi Trẻ ↗</a>'],[A("3/2024","Mar 2024"),0,A("Hợp đồng mượn sang Hà Nội bị huỷ","Hà Nội loan cancelled"),A("Công bố 09/03, huỷ 13/03/2024.","Announced 9 Mar, cancelled 13 Mar 2024.")],[A("4/2024","Apr 2024"),1,A("Chấn thương dây chằng cổ chân","Ankle ligament injury"),A("U23 châu Á gặp Kuwait; nghỉ khoảng hai tháng.","AFC U-23 Asian Cup v Kuwait; out about two months.")],[A("8/2024","Aug 2024"),0,A("Gia nhập Công An Hà Nội","Joins Công An Hà Nội"),A("Ra mắt gặp Buriram United 23/08/2024.","Debut v Buriram United, 23 Aug 2024.")],[A("3/2025","Mar 2025"),1,A("Gãy xương bàn chân","Broken foot"),A("Gãy xương bàn ngón số 5 khi tập cùng U22 Việt Nam tại VYS, Hà Nội (12/03/2025). Bó bột, không phẫu thuật, dự kiến nghỉ 4–8 tuần; rời đợt tập trung U22 sau bốn ngày.","Fractured the fifth metatarsal in U22 Vietnam training at VYS, Hanoi (12 Mar 2025). Put in a cast, no surgery, 4–8 weeks out; left the U22 camp after four days.")+' <a class="det" href="https://vnexpress.net/tien-dao-nguyen-dinh-bac-gay-xuong-ban-chan-4860572.html" target="_blank" rel="noopener">VnExpress ↗</a>'],[A("8/2025","Aug 2025"),0,A("Siêu cúp Quốc gia đầu tiên","First Super Cup"),A("Vào sân phút 69, ghi bàn phút 90+8 trong chiến thắng 3–2 trước Nam Định (09/08/2025).","On at 69', scored at 90+8' in the 3–2 win over Nam Định (9 Aug 2025).")],["2025",0,A("Vô địch U23 Đông Nam Á (MVP) · HCV SEA Games","ASEAN U-23 champion (MVP) · SEA Games gold"),A("Ghi bàn trong trận chung kết SEA Games gặp Thái Lan.","Scored in the SEA Games final v Thailand.")],[A("1/2026","Jan 2026"),0,A("HCĐ U23 châu Á · Vua phá lưới","AFC U-23 Asian Cup bronze · top scorer"),A("4 bàn, 2 kiến tạo.","4 goals, 2 assists.")],["2025–26",0,A("Vô địch V.League 1","V.League 1 champion"),A("34 trận, 13 bàn. Cầu thủ trẻ xuất sắc nhất.","34 apps, 13 goals. Best Young Player.")],[A("7–8/2026","Jul–Aug 2026"),0,A("Vô địch Đông Nam Á","ASEAN Championship winner"),A("MVP và đồng vua phá lưới: 5 bàn, 3 kiến tạo.","MVP and joint top scorer: 5 goals, 3 assists.")],[A("10/2026","Oct 2026"),1,A("Ghi nhận chấn thương","Injury flagged"),A("Đánh dấu trên biểu đồ phong độ tháng 10.","Marked on the October form chart.")],
     [A("11/2026","Nov 2026"),2,A("Trở lại mạnh mẽ","Back to full strength"),A("Đá trọn 90 phút gặp CA TP.HCM (07/11) với tốc độ tối đa 33,2 km/h và 23 lần nước rút; ghi bàn cho ĐT Việt Nam gặp Đài Bắc Trung Hoa (11/11).","Played the full 90 v CA TP.HCM (7 Nov), hitting 33.2 km/h with 23 sprints; scored for Vietnam v Chinese Taipei (11 Nov).")],
