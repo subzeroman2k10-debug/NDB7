@@ -420,7 +420,7 @@ window.MEDIA = [
 ];
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@700&display=swap">
 <style>
 /* Layout: matchday programme — photo masthead, sticky section bar, one page per section; CAHN red + gold + crest green */
 :root{
@@ -1758,7 +1758,7 @@ html[data-look="light"] #journey .aw a>span:first-child{color:#8a6200}
 .mstat .mvgo{display:block;margin-top:5px;padding:0;border:0;background:none;color:rgba(255,255,255,.82);font:500 12px/1.3 var(--body);text-align:left;cursor:pointer}
 .mstat .mvgo b{color:var(--gold);font-weight:600}
 .mstat .mvgo:hover b,.mstat .mvgo:focus-visible b{text-decoration:underline}
-.mvc,.d12{scroll-margin-top:96px;position:relative}
+.mvc{scroll-margin-top:96px;position:relative}
 .mvc .top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;margin:2px 0 8px}
 .mvc .big{font:800 58px/1 var(--display);color:var(--gold);font-variant-numeric:tabular-nums}
 html[data-look="night"] .mvc .big{text-shadow:0 0 30px rgba(242,191,58,.35)}
@@ -1786,27 +1786,49 @@ html[data-look="light"] .mvc .e1{fill:#1d5c96}html[data-look="light"] .mvc .e2{f
 .mvc .tip i{font:700 13px var(--body)}.mvc .tip .up{color:#4fd18a}.mvc .tip .dn{color:#ff8a8f}
 .mvc .tip div.r{display:flex;justify-content:space-between;gap:10px}.mvc .tip .r b{color:#fff;text-align:right}
 .mvc .src{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:10px}
-.d12{overflow:hidden;isolation:isolate}
-.d12::before{content:"12";position:absolute;right:-12px;top:-34px;z-index:-1;font:800 300px/1 var(--display);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(244,196,67,.3)}
-.d12::after{content:"";position:absolute;right:-80px;bottom:-120px;width:520px;height:520px;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(232,50,61,.42),rgba(232,50,61,0) 68%)}
-.d12 .ph{position:absolute;right:34px;top:26px;width:300px;height:calc(100% - 26px);background:url(img/pose-navy.webp) top center/300px auto no-repeat;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent);pointer-events:none}
-.d12 .bd{max-width:calc(100% - 350px)}
-.d12 .h3s{display:flex;flex-wrap:wrap;gap:8px 34px;margin:14px 0 16px}
-.d12 .h3s b{display:block;font:800 76px/.9 var(--display);color:var(--gold)}
-.d12 .h3s span{font-size:13px;color:var(--muted)}
-.d12 .dg{display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:12px;align-items:center;width:100%;padding:8px 6px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.d12 .dg:hover{background:var(--sunk)}.d12 .dg b{display:block;font-size:14.5px}.d12 .dg small{color:var(--muted);font-size:12px}
-.d12 .bar{position:relative;height:22px;border-radius:11px;background:var(--sunk)}
-.d12 .bar i{position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:11px;background:var(--c);transition:width 1s cubic-bezier(.2,.9,.3,1)}
-.d12.wait .bar i{width:22px}
-.d12 .bar em{position:absolute;left:10px;top:0;line-height:22px;font-style:normal;font-size:13px}
-.d12 .fc{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:12px 18px;margin-top:18px}
-.d12 .fc b{display:block;font:800 30px/1 var(--display)}.d12 .fc b small{font-size:.6em;color:inherit}.d12 .fc div>span{font-size:12px;color:var(--muted)}
+/* month cards */
+.mcs{scroll-margin-top:96px;margin-bottom:18px}
+.mcs-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 2px 12px}.mcs-h h3{margin:0}
+.mcs-t{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-left:auto;padding:2px}.mcs-t::-webkit-scrollbar{display:none}
+.mcs-t button{appearance:none;flex:none;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:none;color:inherit;font:600 13px/1 var(--body);cursor:pointer}
+.mcs-t button[aria-pressed="true"]{background:linear-gradient(160deg,#ffeab0,#e2a932 60%,#c48b22);border-color:#ffe9a8;color:#3a1a05}
+.mcs-t button:focus-visible,.mcs .fl:focus-visible,.mcs .mm:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.mcw{container-type:inline-size;perspective:1800px}
+.mcd{position:relative;aspect-ratio:1160/640;font-size:9.6px;font-size:calc(100cqw/116);color:#fff;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.8,.3,1);font-family:var(--body)}
+.mcd.bk{transform:rotateY(180deg)}
+.mcf{position:absolute;inset:0;border-radius:1.6em;overflow:hidden;background:var(--lo);-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.mcf.b{transform:rotateY(180deg);visibility:hidden}.mcd.bk .mcf.b{visibility:visible}.mcd.bk .mcf.f{visibility:hidden}.mcf{transition:visibility 0s .4s}
+.mcf>*{position:absolute}.mcf .art{inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mcf .ti{left:1.482em;top:1.26em;font:800 2.7em/1 var(--display);letter-spacing:.02em;text-shadow:0 .05em .4em rgba(0,0,0,.25)}
+.mcd.lo-t .ti{left:1.704em;top:17.26em}
+.mcf .he{left:4.6em;top:50.8em;width:42em;text-shadow:0 .1em 1em rgba(0,0,0,.3)}
+.he .ln{font:700 3.3em/1.12 "Dancing Script",cursive}.he .su{font-size:1.4em;font-weight:600;margin-top:.4em}
+.nu{display:flex;gap:3em}.nu b{font:800 7.4em/.8 var(--display);display:block;color:var(--ac);margin-bottom:.12em}.nu div>span{font-size:1.25em;white-space:nowrap}
+.mcf .gr{right:2.6em;top:var(--gt,9em);width:30.6em;height:42em;display:grid;grid-template-columns:repeat(2,15em);gap:1.6em .6em;justify-content:center;align-content:center}
+.mcd.lo-t .gr{--gt:13em}.gr.k5{gap:.9em .6em}.gr.k7{grid-template-columns:repeat(3,10em);gap:.9em .3em}
+.mm{appearance:none;border:0;background:none;color:inherit;font:inherit;padding:0;text-align:center;min-width:0;--z:11.2em}.k5 .mm{--z:8.2em}.k7 .mm{--z:7em}
+button.mm{cursor:pointer}.mm .r{display:block;position:relative;width:var(--z);height:var(--z);margin:0 auto;transition:transform .25s}
+.mm .r svg{position:absolute;inset:0;width:100%;height:100%}.mm .r .cbdg{position:absolute;inset:27%;width:46%;height:46%;margin:0;background-size:contain;border-radius:50%;box-shadow:none}.mm .r .cimg{border-radius:0;background:none}.mm .r .cbdg img{width:100%;height:100%;object-fit:contain;display:block}
+.mm .pv{position:absolute;left:50%;bottom:-.4em;transform:translateX(-50%);font:800 1.8em/1 var(--display);padding:.17em .5em .22em;border-radius:99px;white-space:nowrap;background:var(--lo)}
+.mm.pl .pv{background:#220508;box-shadow:inset 0 0 0 1px #eebf6a}
+.mm.be .r{width:calc(var(--z)*1.16);height:calc(var(--z)*1.16);margin-top:-.9em}.mm.be .pv{font-size:2.5em;background:linear-gradient(#fff0ba,#eab13a);color:#3a1204;box-shadow:0 0 .9em rgba(255,205,90,.9)}
+.mm strong{display:block;margin-top:.78em;font:700 1.7em/1.1 var(--display);text-shadow:0 0 .5em rgba(0,0,0,.25)}.mm small i{font-style:normal}.mm small u{text-decoration:none}.mm small{display:block;margin-top:.25em;font-size:1.2em;line-height:1.35}
+.mm.no svg circle:first-child{fill-opacity:.16}
+@media(hover:hover){button.mm:hover .r{transform:scale(1.06)}}
+
+.fl{appearance:none;cursor:pointer;right:1.4em;bottom:1.3em;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.34);color:#fff;border-radius:99px;font:600 1.3em/1 var(--body);padding:.75em 1.15em;z-index:3}
+.mcf.b::before{content:"";position:absolute;inset:-3em;background:var(--bg) 50% 30%/cover;filter:blur(1.6em);opacity:.22}.mcf.b .in{inset:0;padding:5em 6em;display:flex;flex-direction:column;justify-content:center;gap:4em}
+.mcf.b h4{margin:0;font:800 3.4em/1 var(--display);color:#fff}.mcf.b .fa{display:grid;grid-template-columns:repeat(4,1fr);gap:3.6em 2em}.fa b{display:block;font:800 5.6em/.95 var(--display);color:var(--ac)}.fa b{white-space:nowrap}.fa b small{font-size:.5em;color:inherit}.fa div>span{font-size:1.45em}.mcf.b .sr{font-size:1.3em;opacity:.9}
 .d12go{display:inline-block;margin-top:10px}
-@media(max-width:860px){.d12 .ph{right:-6px;top:14px;width:158px;height:250px;background-size:158px auto}.d12 .bd{max-width:none}.d12 .h3s{max-width:calc(100% - 140px);gap:10px 24px;margin:12px 0 20px;min-height:176px;align-content:flex-start}.d12 .h3s b{font-size:58px}.d12 h3{max-width:calc(100% - 130px)}.d12::before{font-size:200px;top:-16px}
-  .d12 .dg{grid-template-columns:118px minmax(0,1fr) 40px;gap:9px;padding:8px 2px}.d12 .fc{grid-template-columns:1fr 1fr;justify-content:stretch}}
+@media(max-width:980px){.mm small i{display:block}.mm small u{display:none}.mcs-t{margin-left:0}.mcw{max-width:470px;margin:0 auto}.mcd{aspect-ratio:390/844;font-size:9.2px;font-size:calc(100cqw/39)}
+.mcf .ti,.mcd.lo-t .ti{left:.89em;top:.89em}.mcf .he{left:1.4em;right:1.4em;width:auto;top:auto;bottom:var(--hb);display:flex;flex-direction:column;align-items:center;text-align:center}
+.mcf .gr,.mcd.lo-t .gr{left:.8em;right:.8em;width:auto;height:auto;top:auto;bottom:calc(var(--hb) + 8.6em);grid-template-columns:repeat(var(--k),1fr);gap:1em 0}.mcd.hn .gr{bottom:calc(var(--hb) + 10em)!important}
+.mcf .gr.k7{grid-template-columns:repeat(4,1fr)}.mm,.k7 .mm{--z:6.6em}.k5 .mm{--z:5.8em}.mm .pv{font-size:1.5em}.mm.be .pv{font-size:1.9em}.mm.be .r{margin-top:0}.mm strong{font-size:1.4em;margin-top:.9em}.mm small{font-size:1.08em}
+.fl{right:1.1em;top:1.7em;bottom:auto;font-size:1.25em}
+.mcf.b .in{padding:7em 2.6em 3em;gap:3em}.mcf.b .fa{grid-template-columns:1fr 1fr;gap:3em 1.6em}}
+@media(prefers-reduced-motion:reduce){.mcd,.mcs *{transition:none!important}}
 @media(max-width:700px){.mvc .big{font-size:46px}.mvc svg text{font-size:10.5px}.mvc svg .era{font-size:12px}.mvc svg .cap{font-size:15px}.mvc .tip{width:156px;padding:8px 11px;font-size:12px;line-height:1.4}.mvc .tip .vv{font-size:23px;margin:1px 0 3px}.mvc .tip i{font-size:11.5px}.mvc .tip div.r{display:block}.mvc .tip .r>span{display:none}.mvc .tip .r b{text-align:left}}
-@media(prefers-reduced-motion:reduce){.mvc *,.d12 *{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){.mvc *{transition:none!important;animation:none!important}}
 @media(prefers-reduced-transparency:reduce){.mvc .tip{background:#321212}}
 </style>
 
@@ -1886,7 +1908,7 @@ html[data-look="light"] .mvc .e1{fill:#1d5c96}html[data-look="light"] .mvc .e2{f
       <div class="legend" style="margin-top:8px">
         <span><i style="background:var(--r-top)"></i>8.0+</span><span><i style="background:var(--r-good)"></i>7.0–7.9</span><span><i style="background:var(--r-ok)"></i>6.5–6.9</span><span><i style="background:var(--r-mid)"></i>6.0–6.4</span><span><i style="background:var(--r-low)"></i>&lt; 6.0</span><span><b style="color:var(--ink);margin-right:4px">✚</b><span class="v">Chấn thương</span><span class="e">Injury</span></span>
       </div>
-      <a href="#season" class="det d12go" data-jump="dec26"><span class="v">Tháng 12 qua con số →</span><span class="e">December in numbers →</span></a>
+      <a href="#season" class="det d12go" data-jump="dec26"><span class="v">Thẻ tháng của Bắc →</span><span class="e">His month card →</span></a>
     </div>
     <div class="panel">
       <div id="attr"></div>
@@ -1950,7 +1972,7 @@ html[data-look="light"] .mvc .e1{fill:#1d5c96}html[data-look="light"] .mvc .e2{f
         <div class="note" style="margin-top:8px" id="lt-note"></div></div>
       <div class="ltc"><span class="v"><b>Cúp Quốc gia:</b> vòng 1/8 gặp TP. Đồng Nai, 19:15 thứ Ba 19/01/2027, SVĐ Hàng Đẫy. Đá loại trực tiếp nên không có BXH.</span><span class="e"><b>National Cup:</b> last 16 v TP. Đồng Nai, Tue 19 Jan 2027, 19:15, Hàng Đẫy Stadium. It's a knockout, so there's no table.</span></div>
     </div>
-    <div class="panel d12" id="dec26"></div>
+    <div class="mcs" id="dec26"></div>
     <div class="pick" id="s-pick"></div>
     <div class="panel" id="s-view"></div>
   </div>
@@ -4169,18 +4191,47 @@ flame:'<path d="M24 4c2 6 9 10 9 19 0 3-1 5-2 6 0-4-2-7-4-8 0 4-3 6-3 10 0-3-2-5
     draw();
     if(!done)new IntersectionObserver(function(es,io){if(es.some(function(e){return e.isIntersecting})){io.disconnect();if(!G)draw();play()}},{threshold:.35}).observe(cv)})();
 
-  // ---------- December in numbers ----------
+  // ---------- month cards ----------
+  // One card per month, filled by itself: played games come from MT, games to play from FIX. Pictures: img/thang-01-d.webp (computer) and -m.webp (phone), 01 to 12, used every year.
+  // Shown: December 2026 up to next month. After the last game of a month, add its extra numbers to MBK (sums of the match reports) and they appear on the back.
   (function(){var box=$('dec26');if(!box)return;
-    // the games, ratings, minutes, goals and assists come from the match list MT; running, shots and key passes are the sums of the four match reports
-    var G=MT.filter(function(m){return /\/12\/26$/.test(m[0])&&m[7]!=null}).reverse(),S=function(i){return G.reduce(function(a,m){return a+(m[i]||0)},0)};
-    function X(n,s){var o='';while(n-->0)o+=s;return o}
-    function big(n,vi,en){return '<div><b class="num">'+n+'</b><span>'+L(vi,en)+'</span></div>'}
-    box.innerHTML='<div class="ph" aria-hidden="true"></div><div class="bd"><h3 style="margin:0">'+L('Tháng 12 qua con số','December in numbers')+'</h3><div class="note">'+L('4 trận V.League 1 · 13–25/12/2026','4 V.League 1 games · 13–25 Dec 2026')+'</div>'+
-      '<div class="h3s">'+big(S(9),'bàn thắng','goals')+big(S(10),'kiến tạo','assists')+big((S(7)/G.length).toFixed(1),'điểm trung bình','average rating')+'</div>'+
-      G.map(function(m){var h=m[2]===CA;return '<button type="button" class="dg" data-rk="'+m[12]+'"><span><b>'+(h?m[3]:m[2])+'</b><small>'+m[0].slice(0,5)+' · '+(h?m[4]+'–'+m[5]:m[5]+'–'+m[4])+' · '+m[8]+"'"+'</small></span><span class="bar"><i style="--w:'+m[7]*10+'%;--c:'+rc(m[7])+'"></i><em>'+X(m[9],'⚽')+X(m[10],'🅰')+'</em></span>'+badge(m[7],1)+'</button>'}).join('')+
-      '<div class="fc">'+[[S(8)+"'",'trên sân','on the pitch'],[L('23,7','23.7')+' <small>km</small>','quãng đường','covered'],['57','lần nước rút','sprints'],[L('34,2','34.2')+' <small>km/h</small>','tốc độ tối đa','top speed'],['8','cú sút, 4 trúng đích','shots, 4 on target'],['7','đường chuyền quyết định','key passes'],['174','lần chạm bóng','touches'],['9.1','điểm cao nhất · Bắc Ninh','best rating · Bắc Ninh']].map(function(f){return '<div><b class="num">'+f[0]+'</b><span>'+L(f[1],f[2])+'</span></div>'}).join('')+'</div>'+
-      '<div class="note" style="margin-top:14px">'+L('Nguồn: Sofascore. Bấm một trận để xem chi tiết.','Source: Sofascore. Tap a game for the full report.')+'</div></div>';
-    if(window.IntersectionObserver){box.classList.add('wait');new IntersectionObserver(function(es,io){if(es.some(function(e){return e.isIntersecting})){io.disconnect();box.classList.remove('wait')}},{threshold:.3}).observe(box)}})();
+    // month: [dark colour, accent, title under the picture, line, height of the flowers on phones]
+    var MO=[['#9c2c53','#fff',1,L('Đầu năm, hoa nở cùng anh','New year, he blooms too'),3.4],['#6b0410','#ffdf7a',1,L('Tết này có Bắc','Tết with Bắc'),3.4],['#64388a','#fff',1,L('Gửi em một mùa hoa ban','A season of ban flowers, for you'),3.4],['#1d5a50','#fff',0,L('Tháng tư, loa kèn về phố','April, lilies come to town'),8.2],
+      ['#8c1b17','#fff',1,L('Phượng đỏ, cuối mùa giải','Red blossoms, season finale'),3.4],['#0f5650','#fff',0,L('Sen nở, hè sang','Lotus blooms, summer comes'),8.2],['#0a6280','#fff',1,L('Biển xanh và nụ cười này','Blue sea and that smile'),8.2],['#1f0f55','#ffe38f',0,L('Chúc mừng sinh nhật Bắc','Happy birthday, Bắc'),3.4],
+      ['#060a24','#ffe09a',0,L('Trăng rằm, ngước lên là thấy','Full moon, just look up'),3.4],['#6e2e0b','#fff',0,L('Thu vàng, nắng trên vai','Golden autumn, sun on his shoulder'),3.4],['#38538a','#fff',0,L('Cúc hoạ mi gọi đông về','Daisies call the winter'),8.2],['#22040a','#ffd66e',0,L('Mùa đông rực đỏ','A red winter'),3.4]];
+    var MSU={'2027-02':L('Mùng 1 Tết Đinh Mùi: 06/02','Lunar New Year: 6 Feb'),'2027-09':L('Trung thu: 15/09','Mid-Autumn: 15 Sep')};
+    var MBK={'2026-12':[[L('23,7','23.7')+' <small>km</small>',L('quãng đường','covered')],['57',L('lần nước rút','sprints')],[L('34,2','34.2')+' <small>km/h</small>',L('tốc độ tối đa','top speed')],['8',L('cú sút, 4 trúng đích','shots, 4 on target')],['7',L('đường chuyền quyết định','key passes')],['174',L('lần chạm bóng','touches')]]};
+    var COMP={VL1:'V.League',CUP:L('Cúp Quốc gia','National Cup'),ACLE:L('C1 châu Á','AFC Champions League'),ACC:'Shopee Cup'};
+    var SH={'SHB Đà Nẵng':'Đà Nẵng','Hoàng Anh Gia Lai':'HAGL','Thép Xanh Nam Định':'Nam Định','Thành Phố Đồng Nai':'Đồng Nai','Công An TP.HCM':'CA TP.HCM','Hồng Lĩnh Hà Tĩnh':'Hà Tĩnh','Thể Công – Viettel':'Viettel','Sông Lam Nghệ An':'Sông Lam NA',"Johor Darul Ta'zim":'Johor DT','Beijing FC':'Beijing'};
+    var T0=today(),cur=T0.getFullYear()*12+T0.getMonth(),FIRST=2026*12+11,last=Math.max(FIRST,cur+1),sel=Math.max(FIRST,cur);
+    function key(n){return Math.floor(n/12)+'-'+('0'+(n%12+1)).slice(-2)}
+    function opp(a,b){return a===CA||a===VN?b:a}
+    function X(vi,en){return L(vi,en)}
+    function data(n){var k=key(n),yy=k.slice(2,4),mm=k.slice(5),P=[],U=[];
+      MT.forEach(function(m){var d=m[0].split('/');if(d[2]===yy&&d[1]===mm&&!m[15]&&(m[7]!=null||m[8]))P.push(m)});P.reverse();
+      FIX.forEach(function(f){if(f[0].slice(0,7)!==k||/hoãn/.test(String(f[6])))return;var o=opp(f[3],f[4]),d=f[0].slice(8);
+        if(MT.some(function(m){return m[1]===f[2]&&opp(m[2],m[3])===o&&m[0].slice(3)===mm+'/'+yy&&(!d||m[0].slice(0,2)===d)}))return;U.push(f)});
+      return {k:k,P:P,U:U}}
+    function ring(v,best){var C=276.46;return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="'+(v==null?44:39)+'" fill="'+(v==null?'rgba(255,255,255,.93)':'#fdf1d8')+'"/>'+(v==null?'<circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="6 5"/>':
+      '<circle cx="50" cy="50" r="44" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="7"/><circle cx="50" cy="50" r="44" fill="none" stroke="'+(best?'#ffd763':'#f3a93f')+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+C*v/10+' '+C+'" transform="rotate(-90 50 50)"/>')+'</svg>'}
+    function nm(o){return SH[o]||o}
+    function played(m,best){var h=m[2]===CA||m[2]===VN,o=opp(m[2],m[3]),v=m[7],b=v!=null&&v===best,ga=[m[9]?m[9]+' '+X('bàn',m[9]>1?'goals':'goal'):'',m[10]?m[10]+' '+X('kiến tạo',m[10]>1?'assists':'assist'):''].filter(Boolean).join(', ');
+      return '<button type="button" class="mm pl'+(b?' be':'')+'" data-rk="'+m[12]+'"><span class="r">'+ring(v==null?0:v,b)+bdg(o)+'<span class="pv">'+(v==null?'–':v.toFixed(1))+'</span></span><strong>'+nm(o)+' '+(h?m[4]+'–'+m[5]:m[5]+'–'+m[4])+'</strong><small>'+m[0].slice(0,5)+(m[8]?', '+m[8]+"'":'')+(ga?'<br>'+ga:'')+'</small></button>'}
+    function coming(f){var o=opp(f[3],f[4]),d=f[0].slice(8),r=/Vòng (\d+)/.exec(String(f[6]));
+      return '<div class="mm"><span class="r">'+ring(null)+bdg(o)+'<span class="pv">'+(d?d+'/'+f[0].slice(5,7):r?X('Vòng '+r[1],'Round '+r[1]):X('Chờ ngày','TBC'))+'</span></span><strong>'+nm(o)+'</strong><small>'+(f[1]||'')+(f[1]?'<u>, </u>':'')+'<i>'+(d?COMP[f[2]]||FXC[f[2]]||'':X('chờ ngày','date TBC'))+'</i>'+'</small></div>'}
+    function draw(){var n=sel,D=data(n),mi=n%12,y=Math.floor(n/12),o=MO[mi],P=D.P,cnt=P.length+D.U.length,R=P.filter(function(m){return m[7]!=null}),S=function(i){return P.reduce(function(a,m){return a+(m[i]||0)},0)},best=R.length?Math.max.apply(null,R.map(function(m){return m[7]})):null,bm=R.filter(function(m){return m[7]===best})[0];
+      var a='img/thang-'+('0'+(mi+1)).slice(-2),ti=X('Tháng '+(mi+1)+'/'+y,ME[mi]+' '+y),su=mi===7?X('19/08, tròn '+(y-2004)+' tuổi','19 Aug, he turns '+(y-2004)):MSU[D.k];
+      var he=P.length?'<div class="nu"><div><b>'+S(9)+'</b><span>'+X('bàn thắng','goals')+'</span></div><div><b>'+S(10)+'</b><span>'+X('kiến tạo','assists')+'</span></div><div><b>'+(R.length?(R.reduce(function(q,m){return q+m[7]},0)/R.length).toFixed(1):'–')+'</b><span>'+X('điểm trung bình','average rating')+'</span></div></div>':'<div class="ln">'+o[3]+'</div>'+(su?'<div class="su">'+su+'</div>':'');
+      var g=cnt?'<div class="gr'+(cnt>6?' k7':cnt>4?' k5':'')+'" style="--k:'+Math.min(cnt,5)+'">'+P.map(function(m){return played(m,R.length>1?best:-1)}).join('')+D.U.map(coming).join('')+'</div>':'<div class="gr" style="--k:4">'+[1,2,3,4].map(function(){return '<div class="mm no"><span class="r">'+ring(null)+'<span class="pv">?</span></span></div>'}).join('')+'<div class="mm" style="grid-column:1/-1"><small>'+X('Chờ lịch thi đấu','Fixtures to come')+'</small></div></div>';
+      var fl='<button type="button" class="fl">',bk='';
+      if(P.length){var F=[[P.length,X('trận ra sân','games')],[S(8)+"'",X('trên sân','on the pitch')]].slice(MBK[D.k]?1:0).concat(MBK[D.k]||[]);if(bm)F.push([best.toFixed(1),X('điểm cao nhất','best rating')+' · '+nm(opp(bm[2],bm[3]))]);
+        bk='<div class="mcf b"><div class="in"><h4>'+ti+'</h4><div class="fa">'+F.map(function(q){return '<div><b>'+q[0]+'</b><span>'+q[1]+'</span></div>'}).join('')+'</div><div class="sr">'+X('Nguồn: Sofascore','Source: Sofascore')+'</div></div>'+fl+X('Mặt trước','Front')+' ↻</button></div>'}
+      var c=box.querySelector('.mcw');c.innerHTML='<div class="mcd'+(o[2]?' lo-t':'')+(P.length?' hn':'')+'" style="--lo:'+o[0]+';--ac:'+o[1]+';--hb:'+(P.length&&o[4]<5?3.6:o[4])+'em;--bg:url('+a+'-d.webp)"><div class="mcf f"><picture><source media="(max-width:980px)" srcset="'+a+'-m.webp"><img class="art" src="'+a+'-d.webp" alt="Nguyễn Đình Bắc" loading="lazy" decoding="async"></picture><div class="ti">'+ti+'</div>'+g+'<div class="he">'+he+'</div>'+(P.length?fl+X('Lật thẻ','Flip')+' ↻</button>':'')+'</div>'+bk+'</div>';
+      [].forEach.call(box.querySelectorAll('.fl'),function(b){b.addEventListener('click',function(){var q=c.firstChild,t=q.classList.toggle('bk');setTimeout(function(){var z=q.querySelector(t?'.b .fl':'.f .fl');if(z)z.focus({preventScroll:true})},420)})})}
+    var tabs='';for(var n=FIRST;n<=last;n++)tabs+='<button type="button" data-n="'+n+'" aria-pressed="'+(n===sel)+'">'+X('Tháng '+(n%12+1),ME[n%12])+'</button>';
+    box.innerHTML='<div class="mcs-h"><h3>'+X('Thẻ tháng','Month card')+'</h3><div class="mcs-t">'+tabs+'</div></div><div class="mcw"></div>';
+    var tb=box.querySelector('.mcs-t');tb.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;sel=+b.getAttribute('data-n');[].forEach.call(tb.children,function(q){q.setAttribute('aria-pressed',q===b)});draw()});
+    draw();setTimeout(function(){tb.scrollLeft=tb.scrollWidth},0)})();
   // links that open a page and scroll to one panel on it
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-jump]');if(!b)return;e.preventDefault();var t=$(b.getAttribute('data-jump')),p=t.closest('section[data-page]').getAttribute('data-page');
     location.hash=p;setTimeout(function(){t.scrollIntoView({block:'start'})},90)});
