@@ -1324,6 +1324,7 @@ html:root[data-look="light"] .bdwm{opacity:.16}
 .shf{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(255,214,140,.2);border-top-color:rgba(255,214,140,.38);color:#f6ecea;background:radial-gradient(90% 70% at 50% 100%,rgba(179,18,28,.38),transparent 70%),linear-gradient(180deg,rgba(18,7,7,.94),rgba(40,11,12,.9) 72%,rgba(24,8,8,.96));box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .shf-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 22px 0;position:relative;z-index:3;pointer-events:none}
 .shf-h .note{color:#d9c9c4}
+.shf+.shf{margin-top:18px}
 .shf-w{position:relative;margin-top:-46px}
 .shf-w::before{content:"";position:absolute;left:0;right:0;top:318px;height:46px;background:linear-gradient(180deg,rgba(255,226,170,.17),rgba(255,226,170,.03));border-top:1px solid rgba(255,226,170,.55)}
 .shf-w::after{content:"";position:absolute;left:0;right:0;top:364px;height:7px;background:linear-gradient(180deg,#f8dc92,#a87420 60%,#4a2a08);box-shadow:0 10px 22px rgba(0,0,0,.6),0 0 24px rgba(242,191,58,.25);pointer-events:none}
@@ -1843,7 +1844,7 @@ html[data-look="light"] .mvc .e1{fill:#1d5c96}html[data-look="light"] .mvc .e2{f
       <div class="kpi"><div class="eyebrow"><span class="v">Sự nghiệp CLB</span><span class="e">Club career</span></div><div class="val num">108<small class="v">trận</small><small class="e">apps</small></div><div class="s"><span class="v">38 bàn · đến 25/12/2026</span><span class="e">38 goals · to 25 Dec 2026</span></div></div>
       <div class="kpi"><div class="eyebrow"><span class="v">Đội tuyển Việt Nam</span><span class="e">Vietnam senior</span></div><div class="val num">27<small class="v">trận</small><small class="e">caps</small></div><div class="s"><span class="v">12 bàn · ra mắt 10/10/2023</span><span class="e">12 goals · debut 10 Oct 2023</span></div></div>
       <div class="kpi"><div class="eyebrow">V.League 1 · 26/27</div><div class="val num">6.72<small class="v">điểm TB</small><small class="e">avg</small></div><div class="s"><span class="v">11 trận · 4 bàn · 3 kiến tạo · CAHN hạng 2</span><span class="e">11 apps · 4 goals · 3 assists · CAHN 2nd</span></div></div>
-      <div class="kpi"><div class="eyebrow"><span class="v">Danh hiệu</span><span class="e">Trophies</span></div><div class="val num">10</div><div class="s"><span class="v">+ 8 giải thưởng cá nhân</span><span class="e">+ 8 individual awards</span></div></div>
+      <div class="kpi"><div class="eyebrow"><span class="v">Danh hiệu</span><span class="e">Trophies</span></div><div class="val num">10</div><div class="s"><span class="v">+ 10 giải thưởng cá nhân</span><span class="e">+ 10 individual awards</span></div></div>
     </div>
   </div>
 
@@ -1979,8 +1980,9 @@ html[data-look="light"] .mvc .e1{fill:#1d5c96}html[data-look="light"] .mvc .e2{f
 <!-- ============ HONOURS ============ -->
 <section data-page="honours" hidden>
   <div class="sec">
-    <div class="head"><h2><span class="v">Danh hiệu</span><span class="e">Honours</span></h2><span class="note"><span class="v">10 danh hiệu tập thể · 8 giải cá nhân</span><span class="e">10 team honours · 8 individual awards</span></span></div>
+    <div class="head"><h2><span class="v">Danh hiệu</span><span class="e">Honours</span></h2><span class="note"><span class="v">10 danh hiệu tập thể · 10 giải cá nhân</span><span class="e">10 team honours · 10 individual awards</span></span></div>
     <div class="shf" id="shf"></div>
+    <div class="shf shf-2" id="shf2"></div>
     <div class="grid3 hon" id="hon"></div>
     <div class="note"><span class="v">Số danh hiệu (10) gồm các chức vô địch và hạng ba; ngôi á quân được liệt kê nhưng không tính.</span><span class="e">Trophy count (10) = titles and third places; the runner-up finish is listed but not counted.</span></div>
     <div class="head" style="margin-top:14px"><h2><span class="v">Hành trình</span><span class="e">Timeline</span></h2></div>
@@ -4193,7 +4195,7 @@ boot:'<svg viewBox="0 0 48 48"><g transform="rotate(-10 24 24)"><path d="M4 29.5
 team:'<svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="6" fill="url(#hg)"/><circle cx="12" cy="20" r="4.5" fill="url(#hg)" opacity=".8"/><circle cx="36" cy="20" r="4.5" fill="url(#hg)" opacity=".8"/><path d="M13 40c0-8 5-13 11-13s11 5 11 13z" fill="url(#hg)"/><path d="M3 38c0-6 4-10 9-10 2 0 3.5.6 5 1.6-3 2.8-4.5 6-4.8 8.4zM45 38c0-6-4-10-9-10-2 0-3.5.6-5 1.6 3 2.8 4.5 6 4.8 8.4z" fill="url(#hg)" opacity=".75"/></svg>'};
 window.HGRAD={'':['#ffe58a','#d39a1c','#8a5a00'],s:['#f4f4f4','#b9b9b9','#6b6b6b'],b:['#f2b27a','#cd7f32','#7a4310']};
 window.HICO.nom='<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="url(#hg)" stroke-width="2.2" stroke-dasharray="5 3.2"/><path d="M24 10.5l4.2 8.6 9.4 1.4-6.8 6.6 1.6 9.4L24 32.1l-8.4 4.4 1.6-9.4-6.8-6.6 9.4-1.4z" fill="none" stroke="url(#hg)" stroke-width="2.2" stroke-linejoin="round"/></svg>';
-window.HTYPE=['cup','cup','shield','cup','cup','cup','medal','cup','medal','medal','nom','nom','star','boot','boot','star','team','star','star','medal','star'];
+window.HTYPE=['cup','cup','shield','cup','cup','cup','medal','cup','medal','medal','nom','nom','star','boot','boot','star','team','star','star','medal','star','star','star'];
 window.HMET={'':{s:['#fff6c8','#ffd84a','#c98a12','#7a4a00','#e9b43a'],glow:'244,196,67'},s:{s:['#ffffff','#e3e7ec','#9aa3ad','#4f5660','#cfd5dc'],glow:'210,220,235'},b:{s:['#ffd9b5','#e59a5a','#a35a1f','#5a2c08','#cf7d3c'],glow:'214,130,60'}};
 window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[type].replace(/url\(#hg\)/g,'url(#g'+id+')').replace('<svg viewBox="0 0 48 48">','');
  body=body.replace('</svg>','');
@@ -4204,10 +4206,10 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
 
   var HON=[[A("Câu lạc bộ","Club"),[["",A("Vô địch V.League 1","V.League 1"),CA+" · 2025–26"],["",A("Cúp Quốc gia","Vietnamese National Cup"),CA+" · 2024–25"],["",A("Siêu cúp Quốc gia – Thaco ×2","Super Cup – Thaco ×2"),CA+" · 2024/25, 2025/26"],["",A("Vô địch V.League 2","V.League 2"),"Quảng Nam · 2023"],["s",A("ASEAN Club Championship, á quân","ASEAN Club Championship, runner-up"),CA+" · 2024–25"]]],
     [A("Đội tuyển","International"),[["",A("Vô địch Đông Nam Á","ASEAN Championship"),A("Việt Nam · 2026","Vietnam · 2026")],["",A("HCV SEA Games","SEA Games gold"),A("U22 Việt Nam","Vietnam U22")+" · Bangkok 2025"],["",A("Vô địch U23 Đông Nam Á","ASEAN U-23 Championship"),U23+" · Indonesia 2025"],["b",A("Hạng ba U23 châu Á","AFC U-23 Asian Cup, third"),U23+" · "+A("Ả Rập Xê Út","Saudi Arabia")+" 2026"],["b",A("Hạng ba U19 Đông Nam Á","AFF U-19 Championship, third"),A("U19 Việt Nam","Vietnam U19")+" · Indonesia 2022"]]],
-    [A("Cá nhân","Individual"),[["n",A("Đề cử Nam VĐV của năm","Nominated, Male Athlete of the Year")+'<span class="hnom">'+A("Đang chờ kết quả","Awaiting result")+'</span>',"Cúp Chiến Thắng 2026"],["n",A("Đề cử Quả bóng vàng Việt Nam","Nominated, Vietnam Golden Ball")+'<span class="hnom">'+A("Đang chờ kết quả","Awaiting result")+'</span>',A("2026 · kèm đề cử Cầu thủ trẻ xuất sắc","2026 · also nominated for Best Young Player")],["s",A("Hạng 2 Vận động viên tiêu biểu toàn quốc 2026","2nd, Vietnam's Athlete of the Year 2026"),A("1.173 điểm · 84 VĐV, 30 môn thể thao · trao thưởng 3/2027<br>Nguồn: Bộ Văn hóa, Thể thao và Du lịch, VnExpress","1,173 points · 84 athletes, 30 sports · awards in March 2027<br>Source: Ministry of Culture, Sports and Tourism, VnExpress"),19],["",A("Cầu thủ xuất sắc nhất giải Đông Nam Á","ASEAN Championship MVP"),"2026"],["",A("Vua phá lưới giải Đông Nam Á","ASEAN Championship top scorer"),A("2026 · đồng hạng với Nguyễn Xuân Son","2026 · shared with Nguyễn Xuân Son")],["",A("Vua phá lưới U23 châu Á","AFC U-23 Asian Cup top scorer"),"2026"],["",A("Cầu thủ ấn tượng nhất U23 châu Á","Most impressive player, AFC U-23 Asian Cup"),A("2026 · AFC, người hâm mộ bình chọn","2026 · AFC fan vote"),20],["",A("Cầu thủ trẻ xuất sắc nhất V.League 1","V.League 1 Best Young Player"),"2025–26"],["",A("Đội hình tiêu biểu V.League 1","V.League 1 Team of the Season"),"2025–26"],["",A("Cầu thủ xuất sắc nhất U23 Đông Nam Á","ASEAN U-23 Championship MVP"),"2025"],["",A("Cầu thủ xuất sắc nhất V.League 2","V.League 2 Player of the Year"),A("2023 · trẻ nhất từng đoạt giải","2023 · youngest winner")]]]];
+    [A("Cá nhân","Individual"),[["n",A("Đề cử Nam VĐV của năm","Nominated, Male Athlete of the Year")+'<span class="hnom">'+A("Đang chờ kết quả","Awaiting result")+'</span>',"Cúp Chiến Thắng 2026"],["n",A("Đề cử Quả bóng vàng Việt Nam","Nominated, Vietnam Golden Ball")+'<span class="hnom">'+A("Đang chờ kết quả","Awaiting result")+'</span>',A("2026 · kèm đề cử Cầu thủ trẻ xuất sắc","2026 · also nominated for Best Young Player")],["s",A("Hạng 2 Vận động viên tiêu biểu toàn quốc 2026","2nd, Vietnam's Athlete of the Year 2026"),A("1.173 điểm · 84 VĐV, 30 môn thể thao · trao thưởng 3/2027<br>Nguồn: Bộ Văn hóa, Thể thao và Du lịch, VnExpress","1,173 points · 84 athletes, 30 sports · awards in March 2027<br>Source: Ministry of Culture, Sports and Tourism, VnExpress"),19],["",A("Cầu thủ xuất sắc nhất giải Đông Nam Á","ASEAN Championship MVP"),"2026"],["",A("Vua phá lưới giải Đông Nam Á","ASEAN Championship top scorer"),A("2026 · đồng hạng với Nguyễn Xuân Son","2026 · shared with Nguyễn Xuân Son")],["",A("Vua phá lưới U23 châu Á","AFC U-23 Asian Cup top scorer"),"2026"],["",A("Cầu thủ ấn tượng nhất U23 châu Á","Most impressive player, AFC U-23 Asian Cup"),A("2026 · AFC, người hâm mộ bình chọn","2026 · AFC fan vote"),20],["",A("Cầu thủ trẻ xuất sắc nhất V.League 1","V.League 1 Best Young Player"),"2025–26"],["",A("Đội hình tiêu biểu V.League 1","V.League 1 Team of the Season"),"2025–26"],["s",A("Quả bóng bạc nam Việt Nam","Vietnam Silver Ball"),A("2025 · 278 điểm","2025 · 278 points"),21],["",A("Cầu thủ trẻ nam xuất sắc Việt Nam","Vietnam Best Young Male Player"),A("2025 · giải Quả bóng vàng","2025 · Golden Ball awards"),22],["",A("Cầu thủ xuất sắc nhất U23 Đông Nam Á","ASEAN U-23 Championship MVP"),"2025"],["",A("Cầu thủ xuất sắc nhất V.League 2","V.League 2 Player of the Year"),A("2023 · trẻ nhất từng đoạt giải","2023 · youngest winner")]]]];
   // a 4th value in a HON row = its own number for HTYPE / HINFO, so a row can go anywhere without moving the others
   // Trophy pictures: our own 3D models, img/cup-<name>.webp, keyed by HON order.
-  var CUP={0:'vl1',1:'nc',2:'sc',3:'v2',5:'aff',6:'sea',7:'u23',13:'wr',14:'wr'};
+  var CUP={0:'vl1',1:'nc',2:'sc',3:'v2',5:'aff',6:'sea',7:'u23',12:'pmvp',13:'wr',14:'pafc',15:'pvl',17:'pu23',18:'pv2',21:'psb',22:'pyo'};
   function cupIcon(k,c){return '<span class="hico3 pic" style="--gl:'+(HMET[c]||HMET['']).glow+'"><img src="img/cup-'+CUP[k]+'.webp" alt="" loading="lazy" decoding="async"></span>'}
   var hk=0,HPH=window.HPHOTO||{};
   $('hon').innerHTML=HON.map(function(g){return '<div class="panel"><h3 style="margin-bottom:10px">'+g[0]+'</h3><ul>'+g[1].map(function(i){var k=i[3]||hk++;return '<li data-h="'+k+'">'+(HPH[k]?'<span class="hico3 hpi" style="--gl:'+(HMET[i[0]]||HMET['']).glow+';background-image:url('+HPH[k].src+')" data-hp="'+k+'" role="button" tabindex="0"></span>':CUP[k]?cupIcon(k,i[0]):mkIcon(HTYPE[k]||'star',i[0],k))+'<span>'+i[1]+'<small>'+i[2]+'</small></span></li>'}).join('')+'</ul></div>'}).join('');
@@ -4280,7 +4282,13 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     ["https://vnexpress.net/thu-vinh-thang-dinh-bac-o-giai-vdv-tieu-bieu-viet-nam-2026-5161577.html","https://www.facebook.com/congthongtinbovhttdl"]],
    [A("Hơn 86% phiếu bầu · 10 ứng viên","Over 86% of the vote · 10 candidates"),
     A("Người hâm mộ bình chọn trên trang của AFC từ 27/01 đến 30/01/2026. Đình Bắc thắng với hơn 86% phiếu, trước Li Hao (Trung Quốc, khoảng 10%) và Ali Azaizeh (Jordan, gần 2,5%).","A fan vote on the AFC website from 27 to 30 January 2026. Đình Bắc won with over 86% of the votes, ahead of Li Hao (China, about 10%) and Ali Azaizeh (Jordan, nearly 2.5%)."),
-    ["https://tienphong.vn/dinh-bac-vuot-xa-li-hao-thang-giai-cau-thu-an-tuong-nhat-u23-chau-a-2026-post1817277.tpo","https://www.the-afc.com/en/national/afc_u23_asian_cup.html/news/afcu23-players-who-caught-the-eye"]]
+    ["https://tienphong.vn/dinh-bac-vuot-xa-li-hao-thang-giai-cau-thu-an-tuong-nhat-u23-chau-a-2026-post1817277.tpo","https://www.the-afc.com/en/national/afc_u23_asian_cup.html/news/afcu23-players-who-caught-the-eye"]],
+   [A("278 điểm · trao giải 26/12/2025","278 points · awarded 26 Dec 2025"),
+    A("Đình Bắc về nhì cuộc bầu chọn Quả bóng vàng nam Việt Nam 2025 với 278 điểm, sau Nguyễn Hoàng Đức (353) và trước Nguyễn Quang Hải (164). Giải do báo Sài Gòn Giải Phóng tổ chức, trao tối 26/12/2025 tại Nhà hát Bến Thành, TP.HCM.","Đình Bắc came second in the 2025 Vietnam Golden Ball vote with 278 points, behind Nguyễn Hoàng Đức (353) and ahead of Nguyễn Quang Hải (164). The awards are run by Sài Gòn Giải Phóng newspaper and were handed out on 26 December 2025 at Bến Thành Theatre, Ho Chi Minh City."),
+    ["https://tuoitre.vn/hoang-duc-bich-thuy-doat-qua-bong-vang-viet-nam-2025-20251226142738391.htm","https://baovanhoa.vn/the-thao/ket-qua-bau-chon-giai-thuong-qua-bong-vang-viet-nam-2025-192920.html"]],
+   [A("72 điểm · trao giải 26/12/2025","72 points · awarded 26 Dec 2025"),
+    A("Đình Bắc được bầu là Cầu thủ trẻ nam xuất sắc nhất Việt Nam 2025 với 72 điểm, trong cùng đêm anh nhận Quả bóng bạc.","Đình Bắc was voted Vietnam's Best Young Male Player of 2025 with 72 points, on the same night he won the Silver Ball."),
+    ["https://tuoitre.vn/hoang-duc-bich-thuy-doat-qua-bong-vang-viet-nam-2025-20251226142738391.htm","https://baovanhoa.vn/the-thao/ket-qua-bau-chon-giai-thuong-qua-bong-vang-viet-nam-2025-192920.html"]]
   ];
   window.HINFO=HINFO;
   var hlis=[].slice.call(document.querySelectorAll('#hon li')).sort(function(a,b){return a.getAttribute('data-h')-b.getAttribute('data-h')});
@@ -4310,8 +4318,8 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     ic.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();hopen(k,ic)}});
     if(canHover){ic.addEventListener('mouseenter',function(){if(hcur===k)return;htip.innerHTML=HINFO[k][0]+'<em>'+A("Bấm để xem thêm","Click for more")+'</em>';htip.hidden=false;hplace(htip,ic,8)});
       ic.addEventListener('mouseleave',function(){htip.hidden=true})}});
-  // ---------- trophy shelf: [HON index, name, line below, width, height], oldest first. A new title = one more row. ----------
-  (function(){var box=$('shf');if(!box)return;
+  // ---------- two trophy shelves (team titles, his own awards): [HON index, name, line below, width, height], oldest first. A new title = one more row. ----------
+  (function(){
     var SH=[[3,A("V.League 2","V.League 2"),"2023 · Quảng Nam",79,224],
       [1,A("Cúp Quốc gia","National Cup"),"2024–25 · CAHN",95,223],
       [7,A("U23 Đông Nam Á","ASEAN U-23"),A("2025 · U23 Việt Nam","2025 · Vietnam U23"),84,230],
@@ -4319,7 +4327,15 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
       [6,A("Vàng SEA Games 33","SEA Games 33 gold"),A("2025 · U22 Việt Nam","2025 · Vietnam U22"),116,220],
       [0,A("V.League 1","V.League 1"),"2025–26 · CAHN",104,228],
       [5,A("Vô địch Đông Nam Á","ASEAN Championship"),A("2026 · Việt Nam","2026 · Vietnam"),155,230]];
-    box.innerHTML='<div class="shf-h"><h3>'+A("Kệ cúp","Trophy shelf")+'</h3><span class="note">2023 – 2026</span></div><div class="shf-w"><ul class="shf-r">'+SH.map(function(t,i){var src='img/cup-'+CUP[t[0]]+'.webp',im='<img src="'+src+'" alt="" width="'+t[3]+'" height="'+t[4]+'" style="height:'+t[4]+'px" loading="lazy" decoding="async">';
+    var S2=[[18,A("Cầu thủ xuất sắc nhất","Player of the Year"),"V.League 2 · 2023",151,190],
+      [17,A("Cầu thủ xuất sắc nhất","Most Valuable Player"),A("U23 Đông Nam Á · 2025","ASEAN U-23 · 2025"),142,177],
+      [22,A("Cầu thủ trẻ xuất sắc","Best Young Player"),A("Việt Nam · 2025","Vietnam · 2025"),100,217],
+      [21,A("Quả bóng bạc","Silver Ball"),A("Việt Nam · 2025","Vietnam · 2025"),139,207],
+      [14,A("Vua phá lưới","Top scorer"),A("U23 châu Á · 2026","U-23 Asian Cup · 2026"),81,226],
+      [15,A("Cầu thủ trẻ xuất sắc nhất","Best Young Player"),"V.League 1 · 2025–26",151,190],
+      [12,A("Cầu thủ xuất sắc nhất","Most Valuable Player"),A("Đông Nam Á · 2026","ASEAN · 2026"),100,225]];
+    function shelf(box,SH,ttl){if(!box)return;
+    box.innerHTML='<div class="shf-h"><h3>'+ttl+'</h3><span class="note">2023 – 2026</span></div><div class="shf-w"><ul class="shf-r">'+SH.map(function(t,i){var src='img/cup-'+CUP[t[0]]+'.webp',im='<img src="'+src+'" alt="" width="'+t[3]+'" height="'+t[4]+'" style="height:'+t[4]+'px" loading="lazy" decoding="async">';
       return '<li><button type="button" class="sit" data-k="'+t[0]+'" aria-haspopup="dialog" style="--n:'+i+'"><span class="bm"></span><span class="st"><span class="tw" style="--i:url('+src+')">'+im+'<span class="gl"></span>'+(t[0]===2?'<span class="x2">×2</span>':'')+'</span></span><span class="rf" aria-hidden="true">'+(t[0]===6?'':im)+'</span><span class="nm"><b>'+t[1]+'</b><small>'+t[2]+'</small></span></button></li>'}).join('')+'</ul></div><div class="shf-d" aria-hidden="true">'+SH.map(function(){return '<i></i>'}).join('')+'</div>';
     var row=box.querySelector('.shf-r'),sits=box.querySelectorAll('.sit'),dots=box.querySelectorAll('.shf-d i');
     function dot(){var m=row.scrollWidth-row.clientWidth,n=m>0?Math.round(row.scrollLeft/m*(dots.length-1)):0;[].forEach.call(dots,function(d,i){d.className=i===n?'a':''})}
@@ -4327,7 +4343,8 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     [].forEach.call(sits,function(b){var k=+b.getAttribute('data-k'),st=b.querySelector('.st');
       b.addEventListener('click',function(e){e.stopPropagation();hopen(k,hlis[k].querySelector('.hico3'),st)});
       if(canHover){b.addEventListener('mouseenter',function(){if(hcur===k)return;htip.innerHTML=HINFO[k][0]+'<em>'+A("Bấm để xem thêm","Click for more")+'</em>';htip.hidden=false;hplace(htip,st,4)});
-        b.addEventListener('mouseleave',function(){htip.hidden=true})}});
+        b.addEventListener('mouseleave',function(){htip.hidden=true})}})}
+    shelf($('shf'),SH,A("Cùng đồng đội","With the team"));shelf($('shf2'),S2,A("Của riêng Bắc","His own"));
   })();
   document.addEventListener('click',function(e){if(!hpop.hidden&&!hpop.contains(e.target))hclose()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){htip.hidden=true;hclose()}});
