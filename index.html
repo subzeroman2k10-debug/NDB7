@@ -1359,6 +1359,36 @@ html:root[data-look="light"] .bdwm{opacity:.16}
 @media (prefers-reduced-motion:reduce){.sit .tw,.sit .bm{transition:none}}
 @keyframes shfg{0%,72%{transform:translateX(-160%) skewX(-18deg)}92%,100%{transform:translateX(320%) skewX(-18deg)}}
 @keyframes shfu{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+/* turning trophies: gold button on each shelf, off by default (video/ke-cup-1.mp4, ke-cup-2.mp4) */
+.shf::before{content:"";position:absolute;inset:0;background:radial-gradient(75% 60% at 50% 78%,rgba(120,20,16,.28),transparent 70%),rgba(5,1,3,.66);opacity:0;transition:opacity .9s;pointer-events:none}
+.shf.lit::before{opacity:1}
+.sr-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.shf-d{position:relative}
+.shf-h .note{margin-left:auto}
+.shf-h{align-items:center}
+.shf-b{appearance:none;pointer-events:auto;position:relative;flex:none;width:38px;height:38px;margin:-6px -4px -6px 0;padding:0;border-radius:50%;border:1px solid rgba(248,214,138,.6);background:radial-gradient(circle at 35% 28%,rgba(255,232,176,.22),rgba(60,20,10,.35) 70%);color:#f6d68a;cursor:pointer;display:grid;place-items:center;transition:background .4s,color .4s,box-shadow .4s,border-color .4s;-webkit-tap-highlight-color:transparent}
+.shf-b::before{content:"";position:absolute;inset:-6px;border-radius:50%}
+.shf-b svg{width:20px;height:20px;display:block}
+.shf-b[aria-pressed="true"]{background:linear-gradient(160deg,#ffeab0,#e2a932 60%,#a8741c);color:#3a1a05;border-color:#ffe9a8;box-shadow:0 0 18px rgba(255,205,96,.55)}
+.shf-b:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.shf-b.ld::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid transparent;border-top-color:#ffe39a;animation:shfr .8s linear infinite}
+@media (hover:hover) and (pointer:fine){.shf-b:hover{box-shadow:0 0 16px rgba(255,205,96,.45)}}
+.sit .cv{position:absolute;opacity:0;pointer-events:none;max-width:none}
+.sit .tw>img,.sit .rw>img{transition:opacity .4s}.sit .cv{transition:opacity .4s}
+.sit.sp .tw>img,.sit.sp .rw>img{opacity:0}.sit.sp .cv{opacity:1}
+.sit.now .tw>img,.sit.now .rw>img,.sit.now .cv{transition:none}
+.sit.sp .gl{visibility:hidden}
+.sit .rw{position:relative;display:block;align-self:flex-start;transform:scaleY(-1);filter:blur(1.2px)}
+.sit .rw img{transform:none;filter:none}
+.sit .bm{transform-origin:50% 0;transition:opacity .9s}
+.shf.lit .bm{opacity:1;transition-delay:calc(var(--n)*.16s)}
+.shf-w::after{transition:box-shadow .9s}
+.shf.lit .shf-w::after{box-shadow:0 10px 22px rgba(0,0,0,.6),0 -6px 34px rgba(255,205,96,.5),0 0 12px rgba(255,228,160,.7)}
+.sit .sk{position:absolute;width:15px;height:15px;opacity:0;pointer-events:none;background:radial-gradient(circle,#fff 0,#ffeebb 38%,rgba(255,214,120,.9) 100%);clip-path:polygon(50% 0,56% 44%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 44%)}
+@media (prefers-reduced-motion:no-preference){.shf.lit .sk{animation:shfk 4.6s ease-in-out infinite;animation-delay:calc(var(--n)*.37s + var(--q)*1.5s + .8s)}.shf.lit .bm{animation:shfw 9s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-1.3s)}.shf-b[aria-pressed="true"] svg{animation:shfr 10s linear infinite}}
+@keyframes shfk{0%,72%,100%{opacity:0;transform:scale(.2) rotate(0)}84%{opacity:1;transform:scale(1) rotate(45deg)}}
+@keyframes shfw{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+@keyframes shfr{to{transform:rotate(360deg)}}
 /* honours popover (Nov 2026) */
 .hico3.hclk{cursor:pointer}
 .hico3.hclk:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -4334,17 +4364,58 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
       [14,A("Vua phá lưới","Top scorer"),A("U23 châu Á · 2026","U-23 Asian Cup · 2026"),81,226],
       [15,A("Cầu thủ trẻ xuất sắc nhất","Best Young Player"),"V.League 1 · 2025–26",151,190],
       [12,A("Cầu thủ xuất sắc nhất","Most Valuable Player"),A("Đông Nam Á · 2026","ASEAN · 2026"),100,225]];
-    function shelf(box,SH,ttl){if(!box)return;
+    function shelf(box,SH,ttl,sp){if(!box)return;
     box.innerHTML='<div class="shf-h"><h3>'+ttl+'</h3><span class="note">2023 – 2026</span></div><div class="shf-w"><ul class="shf-r">'+SH.map(function(t,i){var src='img/cup-'+CUP[t[0]]+'.webp',im='<img src="'+src+'" alt="" width="'+t[3]+'" height="'+t[4]+'" style="height:'+t[4]+'px" loading="lazy" decoding="async">';
-      return '<li><button type="button" class="sit" data-k="'+t[0]+'" aria-haspopup="dialog" style="--n:'+i+'"><span class="bm"></span><span class="st"><span class="tw" style="--i:url('+src+')">'+im+'<span class="gl"></span>'+(t[0]===2?'<span class="x2">×2</span>':'')+'</span></span><span class="rf" aria-hidden="true">'+(t[0]===6?'':im)+'</span><span class="nm"><b>'+t[1]+'</b><small>'+t[2]+'</small></span></button></li>'}).join('')+'</ul></div><div class="shf-d" aria-hidden="true">'+SH.map(function(){return '<i></i>'}).join('')+'</div>';
+      return '<li><button type="button" class="sit" data-k="'+t[0]+'" aria-haspopup="dialog" style="--n:'+i+'"><span class="bm"></span><span class="st"><span class="tw" style="--i:url('+src+')">'+im+'<span class="gl"></span>'+(t[0]===2?'<span class="x2">×2</span>':'')+'</span></span><span class="rf" aria-hidden="true">'+(t[0]===6?'':'<span class="rw">'+im+'</span>')+'</span><span class="nm"><b>'+t[1]+'</b><small>'+t[2]+'</small></span></button></li>'}).join('')+'</ul></div><div class="shf-d" aria-hidden="true">'+SH.map(function(){return '<i></i>'}).join('')+'</div>';
     var row=box.querySelector('.shf-r'),sits=box.querySelectorAll('.sit'),dots=box.querySelectorAll('.shf-d i');
     function dot(){var m=row.scrollWidth-row.clientWidth,n=m>0?Math.round(row.scrollLeft/m*(dots.length-1)):0;[].forEach.call(dots,function(d,i){d.className=i===n?'a':''})}
     row.addEventListener('scroll',function(){htip.hidden=true;if(!hpop.hidden&&hanc&&row.contains(hanc))hclose();dot()},{passive:true});dot();
     [].forEach.call(sits,function(b){var k=+b.getAttribute('data-k'),st=b.querySelector('.st');
       b.addEventListener('click',function(e){e.stopPropagation();hopen(k,hlis[k].querySelector('.hico3'),st)});
       if(canHover){b.addEventListener('mouseenter',function(){if(hcur===k)return;htip.innerHTML=HINFO[k][0]+'<em>'+A("Bấm để xem thêm","Click for more")+'</em>';htip.hidden=false;hplace(htip,st,4)});
-        b.addEventListener('mouseleave',function(){htip.hidden=true})}})}
-    shelf($('shf'),SH,A("Cùng đồng đội","With the team"));shelf($('shf2'),S2,A("Của riêng Bắc","His own"));
+        b.addEventListener('mouseleave',function(){htip.hidden=true})}});
+      spinner(box,row,sits,SH,sp)}
+    // Turning trophies. One film per shelf: seven trophies side by side, colour on top, transparency below, 10 s = one turn (the medal swings, 2.5 s).
+    // Trophy i is at the front at i x 0.5 s; it only starts or stops when it passes the front, where film and picture are the same.
+    // sp = [file, film width, height of the colour half, [x, width, height, then place over the picture in %: left, top, width, height] per trophy]
+    function spinner(box,row,sits,SH,sp){
+      var bt=document.createElement('button'),v,gl,gc,tex,W=sp[1],H=sp[2],on=false,raf=0,see=true,last=-1,live=[],prev=[],cv=[];
+      var tst=document.createElement('canvas');if(!window.WebGLRenderingContext||!tst.getContext('2d'))return;
+      bt.type='button';bt.className='shf-b';bt.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.4 2.8v4.4H16"/></svg>';
+      function lab(){var t=on?A("Dừng xoay","Stop turning"):A("Xoay cúp","Turn the trophies");bt.innerHTML=bt.querySelector('svg').outerHTML+'<span class="sr-t">'+t+'</span>';bt.setAttribute('aria-pressed',on)}
+      function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o}
+      function init(){
+        gc=document.createElement('canvas');gc.width=W;gc.height=H;gl=gc.getContext('webgl',{premultipliedAlpha:true,antialias:false});if(!gl)return false;
+        var p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 u;void main(){u=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));
+        gl.attachShader(p,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){float a=clamp((texture2D(t,vec2(u.x,u.y*.5+.5)).r-.02)*1.04,0.,1.);gl_FragColor=vec4(min(texture2D(t,vec2(u.x,u.y*.5)).rgb,vec3(a)),a);}'));
+        gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))return false;gl.useProgram(p);
+        gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);var a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+        gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(function(q){gl.texParameteri(gl.TEXTURE_2D,q[0],q[1])});
+        v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=sp[0];
+        [].forEach.call(sits,function(b,i){var c=sp[3][i];cv[i]=[];[b.querySelector('.tw'),b.querySelector('.rw')].forEach(function(h){if(!h)return;var k=document.createElement('canvas');k.className='cv';k.width=c[1];k.height=c[2];k.style.cssText='left:'+c[3]+'%;top:'+c[4]+'%;width:'+c[5]+'%;height:'+c[6]+'%';h.insertBefore(k,h.children[1]||null);cv[i].push(k)});
+          [[18,14],[70,38],[30,66]].forEach(function(q,j){var e=document.createElement('i');e.className='sk';e.style.cssText='left:'+q[0]+'%;top:'+q[1]+'%;--q:'+j;b.querySelector('.tw').appendChild(e)})});
+        return true}
+      function set(i,l,soft){live[i]=l;var b=sits[i];b.classList.toggle('now',!soft);b.classList.toggle('sp',l)}
+      function tick(){raf=0;if(!see)return;var t=v.currentTime,any=false;
+        if(t!==last&&v.readyState>1){last=t;gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,v);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);var l=row.scrollLeft,r=l+row.clientWidth;
+          [].forEach.call(sits,function(b,i){var per=SH[i][0]===6?2.5:10,ph=((t-i*.5)%per+per)%per,x=prev[i]>per*.6&&ph<per*.4,hold=b.classList.contains('on');prev[i]=ph;
+            if(live[i]){if(!on&&x)set(i,false);else if(hold)set(i,false,true)}else if(on&&!hold&&x)set(i,true);
+            if(live[i]){var o=b.parentNode.offsetLeft;if(o+b.offsetWidth+30>l&&o-30<r){var c=sp[3][i];cv[i].forEach(function(k){var g=k.getContext('2d');g.clearRect(0,0,c[1],c[2]);g.drawImage(gc,c[0],0,c[1],c[2],0,0,c[1],c[2])})}}})}
+        for(var i=0;i<sits.length;i++)if(live[i])any=true;
+        if(on||any)raf=requestAnimationFrame(tick);else v.pause()}
+      function go(){if(!raf)raf=requestAnimationFrame(tick)}
+      function fail(){on=false;bt.classList.remove('ld');box.classList.remove('lit');lab()}
+      bt.addEventListener('click',function(e){e.stopPropagation();hclose();htip.hidden=true;
+        if(on){on=false;bt.classList.remove('ld');box.classList.remove('lit');lab();try{v.playbackRate=4}catch(x){}go();return}
+        if(!v&&!init()){bt.remove();return}
+        on=true;lab();box.classList.add('lit');v.playbackRate=1;
+        if(v.paused){for(var i=0;i<sits.length;i++)prev[i]=1e9;last=-1;if(v.currentTime)v.currentTime=0;bt.classList.add('ld');
+          var p=v.play();if(p&&p.then)p.then(function(){bt.classList.remove('ld');if(!see)v.pause();else go()},function(){if(on&&see)fail()});else{bt.classList.remove('ld');go()}}else go()});
+      if(window.IntersectionObserver)new IntersectionObserver(function(es){see=es[es.length-1].isIntersecting;if(!v)return;if(!see)v.pause();else if(on||live.indexOf(true)>=0){var p=v.play();if(p&&p.catch)p.catch(function(){});go()}},{rootMargin:'80px'}).observe(box);
+      bt.addEventListener('mouseenter',function(){var en=document.documentElement.lang==='en';bt.title=on?(en?'Stop turning':'Dừng xoay'):(en?'Turn the trophies':'Xoay cúp')});
+      lab();box.querySelector('.shf-h').appendChild(bt)}
+    shelf($('shf'),SH,A("Cùng đồng đội","With the team"),['video/ke-cup-1.mp4',1408,440,[[0,146,408,-1.36,-0.48,102.73,100.96],[154,174,406,-1.14,-0.48,102.27,100.97],[336,156,418,-1.28,-0.47,102.56,100.94],[500,176,414,-19.39,-0.8,138.78,102.56],[684,214,402,-0.93,-1.15,101.86,101.64],[906,192,414,-1.03,-0.47,102.07,100.95],[1106,284,426,-0.69,-0.47,101.39,102.66]]]);
+    shelf($('shf2'),S2,A("Của riêng Bắc","His own"),['video/ke-cup-2.mp4',1760,424,[[0,308,368,-12.5,-0.96,113.31,107.37],[316,258,338,-0.66,-0.53,101.33,106.38],[582,200,400,-5.56,-0.48,111.11,102.4],[790,286,380,-7.13,-0.46,114.02,101.86],[1084,150,410,-1.34,-0.48,102.68,100.96],[1242,308,368,-12.5,-0.96,113.31,107.37],[1558,186,416,-1.53,-1.02,103.05,102.54]]]);
   })();
   document.addEventListener('click',function(e){if(!hpop.hidden&&!hpop.contains(e.target))hclose()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){htip.hidden=true;hclose()}});
