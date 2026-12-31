@@ -1848,7 +1848,7 @@ html:root :is(.chip,.ayr,.cst-tabs button,.c3g button,.mcs-t button,.cdz .sg but
 html:root :is(.chip,.ayr,.cst-tabs button,.c3g button,.mcs-t button,.cdz .sg button,.sndb):is([aria-pressed="true"],.on){background:linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,.14) 48%,rgba(255,255,255,.25)) border-box,var(--gbt) border-box}
 @media (hover:hover){html:root :is(.chip,.pstb,.ayr,.cst-tabs button,.c3g button,.mcs-t button,.xgi summary,.hpzoom,.curbtn,.c3b button,.c3i .c3go,.cdz .sg button,.sl-sel select,.fl,.carr,.gear,.lbb,.hpx,.rdx,.sndb,.psx,.xx,.psa button,.fcu button):hover:not(:disabled){color:#ffd257;box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),inset 0 2px 5px rgba(255,255,255,.26),0 7px 20px rgba(40,4,8,.42)}
 html:root :is(.seg,.fxv,.mswitch,.mtabs,.pstabs,.vdt,.xt) button:hover{color:#ffd257}}
-html:root :is(.chip,.pstb,.cst-tabs button,.mcs-t button,.c3g button,.ayr,.fl):active{transform:scale(.96)}
+
 /* the one main action in a window: the same glass, gold inside */
 html:root :is(.c3b button.dl,.hpmain,.psa button.m,.fcu button.m,.vdp span.b){border:1px solid transparent;background:linear-gradient(180deg,rgba(255,236,180,.42),rgba(255,214,120,.12) 48%,rgba(255,226,150,.28)) border-box,rgba(150,92,14,.72) border-box;color:#fff3cf!important;box-shadow:inset 0 0 0 1px rgba(255,226,150,.6),inset 0 1px 0 rgba(255,255,255,.5),var(--gbd)}
 html:root .sl-sel select{border-radius:999px;padding:8px 14px;color-scheme:dark}.sl-sel select option{background:#3a0a10;color:#fff}
@@ -1858,6 +1858,26 @@ html:root .curmenu{background:rgba(70,8,15,.9);border-color:rgba(255,255,255,.22
 html:root :is(.pstabs,.mtabs,.mswitch){border-radius:27px}
 html:root[data-look="light"] :is(.chip,.ayr,.cst-tabs button,.c3g button,.mcs-t button,.cdz .sg button,.sndb,.seg button,.fxv button,.mswitch button,.mtabs button,.pstabs button,.vdt button,.xt button):is([aria-pressed="true"],[aria-current],.on){background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.05) 48%,rgba(255,255,255,.14)) border-box,rgba(96,8,17,.9) border-box;color:#ffdc78}
 html:root[data-look="light"] :is(.c3b button.dl,.hpmain,.psa button.m,.fcu button.m,.vdp span.b){background:linear-gradient(180deg,rgba(255,236,180,.3),rgba(255,214,120,.05) 48%,rgba(255,226,150,.18)) border-box,#8d580f border-box}
+/* rows of choices: one glass bar, a flat highlight (.rwh) under the words and the menu's lens (.rwl) above them; script "ROWS WITH A LENS" */
+html:root .rwg.rwg{position:relative;gap:2px;padding:5px;height:auto;border:0;border-radius:25px;background:var(--gbs),var(--gbt);box-shadow:var(--gbr),var(--gbd)}
+html:root .rwg.rwg:not(.mswitch,.pstabs,.seg2,.mtabs){width:fit-content;max-width:100%}
+html:root .rwg.rwg:is(.seg,.vdt){padding:3px}
+html:root .rwg.rwg.rwg.rwg>button,html:root .rwg.rwg.rwg.rwg>button:is([aria-pressed="true"],[aria-current],.on){position:relative;z-index:1;border:0;background:none;box-shadow:none;transform:none;color:#fff;transition:color .18s;-webkit-tap-highlight-color:transparent}
+html:root .rwg.rwg.rwg.rwg>button:is([aria-pressed="true"],[aria-current],.on){color:#ffd257}
+@media (hover:hover){html:root .rwg.rwg.rwg.rwg>button:hover:not(:disabled){box-shadow:none;transform:none;color:#fff}html:root .rwg.rwg.rwg.rwg>button:is([aria-pressed="true"],[aria-current],.on):hover{color:#ffd257}}
+html:root .rwg.rwg.rwg.rwg>button:focus-visible{outline:2px solid #ffd257;outline-offset:-4px}
+.rwh,.rwl{position:absolute;left:0;top:0;width:40px;height:32px;border-radius:99px;pointer-events:none;opacity:0;will-change:transform,opacity}
+.rwh{z-index:0;background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.rwl{z-index:2;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 45%,rgba(255,255,255,.13));box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 2px 5px rgba(255,255,255,.4),inset 0 -2px 6px rgba(255,255,255,.22),0 5px 16px rgba(30,0,4,.4)}
+@media (max-width:940px){html:root .rwg.rwg:not(.sg,.pstabs,.mswitch,.psz){flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}.rwg::-webkit-scrollbar{display:none}html:root .rwg.rwg:not(.sg,.pstabs,.mswitch,.psz)>button{flex:none}html:root .rwg.c3g{margin:0;padding:5px}html:root #fxcal .rwg,.fxbar .rwg{max-width:100%}}
+/* single buttons: the glass lifts under the mouse and springs when pressed */
+html:root :is(.chip,.pstb,.xgi summary,.hpzoom,.hpmain,.curbtn,.c3b button,.c3i .c3go,.fl,.carr,.gear,.lbb,.hpx,.rdx,.sndb,.psx,.xx,.psa button,.fcu button,.shf-b,.vdp span.b){transition:scale .42s cubic-bezier(.3,1.9,.5,1),translate .42s cubic-bezier(.3,1.9,.5,1),color .2s,box-shadow .2s,background-color .2s}
+html:root .rwg.rwg.rwg.rwg>button.chip{transition:color .18s}
+@media (hover:hover){html:root :is(.chip,.pstb,.hpzoom,.hpmain,.curbtn,.c3b button,.c3i .c3go,.fl,.psa button,.fcu button,.xgi summary):hover:not(:disabled){scale:1.05;translate:0 -2px;transform:none}html:root :is(.carr,.gear,.lbb,.hpx,.rdx,.sndb,.psx,.xx,.shf-b):hover:not(:disabled){scale:1.12}
+html:root .rwg.rwg.rwg.rwg>button:hover:not(:disabled){scale:none;translate:none}}
+html:root :is(.chip,.pstb,.hpzoom,.hpmain,.curbtn,.c3b button,.c3i .c3go,.fl,.psa button,.fcu button,.xgi summary,.carr,.gear,.lbb,.hpx,.rdx,.sndb,.psx,.xx,.shf-b):active:not(:disabled){scale:.9;translate:none;transition-duration:.09s}
+html:root .rwg.rwg.rwg.rwg>button:active{scale:none}
+@media (prefers-reduced-motion:reduce){html:root :is(button,summary,a,span.b){scale:none!important;translate:none!important}}
 </style>
 
 <div class="isl" id="isl" hidden></div>
@@ -6586,5 +6606,50 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
 })();
 </script>
 
+<script>
+/* ROWS WITH A LENS (31/12/2026): every row of choices gets the main menu's sliding glass. Same springs as DBM.lens, but the lens also moves
+   between lines and takes the exact width of each button. A new row only needs its selector in ROWS (chosen = aria-pressed, aria-current or .on). */
+(function(){
+  var M=window.DBM,ROWS='.pick,.vcpf,.ayrs,.cst-tabs,.c3g,.mcs-t,.cdz .sg,.psz,.gsw:not(#ltsw),.seg,.mswitch,.mtabs,.pstabs,.vdt,.xt',DT=1/120,BEND={};
+  function bend(el,w,h){var k=w+'x'+h;if(!(k in BEND)){var t=document.createElement('i');M.refract(t,w,h,h*.45,h*.55,'','brightness(1.14) saturate(1.15)');BEND[k]=t.style.backdropFilter||''}el.style.backdropFilter=BEND[k]}
+  function row(host){var hi=document.createElement('i'),lens=document.createElement('i'),over=null,at=null,kp=0,path=null,an=[],s=null,seen=0,tg=null;hi.className='rwh';lens.className='rwl';hi.setAttribute('aria-hidden','true');lens.setAttribute('aria-hidden','true');host.classList.add('rwg');
+    function items(){return [].filter.call(host.children,function(b){return b.tagName==='BUTTON'&&b.offsetWidth})}
+    function cur(){return items().filter(function(b){return b.getAttribute('aria-pressed')==='true'||b.getAttribute('aria-selected')==='true'||b.hasAttribute('aria-current')||b.classList.contains('on')})[0]||null}
+    function spot(b){return {x:b.offsetLeft+b.offsetWidth/2,y:b.offsetTop,w:b.offsetWidth,h:b.offsetHeight}}
+    function css(q,k){var l=Math.max(0,q.l),g=Math.min(.12,15/q.w);return {width:q.w+'px',transform:'translate3d('+(q.x-q.w/2)+'px,'+q.y+'px,0) scale('+(1+g*l)+','+(1+.15*l)+')',opacity:k?Math.min(1,l*1.7):1-.75*Math.min(1,l*1.7)}}
+    function put(q){[hi,lens].forEach(function(e,k){var c=css(q,k);for(var n in c)e.style[n]=c[n]})}
+    function flat(){return {x:s.x.x,y:s.y.x,w:s.w.x,l:s.l.x}}
+    function hide(){stop();hi.style.opacity=lens.style.opacity=0;s=null;at=null}
+    function stop(){if(!path)return;var t=an[0].currentTime,i=t==null?path.length-1:Math.max(0,Math.min(path.length-1,Math.round(t/1000/DT)));s=path[i];an.forEach(function(a){a.cancel()});an=[];path=null;put(flat())}
+    function jump(to,l){stop();s={x:{x:to.x,v:0},y:{x:to.y,v:0},w:{x:to.w,v:0},l:{x:l,v:0}};hi.style.height=lens.style.height=to.h+'px';put(flat())}
+    function copy(q){var o={};for(var k in q)o[k]={x:q[k].x,v:q[k].v};return o}
+    function go(){var a=over||cur(),k=over?.8:0;if(!a){hide();return}if(a===at&&k===kp&&s)return;var to=tg=spot(a);at=a;kp=k;
+      bend(lens,to.w,to.h);if(!s){jump(to,0);if(!k)return}else stop();
+      if(M.still()||!lens.animate){jump(to,0);return}
+      hi.style.height=lens.style.height=to.h+'px';
+      var d=Math.hypot(to.x-s.x.x,to.y-s.y.x)||1,t=0,p=[],wait=s.l.x>.4?0:.028,land=d<2,e;s=copy(s);
+      do{p.push(copy(s));t+=DT;if(t>wait){M.sp(s.x,to.x,.305,.77,DT);M.sp(s.y,to.y,.305,.77,DT);M.sp(s.w,to.w,.305,.9,DT)}
+        e=Math.hypot(to.x-s.x.x,to.y-s.y.x);if(e<d*.32)land=true;M.sp(s.l,land?k:1,land?.25:.125,land?.95:.85,DT)
+      }while(t<1.2&&!(land&&e<.15&&Math.abs(s.x.v)<2&&Math.abs(s.y.v)<2&&Math.abs(s.w.x-to.w)<.2&&Math.abs(s.l.x-k)<.004));
+      s={x:{x:to.x,v:0},y:{x:to.y,v:0},w:{x:to.w,v:0},l:{x:k,v:0}};put(flat());path=p;
+      var F=p.map(function(q){return {x:q.x.x,y:q.y.x,w:q.w.x,l:q.l.x}}),o={duration:Math.max(1,(p.length-1)*DT*1000),easing:'linear'},mine=p;
+      an=[hi,lens].map(function(el,n){var z=el.animate(F.map(function(q){return css(q,n)}),o);z.playbackRate=M.rate;return z});an[0].onfinish=function(){if(path===mine){path=null;an=[]}}}
+    function show(a){if(!a||host.scrollWidth<=host.clientWidth+1)return;var l=a.offsetLeft-(host.clientWidth-a.offsetWidth)/2;if(seen&&host.scrollTo&&!M.still())host.scrollTo({left:l,behavior:'smooth'});else host.scrollLeft=l}
+    function fit(){if(hi.parentNode!==host){host.appendChild(hi);host.appendChild(lens);if(over&&!host.contains(over))over=null;at=null}
+      var a=over||cur();if(!host.offsetWidth)return;if(!a){hide();return}var to=spot(a);if(a===at&&tg&&s&&Math.abs(tg.x-to.x)<.5&&Math.abs(tg.y-to.y)<.5&&Math.abs(tg.w-to.w)<.5&&tg.h===to.h)return;bend(lens,to.w,to.h);at=a;tg=to;kp=over?.8:0;jump(to,kp);if(!over)show(a);seen=1}
+    // after a tap: glide to the new choice; if the row was drawn again, start from where the lens was
+    function change(){if(hi.parentNode!==host){var was=s&&flat(),h=hi.style.height;host.appendChild(hi);host.appendChild(lens);if(over&&!host.contains(over))over=null;at=null;if(!was){fit();return}}
+      if(!host.offsetWidth)return;var c=cur();if(!over)show(c);go()}
+    host.addEventListener('pointerover',function(e){if(e.pointerType!=='mouse')return;var a=e.target.closest('button');if(a&&a.parentNode===host&&!a.disabled&&a!==over){over=a;go()}});
+    host.addEventListener('pointerleave',function(){if(over){over=null;go()}});
+    new MutationObserver(function(m){if(m.some(function(q){return q.type==='childList'?[].some.call(q.addedNodes,function(n){return n!==hi&&n!==lens}):q.target.parentNode===host&&q.target!==hi&&q.target!==lens}))change()}).observe(host,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed','aria-selected','aria-current','class']});
+    if(window.ResizeObserver){var ro=new ResizeObserver(fit);ro.observe(host)}else window.addEventListener('resize',fit);
+    // VI/EN changes the width of the words
+    new MutationObserver(function(){requestAnimationFrame(fit)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit()}
+  var busy=0;function scan(){busy=0;[].forEach.call(document.querySelectorAll(ROWS),function(h){if(h.__rw||!h.querySelector(':scope>button'))return;h.__rw=1;row(h)})}
+  scan();new MutationObserver(function(){if(!busy)busy=requestAnimationFrame(scan)}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
