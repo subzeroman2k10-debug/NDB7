@@ -1836,6 +1836,28 @@ button.mm{cursor:pointer}.mm .r{display:block;position:relative;width:var(--z);h
 @media(max-width:700px){.mvc .big{font-size:46px}.mvc svg text{font-size:10.5px}.mvc svg .era{font-size:12px}.mvc svg .cap{font-size:15px}.mvc .tip{width:156px;padding:8px 11px;font-size:12px;line-height:1.4}.mvc .tip .vv{font-size:23px;margin:1px 0 3px}.mvc .tip i{font-size:11.5px}.mvc .tip div.r{display:block}.mvc .tip .r>span{display:none}.mvc .tip .r b{text-align:left}}
 @media(prefers-reduced-motion:reduce){.mvc *{transition:none!important;animation:none!important}}
 @media(prefers-reduced-transparency:reduce){.mvc .tip{background:#321212}}
+/* glass buttons: every button on the page wears the main menu's glass (same tint, rim and highlight; gold word = chosen) */
+:root{--gbt:rgba(96,8,17,.5);--gbr:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.14);--gbd:0 5px 16px rgba(40,4,8,.3);--gbs:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.03) 48%,rgba(255,255,255,.09))}
+html[data-look="light"]{--gbt:rgba(96,8,17,.82)}
+@media (prefers-reduced-transparency:reduce){:root,html[data-look="light"]{--gbt:#6a0c14}}
+html:root :is(.chip,.pstb,.ayr,.cst-tabs button,.c3g button,.mcs-t button,.xgi summary,.hpzoom,.curbtn,.c3b button,.c3i .c3go,.cdz .sg button,.sl-sel select,.fl,.carr,.gear,.lbb,.hpx,.rdx,.sndb,.psx,.xx,.psa button,.fcu button){border:1px solid transparent;background:var(--gbs) border-box,var(--gbt) border-box;color:#fff;box-shadow:var(--gbr),var(--gbd);transition:background-color .2s,color .2s,box-shadow .2s,transform .15s}
+html:root :is(.seg,.fxv,.mswitch,.mtabs,.pstabs,.vdt,.xt){border:1px solid transparent;border-radius:999px;background:var(--gbs) border-box,var(--gbt) border-box;box-shadow:var(--gbr),var(--gbd)}
+html:root :is(.seg,.fxv,.mswitch,.mtabs,.pstabs,.vdt,.xt) button{border:0;border-radius:999px;background:none;color:rgba(255,255,255,.88);box-shadow:none;transition:background-color .2s,color .2s,transform .15s}
+/* chosen */
+html:root :is(.chip,.ayr,.cst-tabs button,.c3g button,.mcs-t button,.cdz .sg button,.sndb,.seg button,.fxv button,.mswitch button,.mtabs button,.pstabs button,.vdt button,.xt button):is([aria-pressed="true"],[aria-current],.on){background:linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,.14) 48%,rgba(255,255,255,.25)) border-box;color:#ffd257;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 2px 5px rgba(255,255,255,.3),inset 0 -2px 6px rgba(255,255,255,.16),0 4px 14px rgba(30,0,4,.35)}
+html:root :is(.chip,.ayr,.cst-tabs button,.c3g button,.mcs-t button,.cdz .sg button,.sndb):is([aria-pressed="true"],.on){background:linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,.14) 48%,rgba(255,255,255,.25)) border-box,var(--gbt) border-box}
+@media (hover:hover){html:root :is(.chip,.pstb,.ayr,.cst-tabs button,.c3g button,.mcs-t button,.xgi summary,.hpzoom,.curbtn,.c3b button,.c3i .c3go,.cdz .sg button,.sl-sel select,.fl,.carr,.gear,.lbb,.hpx,.rdx,.sndb,.psx,.xx,.psa button,.fcu button):hover:not(:disabled){color:#ffd257;box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),inset 0 2px 5px rgba(255,255,255,.26),0 7px 20px rgba(40,4,8,.42)}
+html:root :is(.seg,.fxv,.mswitch,.mtabs,.pstabs,.vdt,.xt) button:hover{color:#ffd257}}
+html:root :is(.chip,.pstb,.cst-tabs button,.mcs-t button,.c3g button,.ayr,.fl):active{transform:scale(.96)}
+/* the one main action in a window: the same glass, gold inside */
+html:root :is(.c3b button.dl,.hpmain,.psa button.m,.fcu button.m,.vdp span.b){border:1px solid transparent;background:linear-gradient(180deg,rgba(255,236,180,.42),rgba(255,214,120,.12) 48%,rgba(255,226,150,.28)) border-box,rgba(150,92,14,.72) border-box;color:#fff3cf!important;box-shadow:inset 0 0 0 1px rgba(255,226,150,.6),inset 0 1px 0 rgba(255,255,255,.5),var(--gbd)}
+html:root .sl-sel select{border-radius:999px;padding:8px 14px;color-scheme:dark}.sl-sel select option{background:#3a0a10;color:#fff}
+html:root .xt{display:flex;width:max-content;max-width:100%;gap:2px;padding:5px;overflow-x:auto;scrollbar-width:none}html:root .xt button{flex:none;min-height:42px;margin:0;padding:6px 18px;font-size:18px}
+@media (max-width:420px){html:root .xt button{padding:6px 13px;font-size:16.5px}}
+html:root .curmenu{background:rgba(70,8,15,.9);border-color:rgba(255,255,255,.22)}html:root .curmenu button{color:#fff}html:root .curmenu button[aria-pressed="true"]{background:rgba(255,255,255,.18);color:#ffd257}html:root .curmenu .note{color:rgba(255,255,255,.7)}
+html:root :is(.pstabs,.mtabs,.mswitch){border-radius:27px}
+html:root[data-look="light"] :is(.chip,.ayr,.cst-tabs button,.c3g button,.mcs-t button,.cdz .sg button,.sndb,.seg button,.fxv button,.mswitch button,.mtabs button,.pstabs button,.vdt button,.xt button):is([aria-pressed="true"],[aria-current],.on){background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.05) 48%,rgba(255,255,255,.14)) border-box,rgba(96,8,17,.9) border-box;color:#ffdc78}
+html:root[data-look="light"] :is(.c3b button.dl,.hpmain,.psa button.m,.fcu button.m,.vdp span.b){background:linear-gradient(180deg,rgba(255,236,180,.3),rgba(255,214,120,.05) 48%,rgba(255,226,150,.18)) border-box,#8d580f border-box}
 </style>
 
 <div class="isl" id="isl" hidden></div>
