@@ -1971,7 +1971,7 @@ html:root .dby .chip.main{background:linear-gradient(180deg,rgba(255,236,180,.42
 .dby.ph .dym{left:50%;translate:-50% 0}
 .dby.ph .dye{left:0;right:0;translate:none;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);text-align:center}
 html:root .dby.ph .dye .chip{min-height:44px;padding:8px 20px;font-size:14.5px;background:none;box-shadow:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:0 1px 8px #000}
-.dby.ph[data-m="night"] .dyx{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 76px)}
+.dby.ph[data-m="night"] .dyx{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 124px)}
 .dby.ph[data-m="night"] .dyh{font-size:min(12.5vw,8vh)}.dby.ph[data-m="win"] .dyh{font-size:min(10vw,7vh)}
 .dby.ph .dyk{top:9vh;font-size:min(9vh,84px)}
 html:root .dbl.ph .chip{right:10px;top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;--gbt:rgba(40,8,20,.55)}.dbl.ph .chip span{display:none!important}.dbl .xg{display:none;width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}.dbl.ph .xg{display:block}
@@ -1979,11 +1979,63 @@ html[data-lang="en"] .dby.ph[data-m="dusk"]{--tt:min(11.4vw,8vh,92px)}.dby.ph[da
 .dyc.b{display:none}.dby.ph .dyx .dyc{display:none}.dby.ph .dyc.b{display:flex;margin:1.2vh 0 0}.dby.ph .dyr{margin-top:1.1vh}
 .dby.ph .dyq{left:10px;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);translate:none;font-size:12px;padding:4px 10px}
 @media (max-height:620px){.dby.ph .t2{display:none}}
+/* the film behind the seal of letter 7 */
+.sea{position:absolute;width:calc(var(--r)*2.5);height:calc(var(--r)*2.5);translate:-50% -50%;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;color:#ffe2a6;-webkit-tap-highlight-color:transparent}
+.sea i{position:absolute;inset:-34%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,190,90,0) 34%,rgba(255,196,96,.75) 56%,rgba(255,150,60,.22) 76%,rgba(255,150,60,0));mix-blend-mode:screen;animation:sea 2.6s ease-in-out infinite}
+.sea b{position:absolute;left:34%;bottom:calc(100% + 26px);font:400 62px/1 "Square Peg",cursive;text-align:left;white-space:nowrap;text-shadow:0 2px 10px #000,0 0 26px rgba(255,170,70,.6)}
+.dbl.ph .sea b{left:50%;bottom:auto;top:calc(100% + 22px);translate:-50% 0;text-align:center;font-size:78px}.sea b br{display:none}
+.sea:focus-visible{outline:4px solid #ffd257;outline-offset:8px}
+@keyframes sea{0%,100%{opacity:.35;transform:scale(.94)}50%{opacity:1;transform:scale(1.07)}}
+.dbf{position:fixed;inset:0;z-index:80;background:#000;color:#fff;font-family:var(--body);opacity:0;transition:opacity 1.8s ease-in-out;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.dbf.on{opacity:1;transition-duration:.7s}.dbf[hidden]{display:none!important}
+.dfs{position:relative;width:min(100vw,177.78vh);width:min(100vw,177.78dvh);aspect-ratio:16/9;container-type:inline-size;flex:none}
+.dfs video{display:block;width:100%;height:100%;background:#000}
+.dft{position:absolute;inset:0;pointer-events:none}
+.dft>div{isolation:isolate;position:absolute;left:4cqw;right:4cqw;bottom:4.6cqw;text-align:center;opacity:0;transform:translateY(.8cqw);transition:opacity .45s,transform .9s cubic-bezier(.2,.7,.2,1)}.dft>div.on{opacity:1;transform:none}
+.dft>div:not(.end)::before{content:"";position:absolute;z-index:-1;inset:-9cqw -4cqw -4.6cqw;background:linear-gradient(0deg,rgba(6,2,8,.82),rgba(6,2,8,.5) 45%,rgba(6,2,8,0))}
+.dft p{margin:.1em 0 0;font:400 6.6cqw/1.12 "Ephesis",cursive;text-shadow:0 .2cqw 2cqw rgba(0,0,0,.85),0 .1cqw .3cqw rgba(0,0,0,.7)}
+.dft small{font:600 1.55cqw/1.3 var(--body);letter-spacing:.04em;color:#ffdf9f;text-shadow:0 1px 8px #000}
+.dft .end{bottom:0;top:0}.dft .end b{position:absolute;left:0;right:0;top:3cqw;font:800 6.6cqw/1 var(--display);letter-spacing:.04em;text-shadow:0 0 3cqw rgba(255,226,176,.8)}
+.dft .end p{position:absolute;left:0;right:0;bottom:6.2cqw;font-size:7.4cqw;opacity:0;transition:opacity .9s .9s}.dft .end small{position:absolute;left:0;right:0;bottom:3.9cqw;font-size:1.7cqw;opacity:0;transition:opacity .9s 1.5s}.dft .end.on :is(p,small){opacity:1}
+.dft cite{position:absolute;left:0;right:0;bottom:1.3cqw;font:400 max(1cqw,9px)/1.2 var(--body);opacity:.6}
+.dfr{display:none;margin:0;font-size:14px;opacity:.72;text-align:center}
+html:root .dbf .chip{position:absolute!important;right:calc(env(safe-area-inset-right,0px) + 14px);top:calc(env(safe-area-inset-top,0px) + 14px);width:46px;height:46px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:.55;--gbt:rgba(20,8,20,.5)}html:root .dbf .chip:is(:hover,:focus-visible){opacity:1}
+.dbf .chip svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.flm svg{width:14px;height:14px;fill:currentColor;margin-right:9px}.dyb .chip+.flm{margin-left:12px}html:root .dby.ph .dyb .chip:has(+.flm),html:root .dby.ph .chip+.flm{padding:12px 15px;font-size:14.5px}.dby.ph .chip+.flm{margin-left:8px}.dft p{text-wrap:balance}
+.dby[data-m="night"] .dyb{left:var(--gx)}
+/* phone lying down: the letter's button becomes the small round one, so it never covers the seal */
+@media (max-height:520px){html:root .dbl:not(.ph) .chip{right:calc(env(safe-area-inset-right,0px) + 12px);top:12px;bottom:auto;width:46px;height:46px;min-height:0;padding:0;border-radius:50%}.dbl:not(.ph) .chip span{display:none!important}.dbl:not(.ph) .xg{display:block}}
+/* phone held upright: the film on top, the words large under it */
+@media (max-aspect-ratio:1/1){.dbf{justify-content:flex-start;padding-top:22vh}.dft{position:absolute;inset:auto 0 auto 0;top:100%;height:60cqw}.dft>div{bottom:auto;top:9cqw}.dft>div:not(.end)::before{display:none}.dft p{font-size:11.4cqw}.dft small{font-size:3.9cqw}
+.dft .end{top:5cqw;bottom:auto}.dft .end :is(b,p,small,cite){position:static;display:block}.dft .end b{font-size:15cqw}.dft .end p{font-size:11.8cqw;white-space:nowrap}.dft .end small{font-size:3.9cqw;margin-top:2cqw}.dft cite{font-size:10px;margin-top:5cqw}
+.dfr{display:block;position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 26px)}}
 /* while it fills the screen, the site's own floating pieces wait */
 html[data-dby] :is(.gm,.isl){visibility:hidden}
 @media (min-width:941px){html[data-dyon] .isl{top:calc(max(100svh,520px) + 10px)}}
-@media (prefers-reduced-motion:reduce){.dby *,.dbl,.dbl *{transition:none!important}}
-@media print{.dby,.dbl{display:none!important}}
+@media (prefers-reduced-motion:reduce){.dby *,.dbl,.dbl *,.dbf,.dbf *{transition:none!important}.sea i{animation:none}}
+@media print{.dby,.dbl,.dbf{display:none!important}}
+/* the hint before the letters: a sealed envelope next to his name, its seal beats like a heart */
+.dhn{position:absolute;right:var(--hr,16px);z-index:3;display:grid;justify-items:end;gap:4px;padding:6px;margin:-6px;border:0;background:none;color:#fff;text-align:right;cursor:pointer;animation:dhin 1.4s .3s both cubic-bezier(.2,.7,.2,1)}.dhn[hidden]{display:none}
+.dhn .en{position:relative;display:block;width:var(--hw,76px);rotate:4deg;transition:rotate .5s cubic-bezier(.3,1.8,.5,1),translate .5s cubic-bezier(.3,1.8,.5,1);filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.dhn img{display:block;width:100%;height:auto;border-radius:3px}
+.dhn i{position:absolute;left:50%;top:53%;width:62%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,150,50,0) 0,rgba(255,150,50,.12) 28%,rgba(255,176,62,.95) 42%,rgba(255,160,60,.45) 54%,rgba(255,140,40,0) 70%);animation:dhb 2.6s infinite ease-in-out}
+.dhn .tw{position:relative;display:grid;justify-items:end;margin-top:6px;font:400 var(--hf,23px)/1.06 "Ephesis",cursive;letter-spacing:0;text-transform:none;text-shadow:0 1px 3px rgba(20,4,4,.9),0 2px 16px rgba(20,4,4,.8)}
+.dhn .l{grid-area:1/1;align-self:center;transition:opacity .35s}.dhn .b,.dhn.no .a{opacity:0}.dhn.no .b{opacity:1}
+.dhn small{font:600 13px/1.3 var(--body);color:#ffd98a;letter-spacing:0;text-shadow:0 1px 4px rgba(20,4,4,.9)}
+.dhn.no .en{animation:dhs .62s}.dhn:focus-visible{outline:2px solid #ffd257;outline-offset:2px;border-radius:12px}
+@media (hover:hover){.dhn:hover .en{rotate:0deg;translate:0 -4px}}
+@keyframes dhb{0%,46%,100%{opacity:.28;scale:.86}10%{opacity:.95;scale:1.06}20%{opacity:.45;scale:.92}30%{opacity:.85;scale:1.02}}
+@keyframes dhs{0%,100%{transform:none}15%{transform:translateX(-5px) rotate(-3deg)}32%{transform:translateX(5px) rotate(3deg)}50%{transform:translateX(-4px) rotate(-2deg)}68%{transform:translateX(3px) rotate(1.6deg)}84%{transform:translateX(-1px)}}
+@keyframes dhin{from{opacity:0;transform:translateY(-14px)}}
+.dhn .en{margin-bottom:8px}.mstat.social{position:relative}.mstat.social .dhn{bottom:calc(100% + 2px);right:0}
+@media (min-width:701px){.mstat.social{position:static}.mstat.social .dhn{--hw:112px;--hf:27px;right:max(20px,var(--gut,24px));bottom:auto;top:74px}}
+@media (min-width:1180px){.mstat.social .dhn{--hw:150px;--hf:33px;top:auto;bottom:62px}}
+/* the last envelope of the seven: a light under its seal, brighter every day */
+.dyr .last{opacity:calc(.72 + .28*var(--g))}.dyr .last svg{overflow:visible;filter:drop-shadow(0 0 calc(4px + 10px*var(--g)) rgba(255,190,90,calc(.35 + .6*var(--g))))}
+.dyr .last .hl{transform-box:fill-box;transform-origin:center;animation:dhb2 2.6s infinite ease-in-out}
+@keyframes dhb2{0%,46%,100%{opacity:calc(.4 + .4*var(--g));scale:.95}10%,30%{opacity:calc(.7 + .3*var(--g));scale:calc(1.15 + .25*var(--g))}20%{opacity:calc(.5 + .4*var(--g));scale:1.05}}
+@media (prefers-reduced-motion:reduce){.dhn,.dhn i,.dhn.no .en,.dyr .last .hl{animation:none}.dhn i{opacity:.6}}
+@media (min-width:701px) and (max-width:940px){.mstat.social .dhn{top:auto;bottom:64px}}
 </style>
 
 <!-- DERBY FRONT PAGE: see the script of the same name at the end -->
@@ -1998,6 +2050,7 @@ html[data-dby] :is(.gm,.isl){visibility:hidden}
   </div>
 </section>
 <div class="dbl" id="dbl" role="dialog" aria-modal="true" hidden><div class="bg"></div><div class="dyp"></div><button type="button" class="chip" aria-label="Cất thư lại / Put the letter away"><svg class="xg" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg><span class="v">Cất thư lại</span><span class="e">Put the letter away</span></button></div>
+<div class="dbf" id="dbf" role="dialog" aria-modal="true" aria-label="Hẹn ở Hàng Đẫy" hidden><div class="dfs"><video playsinline preload="none"></video><div class="dft" lang="en" aria-live="polite"></div></div><p class="dfr"><span class="v">Xoay ngang điện thoại để xem to hơn</span><span class="e">Turn your phone sideways for the big picture</span></p><button type="button" class="chip" aria-label="Đóng phim / Close the film"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg></button></div>
 <script>(function(){var q=/[?&]derby=([^&]+)/.test(location.search),n=Date.now(),h=location.hash;if((h===''||h==='#'||h==='#overview')&&(q||n>=Date.parse('2027-01-04T00:00+07:00')&&n<Date.parse('2027-01-13T00:00+07:00')))document.getElementById('dby').hidden=false})()</script>
 
 <div class="isl" id="isl" hidden></div>
@@ -2030,7 +2083,7 @@ html[data-dby] :is(.gm,.isl){visibility:hidden}
               <button data-cur="USD" aria-pressed="true">USD <span class="note">$</span></button><button data-cur="EUR" aria-pressed="false">EUR <span class="note">€</span></button><button data-cur="GBP" aria-pressed="false">GBP <span class="note">£</span></button><button data-cur="VND" aria-pressed="false">VND <span class="note">₫</span></button>
             </div></div></div><button type="button" class="mvgo" data-jump="mvc"><span class="v">Transfermarkt, 29/12/2026 · <b>Xem biểu đồ →</b></span><span class="e">Transfermarkt, 29 Dec 2026 · <b>See the chart →</b></span></button></div>
       <div class="mstat"><div class="k"><span class="v">ĐT Việt Nam</span><span class="e">Vietnam caps</span></div><div class="val num">27 <span style="font-size:.5em" class="v">trận · 12 bàn</span><span style="font-size:.5em" class="e">caps · 12 goals</span></div></div>
-      <div class="mstat social"><div class="k"><span class="v">Người theo dõi mạng xã hội</span><span class="e">Social media followers</span></div><div class="val num">2.41M</div>
+      <div class="mstat social"><button type="button" class="dhn" id="dhn" hidden><span class="en"><img src="img/derby-hen-1.webp" alt="" width="480" height="328"><i></i></span><span class="tw" aria-live="polite"><span class="l a"><span class="v">Có một lá thư<br>đang trên đường đến.</span><span class="e">A letter is<br>on its way.</span></span><span class="l b"><span class="v">Chưa đến lúc.</span><span class="e">Not yet.</span></span></span><small><span class="v">Thứ Hai, 4/1</span><span class="e">Monday, 4 January</span></small></button><div class="k"><span class="v">Người theo dõi mạng xã hội</span><span class="e">Social media followers</span></div><div class="val num">2.41M</div>
         <div class="socbar" aria-hidden="true"><i style="width:62.1%;background:#f2bf3a"></i><i style="width:26.8%;background:#ffffff"></i><i style="width:9.9%;background:#ff7a7f"></i><i style="width:1.2%;background:#9c8f8c"></i></div>
         <div class="soclg"><a href="https://www.tiktok.com/@bac_hello2" target="_blank" rel="noopener"><i style="background:#f2bf3a"></i>TikTok 1.5M</a><a href="https://www.facebook.com/NguyenDinhBac.VietNam" target="_blank" rel="noopener"><i style="background:#fff"></i>Facebook 647K</a><a href="https://www.instagram.com/bac.nguyendinh.942/" target="_blank" rel="noopener"><i style="background:#ff7a7f"></i>Instagram 238K</a><a href="https://www.threads.com/@bac.nguyendinh.942" target="_blank" rel="noopener"><i style="background:#9c8f8c"></i>Threads 29.4K</a></div></div>
     </div>
@@ -6710,15 +6763,16 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     function d2(v){return (v<10?'0':'')+v}
     function A2(v,e){return '<span class="v">'+v+'</span><span class="e">'+e+'</span>'}
     var TEAMS='Hà Nội – CAHN · V.League 1, '+A2('vòng 14','round 14');
-    function envSvg(o){return '<svg viewBox="0 0 60 42" aria-hidden="true"><rect x="1" y="1" width="58" height="40" rx="3" fill="'+(o===2?'rgba(255,255,255,.1)':'#f1e4ca')+'" stroke="rgba(255,255,255,.55)"/>'+(o===1?'<path d="M2 2L30 24L58 2" fill="none" stroke="#a98f66" stroke-width="1.6"/><circle cx="30" cy="22" r="6" fill="#a80f1c"/>':o===2?'<path d="M2 2L30 20L58 2" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.4"/>':'<path d="M4 4h52v30H4z" fill="#fffaf0"/><path d="M12 12h36M12 19h36M12 26h22" stroke="#8b7ba8" stroke-width="2"/>')+'</svg>'}
+    function envSvg(o,z){return '<svg viewBox="0 0 60 42" aria-hidden="true"><rect x="1" y="1" width="58" height="40" rx="3" fill="'+(o===2?'rgba(255,255,255,.1)':'#f1e4ca')+'" stroke="rgba(255,255,255,.55)"/>'+(o===1?'<path d="M2 2L30 24L58 2" fill="none" stroke="#a98f66" stroke-width="1.6"/><circle cx="30" cy="22" r="6" fill="#a80f1c"/>':o===2?'<path d="M2 2L30 20L58 2" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.4"/>'+(z?'<defs><radialGradient id="dygl"><stop offset="0" stop-color="#ffe2a0"/><stop offset=".45" stop-color="#ffb04a" stop-opacity=".75"/><stop offset="1" stop-color="#ff8a30" stop-opacity="0"/></radialGradient></defs><circle class="hl" cx="30" cy="21" r="19" fill="url(#dygl)"/><circle cx="30" cy="21" r="5" fill="#a80f1c"/>':''):'<path d="M4 4h52v30H4z" fill="#fffaf0"/><path d="M12 12h36M12 19h36M12 26h22" stroke="#8b7ba8" stroke-width="2"/>')+'</svg>'}
     function words(){K.hidden=cur!=='night';K.textContent=ks;S.setAttribute('data-m',cur);
-      if(cur==='dusk'){var n=today(),r='';for(var i=1;i<=7;i++){var o=i>n?2:seen[i]?0:1;r+='<button type="button" data-dbo="'+i+'" class="'+(i===n?'now':i>n?'lock':'')+'" aria-label="'+W('Thư ngày '+(i+3)+'/1'+(i>n?', chưa mở':''),'Letter of '+(i+3)+' January'+(i>n?', still sealed':''))+'">'+envSvg(o)+(i+3)+'/1</button>'}
+      if(cur==='dusk'){var n=today(),r='';for(var i=1;i<=7;i++){var o=i>n?2:seen[i]?0:1;r+='<button type="button" data-dbo="'+i+'" class="'+(i===n?'now':i>n?i===7?'last" style="--g:'+((n-1)/5).toFixed(2):'lock':'')+'" aria-label="'+W('Thư ngày '+(i+3)+'/1'+(i>n?', chưa mở':''),'Letter of '+(i+3)+' January'+(i>n?', still sealed':''))+'">'+envSvg(o,i===7)+(i+3)+'/1</button>'}
         X.innerHTML='<h2 class="dyh">'+A2('Hẹn ở <br>Hàng Đẫy','Meet me at <br>Hàng Đẫy')+'</h2><p class="dyd"><b>'+ks+', '+A2('Chủ nhật 10/01/2027','Sunday 10 January 2027')+'</b><span class="t2"><br>'+TEAMS+'</span></p><div class="dyc" role="timer"></div>';
-        Y.innerHTML='<div class="dym" role="status"></div><button type="button" class="chip main" data-dbo="'+n+'">'+A2('Mở thư hôm nay',"Open today's letter")+'</button><div class="dyc b" aria-hidden="true"></div><div class="dyr">'+r+'</div>';clock()}
-      else if(cur==='night'){X.innerHTML='<h2 class="dyh">'+A2('Đến giờ hẹn rồi.',"It's time.")+'</h2><p class="dyd">'+TEAMS+' · '+A2('sân Hàng Đẫy','Hàng Đẫy Stadium')+'</p>';Y.innerHTML=''}
+        Y.innerHTML='<div class="dym" role="status"></div><button type="button" class="chip main" data-dbo="'+n+'">'+A2('Mở thư hôm nay',"Open today's letter")+'</button>'+(n>6&&seen.f?again():'')+'<div class="dyc b" aria-hidden="true"></div><div class="dyr">'+r+'</div>';clock()}
+      else if(cur==='night'){X.innerHTML='<h2 class="dyh">'+A2('Đến giờ hẹn rồi.',"It's time.")+'</h2><p class="dyd">'+TEAMS+' · '+A2('sân Hàng Đẫy','Hàng Đẫy Stadium')+'</p>';Y.innerHTML=again()}
       else if(cur==='win'){X.innerHTML='<h2 class="dyh">'+A2('Đêm nay, Hà Nội màu đỏ.','Tonight, Hanoi is red.')+'</h2><p class="dyd">'+(mr?mr[2]+' '+mr[4]+'–'+mr[5]+' CAHN':'Hà Nội – CAHN')+' · 10/01/2027</p>';
-        Y.innerHTML='<a class="chip main" href="img/derby-the-1.jpg" download="Dinh-Bac-Hen-o-Hang-Day.jpg">'+A2('Tải thẻ derby','Save the derby card')+'</a>'}
-      else{X.innerHTML='<h2 class="dyh">'+A2('Hẹn lần sau.','Until next time.')+'</h2><p class="dyd">'+(mr?mr[2]+' '+mr[4]+'–'+mr[5]+' CAHN':'Hà Nội – CAHN')+' · 10/01/2027</p>';Y.innerHTML=''}}
+        Y.innerHTML='<a class="chip main" href="img/derby-the-1.jpg" download="Dinh-Bac-Hen-o-Hang-Day.jpg">'+A2('Tải thẻ derby','Save the derby card')+'</a>'+again()}
+      else{X.innerHTML='<h2 class="dyh">'+A2('Hẹn lần sau.','Until next time.')+'</h2><p class="dyd">'+(mr?mr[2]+' '+mr[4]+'–'+mr[5]+' CAHN':'Hà Nội – CAHN')+' · 10/01/2027</p>';Y.innerHTML=again()}}
+    function again(){return '<button type="button" class="chip flm" data-dbf><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg>'+A2('Xem phim','Watch the film')+'</button>'}
     function clock(){var c=S.querySelectorAll('.dyc');if(!c.length)return;var s=Math.max(0,Math.ceil((KO-now())/1000)),h=[[Math.floor(s/86400),'ngày','days'],[d2(Math.floor(s%86400/3600)),'giờ','hrs'],[d2(Math.floor(s%3600/60)),'phút','min'],[d2(s%60),'giây','sec']].filter(function(x,i){return i||x[0]}).map(function(x){return '<span>'+x[0]+'<small>'+A2(x[1],x[2])+'</small></span>'}).join('');[].forEach.call(c,function(e){if(e.__h!==h)e.innerHTML=e.__h=h})}
 
     // ---- rain on the evenings before, petals after a win ----
@@ -6734,7 +6788,7 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
       else P.forEach(function(p){p.a+=dt*p.s;p.f+=dt*p.s*1.7;p.y+=dt*(34+52*p.d);p.x+=dt*(14+Math.sin(p.a)*34);if(p.y>vh+20){p.y=-20;p.x=rnd(-40,vw)}
           var r=(vw<700?8:12)*p.d;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a*.6);cx.scale(1,.35+.6*Math.abs(Math.cos(p.f)));cx.fillStyle=Math.cos(p.f)>0?'#c8102a':'#8e0a1e';cx.beginPath();cx.moveTo(0,r);cx.bezierCurveTo(r*1.3,r*.3,r*.9,-r,0,-r*.72);cx.bezierCurveTo(-r*.9,-r,-r*1.3,r*.3,0,r);cx.fill();cx.restore()})}
     var inview=true;
-    function run(){var on=!S.hidden&&inview&&B.hidden&&!document.hidden,v=st.querySelector('video');cancelAnimationFrame(raf);raf=0;
+    function run(){var on=!S.hidden&&inview&&B.hidden&&F.hidden&&!document.hidden,v=st.querySelector('video');cancelAnimationFrame(raf);raf=0;
       if(on&&!still()&&(cur==='dusk'||cur==='win'))raf=requestAnimationFrame(frame);else cx.clearRect(0,0,vw,vh);
       if(v){if(on){var p=v.play();p&&p.catch(function(){})}else v.pause()}
       if(!S.hidden&&inview)root.setAttribute('data-dby','');else root.removeAttribute('data-dby');if(S.hidden)root.removeAttribute('data-dyon');else root.setAttribute('data-dyon','')}
@@ -6764,18 +6818,18 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     function lfit(){if(B.hidden||!lgeo)return;var g=lgeo,W=innerWidth,Hh=innerHeight,k=Math.max(W/g.w,Hh/g.h),b=box(g.q),pad=ph?.94:.96;
       if(ph)k=Math.max(k,Math.min(W*.74/((b[2]-b[0])*g.w),(Hh-62)/((.94-b[1])*g.h)));
       k=Math.min(k,W*pad/((b[2]-b[0])*g.w),Hh*(ph?.86:1.02)/((b[3]-b[1])*g.h));
-      var cxx=(b[0]+b[2])/2;if(!ph&&oi<7){k=Math.min(k,W*.98/(.89*g.w));if(W<.89*g.w*k*1.08)cxx=.5}   // narrow windows: letter and photos both stay whole
+      var cxx=(b[0]+b[2])/2;if(!ph){k=Math.min(k,W*.98/(.89*g.w));if(W<.89*g.w*k*1.08)cxx=.5}   // narrow windows: letter and photos both stay whole
       LP.classList.toggle('gap',!ph&&g.h*k<Hh-2);var x=(W-g.w*k)/2,y=(Hh-g.h*k)/2;
       if(g.w*k>W)x=Math.max(W-g.w*k,Math.min(0,W/2-cxx*g.w*k));
       if(g.h*k>Hh)y=Math.max(Hh-g.h*k,Math.min(0,Hh*.48-(b[1]+b[3])/2*g.h*k));
       if(ph&&g.h*k>Hh)y=Math.max(Hh-g.h*k,Math.min(0,Hh-8-.94*g.h*k));
       LP.style.width=g.w+'px';LP.style.height=g.h+'px';LP.style.transform='translate('+x+'px,'+y+'px) scale('+k+')'}
-    function sheet(i){var g=lgeo=G['l'+i+(ph?'p':'')];LP.innerHTML='<img class="pl" alt="" src="'+pf(i)+'"><div class="tx">'+text(i)+'</div>'+pad(i);lay();B.querySelector('.bg').style.backgroundImage='url('+pf(i)+')';B.setAttribute('aria-label',W('Thư số '+i,'Letter '+i));
+    function sheet(i){var g=lgeo=G['l'+i+(ph?'p':'')];LP.innerHTML='<img class="pl" alt="" src="'+pf(i)+'"><div class="tx">'+text(i)+'</div>'+pad(i);if(i===7)seal();lay();B.querySelector('.bg').style.backgroundImage='url('+pf(i)+')';B.setAttribute('aria-label',W('Thư số '+i,'Letter '+i));
       var tx=LP.querySelector('.tx');tx.style.transform=quad(1500,2000,g.q.map(function(p){return [p[0]*g.w,p[1]*g.h]}));lfit();tight()}
     function tight(){var ps=[].slice.call(LP.querySelectorAll('.tx p')),m=1;ps.forEach(function(p){p.style.transform='';var w=p.offsetWidth;if(w>1260){if(p.className)p.style.transform='scale('+1260/w+')';else m=Math.min(m,1260/w)}});if(m<1)ps.forEach(function(p){if(!p.className&&p.offsetTop>300)p.style.transform='scale('+m+')'})}   // one size for all the lines of a letter
     var msgT=0;function say(t){var m=Y.querySelector('.dym');if(!m)return;m.textContent=t;m.classList.add('on');clearTimeout(msgT);msgT=setTimeout(function(){m.classList.remove('on')},2600)}
     var oi=0,hist=false;
-    function open(i){if(busy||!B.hidden)return;if(i>today()){say(W('Thư này mở vào '+(i+3)+'/1.','This letter opens on '+(i+3)+' January.'));return}
+    function open(i){if(busy||!B.hidden)return;if(i>today()){say(i===7?W('Lá cuối không chỉ có chữ.','The last one holds more than words.'):W('Thư này mở vào '+(i+3)+'/1.','This letter opens on '+(i+3)+' January.'));return}
       busy=true;oi=i;back=document.activeElement;var pre=new Image(),ready=new Promise(function(r){pre.onload=pre.onerror=r});pre.src=pf(i);if(G['l'+i].n){var p1=new Image(),r0=ready;p1.src='img/derby-anh-'+i+'-1.webp';ready=Promise.all([r0,new Promise(function(r){p1.onload=p1.onerror=r;setTimeout(r,6000)})])}
       var wait=0;if(!still()&&geo.e){var b=box(geo.e),ex=geo.x+(b[0]+b[2])/2*geo.w*geo.k,ey=geo.y+(b[1]+b[3])/2*geo.h*geo.k,s=Math.min(5,vw*.5/((b[2]-b[0])*geo.w*geo.k));z.classList.add('go');S.classList.add('zoom');z.style.transform='translate('+(vw/2-ex*s)+'px,'+(vh/2-ey*s)+'px) scale('+s+')';wait=950}
       if(pf(i)!==0&&document.fonts&&document.fonts.load){document.fonts.load('134px "Square Peg"','Hẹn');document.fonts.load('150px "Ephesis"','Hẹn')}
@@ -6783,10 +6837,39 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
         if(document.fonts&&document.fonts.ready)document.fonts.ready.then(tight)})}
     function shut(){if(B.hidden||busy)return;busy=true;if(hist){hist=false;history.back()}B.classList.remove('on');S.classList.remove('zoom');z.style.transform='';setTimeout(function(){B.hidden=true;document.body.style.overflow=ovf;z.classList.remove('go');busy=false;run();var b=S.querySelector('.dyr [data-dbo="'+oi+'"]')||back;b&&b.focus&&b.focus({preventScroll:true})},still()?0:560)}
     window.addEventListener('popstate',function(){if(hist){hist=false;shut()}});   // the phone's Back button puts the letter away
-    B.addEventListener('click',function(e){if(e.target.closest('.pil'))return flip();if(ph||e.target===LX||LX.contains(e.target)||e.target===B||e.target.className==='bg')shut()});
-    document.addEventListener('keydown',function(e){if(B.hidden)return;if(e.key==='Escape')shut();else if(e.key==='ArrowRight')flip();else if(e.key==='Tab'){e.preventDefault();var b=LP.querySelector('.pil');(b&&document.activeElement===LX?b:LX).focus()}});
-    S.addEventListener('click',function(e){var b=e.target.closest('[data-dbo]');if(b)return open(+b.getAttribute('data-dbo'));if(e.target.closest('[data-dbin]'))$('mast').scrollIntoView({behavior:still()?'auto':'smooth'})});
+    B.addEventListener('click',function(e){if(e.target.closest('.sea'))return film();if(e.target.closest('.pil'))return flip();if(ph||e.target===LX||LX.contains(e.target)||e.target===B||e.target.className==='bg')shut()});
+    document.addEventListener('keydown',function(e){if(!F.hidden){if(e.key==='Escape')fend();else if(e.key==='Tab')e.preventDefault();return}if(B.hidden)return;if(e.key==='Escape')shut();else if(e.key==='ArrowRight')flip();else if(e.key==='Tab'){e.preventDefault();var b=LP.querySelector('.pil,.sea');(b&&document.activeElement===LX?b:LX).focus()}});
+    S.addEventListener('click',function(e){var b=e.target.closest('[data-dbo]');if(b)return open(+b.getAttribute('data-dbo'));if(e.target.closest('[data-dbf]'))return film();if(e.target.closest('[data-dbin]'))$('mast').scrollIntoView({behavior:still()?'auto':'smooth'})});
     [].forEach.call(document.querySelectorAll('button[data-lang]'),function(b){b.addEventListener('click',function(){if(cur)words()})});
+
+    // ---- the film behind the seal of letter 7: video/derby-phim-2.mp4 has no words in it, they are live text, always in English: [from, to, kind, small line, big line] ----
+    var F=$('dbf'),FV=F.querySelector('video'),FT=F.querySelector('.dft'),FE=45.3,fcue=-1,fraf=0,fon=false;
+    var CUE=[[5.1,8.7,'','March 2024','Purple was never his colour.'],
+      [9.3,12.8,'','8 March 2026 · Hà Nội 2, CAHN 1','Some nights end one goal short.'],
+      [14.4,17,'','18 October 2026 · Hà Nội 2, CAHN 1','Twice is enough.'],
+      [18.3,20.7,'','18 November 2026','They said six weeks.'],
+      [22.2,25.1,'','13 December 2026','He took 25 days.'],
+      [33.6,35.2,'','The night of 25 December 2026','Christmas night. Two goals.'],
+      [35.4,37.2,'','CAHN 5, Bắc Ninh 2','Rated 9.1.'],
+      [41.42,47,'end','Hà Nội v CAHN · Sunday 10 January 2027','Meet me at Hàng Đẫy']];
+    function fsrc(){if(!FV.src)FV.src='video/derby-phim-2.mp4'}
+    function seal(){var a=ph?[.5,.692,.068]:[.752,.883,.044],g=lgeo,b=document.createElement('button');b.type='button';b.className='sea';b.style.cssText='left:'+a[0]*g.w+'px;top:'+a[1]*g.h+'px;--r:'+a[2]*g.w+'px';b.innerHTML='<i></i><b>'+W('Chạm vào dấu sáp','Touch the seal')+'</b>';LP.appendChild(b);
+      if(!(navigator.connection&&navigator.connection.saveData)){fsrc();FV.preload='auto'}}
+    function ftick(){fraf=requestAnimationFrame(ftick);var t=FV.currentTime,k=-1;CUE.forEach(function(c,i){if(t>=c[0]&&t<c[1])k=i});
+      if(k!==fcue){fcue=k;var o=FT.firstChild;if(o){o.classList.remove('on');setTimeout(function(){o.remove()},450)}
+        if(k>=0){var c=CUE[k],e=document.createElement('div');e.className=c[2];e.innerHTML=(c[2]?'<b>'+ks+'</b>':'')+'<small>'+c[3]+'</small><p>'+c[4]+'</p>'+(c[2]?'<cite>Piano: Salamander Grand Piano, Alexander Holm, CC BY 3.0</cite>':'');FT.appendChild(e);e.offsetWidth;e.classList.add('on')}}
+      if(t>=FE||FV.ended)fend()}
+    function film(){if(fon)return;fon=true;fcue=-1;FT.innerHTML='';fsrc();try{FV.currentTime=0}catch(e){}FV.muted=false;FV.volume=1;F.hidden=false;F.offsetWidth;F.classList.add('on');ovf=B.hidden?document.body.style.overflow:ovf;document.body.style.overflow='hidden';run();
+      var p=FV.play();p&&p.catch(function(){FV.muted=true;var q=FV.play();q&&q.catch(fend)});
+      // phones: fill the screen and lie down by themselves where the browser allows it
+      if(matchMedia('(pointer:coarse)').matches&&F.requestFullscreen)F.requestFullscreen({navigationUI:'hide'}).then(function(){F.fs=1;return screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')}).catch(function(){});
+      cancelAnimationFrame(fraf);ftick();F.querySelector('.chip').focus({preventScroll:true})}
+    // the lights of the film melt into the front page, where the countdown runs
+    function fend(){if(!fon)return;fon=false;cancelAnimationFrame(fraf);if(!B.hidden){if(hist){hist=false;history.back()}B.classList.remove('on');B.hidden=true;S.classList.remove('zoom');z.style.transform='';z.classList.remove('go')}
+      document.body.style.overflow=ovf;if(FV.currentTime>20&&!seen.f){seen.f=1;keep()}words();run();F.classList.remove('on');var v0=FV.volume,n=0,iv=setInterval(function(){try{FV.volume=Math.max(0,v0*(1-++n/16))}catch(e){}},110);
+      setTimeout(function(){clearInterval(iv);FV.pause();FT.innerHTML='';if(document.fullscreenElement===F)document.exitFullscreen();F.hidden=true;F.fs=0;run();size();var b=S.querySelector('[data-dbf],.dyb .chip');b&&b.focus({preventScroll:true})},still()?0:1900)}
+    F.addEventListener('click',function(e){if(e.target.closest('.chip'))fend()});
+    document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&fon&&F.fs)fend()});
 
     // ---- when it shows ----
     function here(){var h=location.hash;return h===''||h==='#'||h==='#overview'}
@@ -6800,6 +6883,11 @@ window.mkIcon=function(type,cls,id){var m=HMET[cls]||HMET[''],s=m.s,body=HICO[ty
     window.addEventListener('resize',size);
     window.addEventListener('hashchange',function(){tick();if(!S.hidden){fit();run();window.scrollTo(0,S.offsetHeight)}});   // coming back from another page: straight to his page, the love film stays one scroll up
     if(test){var b=document.createElement('div');b.className='dyq';b.innerHTML=A2('Bản xem thử','Preview');S.appendChild(b)}
+    // ---- the hint before the letters: a sealed envelope next to his name, until 04/01 00:00 ----
+    var HN=$('dhn'),hnT=0;
+    function hint(){if(HN)HN.hidden=!(fx&&!force&&now()<T('2027-01-04T00:00'))}
+    if(HN)HN.addEventListener('click',function(){HN.classList.remove('no');HN.offsetWidth;HN.classList.add('no');clearTimeout(hnT);hnT=setTimeout(function(){HN.classList.remove('no')},2600)});
+    hint();setInterval(hint,1000);
     tick();setInterval(tick,1000)})();
 })();
 </script>
